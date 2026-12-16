@@ -29,7 +29,15 @@ export default function Home() {
     const body = new FormData();
     body.append("file", file);
     try {
-      const response = await fetch("/api/upload", { method: "POST", body });
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "X-Quilter-Upload": "1" },
+        mode: "same-origin",
+        credentials: "omit",
+        redirect: "error",
+        cache: "no-store",
+        body,
+      });
       const result = await response.json();
       if (!response.ok) {
         setError(result.error ?? "Could not upload the file.");

@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+# Preserve downloaded OS inventories and signed metadata byte-for-byte.
+security/evidence/*-dpkg-status.txt -text -diff
+security/evidence/*-InRelease -text

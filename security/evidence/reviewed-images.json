@@ -1,0 +1,234 @@
+{
+    "schemaVersion":  1,
+    "reviewedAt":  "2026-12-16T23:42:10.061093+00:00",
+    "reviewedRepositoryCommit":  "8c4eb3b768138125edbec9b94339a2296cd29353",
+    "targetPlatform":  "linux/amd64",
+    "buildApproved":  false,
+    "gateStatus":  "blocked",
+    "images":  {
+                   "node":  {
+                                "sourceReference":  "docker.io/library/node:24.24.0-bookworm-slim",
+                                "resolvedTag":  "node:24-bookworm-slim",
+                                "immutableReference":  "docker.io/library/node:24.24.0-bookworm-slim@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+                                "manifestDigest":  "sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+                                "indexDigest":  "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8",
+                                "platform":  "linux/amd64",
+                                "version":  "24.24.0",
+                                "created":  "2026-12-09T17:25:20.646863391Z",
+                                "status":  "blocked",
+                                "manifestAndConfigInspected":  true,
+                                "layerIntegrityVerified":  true,
+                                "evidence":  [
+                                                 "node-index.json",
+                                                 "node-amd64-config.json",
+                                                 "node-amd64-sbom-summary.json",
+                                                 "node-amd64-manifest.json",
+                                                 "node-amd64-verified-inventory.json"
+                                             ],
+                                "packageFindings":  [
+                                                        {
+                                                            "package":  "libc6/libc-bin",
+                                                            "installed":  "2.36-9+deb12u14",
+                                                            "publishedFixed":  "2.36-9+deb12u15",
+                                                            "source":  "DLA-4975-1"
+                                                        },
+                                                        {
+                                                            "package":  "libzstd1",
+                                                            "installed":  "1.5.4+dfsg2-5",
+                                                            "publishedFixed":  "1.5.4+dfsg2-5+deb12u1",
+                                                            "source":  "DLA-4946-1"
+                                                        },
+                                                        {
+                                                            "package":  "npm",
+                                                            "installed":  "11.21.3",
+                                                            "latestVerified":  "12.2.3",
+                                                            "latestRemediatesBundledFindings":  false
+                                                        },
+                                                        {
+                                                            "package":  "npm bundled tar",
+                                                            "installed":  "7.5.22",
+                                                            "exampleFixed":  "8.0.2",
+                                                            "advisoryMatches":  23,
+                                                            "exampleAdvisory":  "GHSA-7c32-79xj-j3jp"
+                                                        },
+                                                        {
+                                                            "package":  "npm bundled glob",
+                                                            "installed":  "13.0.6",
+                                                            "advisoryMatches":  3
+                                                        },
+                                                        {
+                                                            "package":  "npm bundled minimatch",
+                                                            "installed":  "10.2.5",
+                                                            "advisoryMatches":  2
+                                                        }
+                                                    ]
+                            },
+                   "python":  {
+                                  "sourceReference":  "docker.io/library/python:3.13.18-slim-trixie",
+                                  "resolvedTag":  "python:3.13-slim",
+                                  "immutableReference":  "docker.io/library/python:3.13.18-slim-trixie@sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+                                  "manifestDigest":  "sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+                                  "indexDigest":  "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+                                  "platform":  "linux/amd64",
+                                  "version":  "3.13.18",
+                                  "created":  "2026-11-24T05:03:50.279777053Z",
+                                  "status":  "blocked",
+                                  "manifestAndConfigInspected":  true,
+                                  "layerIntegrityVerified":  true,
+                                  "evidence":  [
+                                                   "python-index.json",
+                                                   "python-amd64-config.json",
+                                                   "python-amd64-sbom-summary.json",
+                                                   "python-amd64-manifest.json",
+                                                   "python-amd64-verified-inventory.json"
+                                               ],
+                                  "packageFindings":  [
+                                                          {
+                                                              "package":  "libc6/libc-bin",
+                                                              "installed":  "2.41-12+deb13u5",
+                                                              "publishedFixed":  "2.41-12+deb13u6",
+                                                              "source":  "DSA-6693-1"
+                                                          },
+                                                          {
+                                                              "package":  "libzstd1",
+                                                              "installed":  "1.5.7+dfsg-1",
+                                                              "publishedFixed":  "1.5.7+dfsg-1+deb13u1",
+                                                              "source":  "DSA-6657-1"
+                                                          },
+                                                          {
+                                                              "package":  "libssl3t64/openssl/openssl-provider-legacy",
+                                                              "installed":  "3.5.9-1~deb13u1",
+                                                              "publishedFixed":  "3.5.10-1~deb13u1",
+                                                              "source":  "DSA-6682-1"
+                                                          }
+                                                      ]
+                              },
+                   "uv":  {
+                              "sourceReference":  "ghcr.io/astral-sh/uv:0.13.17",
+                              "resolvedTag":  "ghcr.io/astral-sh/uv:0.13.17",
+                              "immutableReference":  "ghcr.io/astral-sh/uv:0.13.17@sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+                              "manifestDigest":  "sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+                              "indexDigest":  "sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9",
+                              "platform":  "linux/amd64",
+                              "version":  "0.13.17",
+                              "created":  "2026-12-16T21:11:16.20979329Z",
+                              "status":  "approved",
+                              "manifestAndConfigInspected":  true,
+                              "layerIntegrityVerified":  true,
+                              "evidence":  [
+                                               "uv-index.json",
+                                               "uv-amd64-config.json",
+                                               "uv-amd64-sbom-summary.json",
+                                               "uv-advisory-query.json",
+                                               "uv-amd64-manifest.json",
+                                               "uv-amd64-verified-inventory.json"
+                                           ],
+                              "reportedFindings":  [
+                                                       {
+                                                           "advisory":  "GHSA-hq85-5cpj-mr62",
+                                                           "fixedFrom":  "0.13.4",
+                                                           "reviewedVersionOutsideAffectedRange":  true
+                                                       },
+                                                       {
+                                                           "advisory":  "GHSA-4gg8-gxpx-9rph",
+                                                           "fixedFrom":  "0.11.15",
+                                                           "reviewedVersionOutsideAffectedRange":  true
+                                                       },
+                                                       {
+                                                           "advisory":  "GHSA-pjjw-68hj-v9mw",
+                                                           "fixedFrom":  "0.11.6",
+                                                           "reviewedVersionOutsideAffectedRange":  true
+                                                       },
+                                                       {
+                                                           "advisory":  "GHSA-vjvj-3m3f-fgmm",
+                                                           "reviewedVersionOutsideAffectedRange":  true
+                                                       }
+                                                   ],
+                              "manifestIntegrityVerified":  true,
+                              "configIntegrityVerified":  true,
+                              "approvalScope":  "Selection approved only for the verified linux/amd64 image identity, manifest/config/layer integrity, and the reported uv advisory requirements. This is not approval to build the project, a native binary audit, or a guarantee that uv has no undiscovered vulnerabilities."
+                          }
+               },
+    "blockers":  [
+                     {
+                         "id":  "node-os-security-lag",
+                         "severity":  "high",
+                         "status":  "unresolved",
+                         "evidence":  [
+                                          "node-amd64-verified-inventory.json",
+                                          "bookworm-security-snapshot-packages.json"
+                                      ],
+                         "requiredResolution":  "Review an immutable Node base containing the published OS fixes, or separately review and validate an authenticated exact-package OS upgrade plan before authorizing any build."
+                     },
+                     {
+                         "id":  "python-os-security-lag",
+                         "severity":  "high",
+                         "status":  "unresolved",
+                         "evidence":  [
+                                          "python-amd64-verified-inventory.json",
+                                          "trixie-security-snapshot-packages.json"
+                                      ],
+                         "requiredResolution":  "Review an immutable Python base containing the published OS fixes, or separately review and validate an authenticated exact-package OS upgrade plan before authorizing any build."
+                     },
+                     {
+                         "id":  "npm-bundled-parser-advisories",
+                         "severity":  "high",
+                         "status":  "unresolved",
+                         "evidence":  [
+                                          "npm-bundled-advisories.json",
+                                          "npm-latest-verified-inventory.json"
+                                      ],
+                         "requiredResolution":  "Use a verified compatible upstream npm distribution with patched bundled parsers, or an independently reviewed installer replacement. Do not force tar major-version replacements inside npm without compatibility validation."
+                     }
+                 ],
+    "alternativeBases":  {
+                             "reviewed":  [
+                                              "node:24-trixie-slim",
+                                              "python:3.13-slim-bookworm"
+                                          ],
+                             "result":  "Both still contain reported vulnerable glibc and libzstd versions.",
+                             "evidence":  [
+                                              "node-trixie-alternative.json",
+                                              "python-bookworm-alternative.json"
+                                          ]
+                         },
+    "osRemediationCandidate":  {
+                                   "snapshot":  "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/",
+                                   "releaseSignaturesVerified":  true,
+                                   "packageIndexesSha256Verified":  true,
+                                   "exactPatchVersionsAvailable":  true,
+                                   "applied":  false,
+                                   "validatedAptTransaction":  false,
+                                   "approvedForBuild":  false,
+                                   "evidence":  [
+                                                    "bookworm-security-snapshot-packages.json",
+                                                    "bookworm-security-signature-verification.txt",
+                                                    "trixie-security-snapshot-packages.json",
+                                                    "trixie-security-signature-verification.txt"
+                                                ]
+                               },
+    "sources":  [
+                    "https://github.com/docker-library/official-images/blob/master/library/node",
+                    "https://github.com/docker-library/official-images/blob/master/library/python",
+                    "https://github.com/astral-sh/uv/releases/tag/0.13.17",
+                    "https://github.com/astral-sh/uv/security/advisories/GHSA-hq85-5cpj-mr62",
+                    "https://github.com/astral-sh/uv/security/advisories/GHSA-vjvj-3m3f-fgmm",
+                    "https://security-tracker.debian.org/tracker/DLA-4975-1",
+                    "https://security-tracker.debian.org/tracker/DLA-4946-1",
+                    "https://security-tracker.debian.org/tracker/DSA-6693-1",
+                    "https://security-tracker.debian.org/tracker/DSA-6657-1",
+                    "https://security-tracker.debian.org/tracker/DSA-6682-1",
+                    "https://registry.npmjs.org/npm/latest",
+                    "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+                    "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+                    "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+                ],
+    "limitations":  [
+                        "No project dependency installation, image execution, container start, application build, or Docker build was performed.",
+                        "All three platform manifests and all downloaded image layers were SHA-256 verified. Selected regular archive members were read without executing image contents. The uv manifest version and published SBOM were inspected; native binaries were hashed but not reverse engineered.",
+                        "Advisory matches identify components requiring review, not proof that each vulnerability is exploitable through this application.",
+                        "Debian metadata proves signed patch availability, not that patches are installed in the selected image or that every OS advisory has a fix.",
+                        "OSV returned no advisory for the selected uv version at query time; this is not a guarantee of absence of defects.",
+                        "Image tags and advisory feeds may change. The manifest digest is the immutable selection; all changed images or installers require renewed review."
+                    ]
+}

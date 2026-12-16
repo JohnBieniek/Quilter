@@ -1,0 +1,64 @@
+{
+    "image":  "node:24-trixie-slim",
+    "amd64Manifest":  {
+                          "annotations":  {
+                                              "com.docker.official-images.bashbrew.arch":  "amd64",
+                                              "org.opencontainers.image.base.digest":  "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+                                              "org.opencontainers.image.base.name":  "debian:trixie-slim",
+                                              "org.opencontainers.image.created":  "2026-12-09T17:24:31Z",
+                                              "org.opencontainers.image.revision":  "b2c4882ec26580c99b471818debd76e04aac40d7",
+                                              "org.opencontainers.image.source":  "https://github.com/nodejs/docker-node.git#b2c4882ec26580c99b471818debd76e04aac40d7:24/trixie-slim",
+                                              "org.opencontainers.image.url":  "https://hub.docker.com/_/node",
+                                              "org.opencontainers.image.version":  "24-trixie-slim"
+                                          },
+                          "digest":  "sha256:ab7098609c8cae66ca95e00e2c3b535cf5993d3e0755da2ff62a7c08b1e24183",
+                          "mediaType":  "application/vnd.oci.image.manifest.v1+json",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       },
+                          "size":  1923
+                      },
+    "packages":  [
+                     {
+                         "name":  "libc-bin",
+                         "versionInfo":  "2.41-12+deb13u5"
+                     },
+                     {
+                         "name":  "libc6",
+                         "versionInfo":  "2.41-12+deb13u5"
+                     },
+                     {
+                         "name":  "libssl3t64",
+                         "versionInfo":  "3.5.10-1~deb13u1"
+                     },
+                     {
+                         "name":  "libzstd1",
+                         "versionInfo":  "1.5.7+dfsg-1"
+                     },
+                     {
+                         "name":  "openssl",
+                         "versionInfo":  "3.5.10-1~deb13u1"
+                     },
+                     {
+                         "name":  "tar",
+                         "versionInfo":  "1.35+dfsg-3.1"
+                     },
+                     {
+                         "name":  "glob",
+                         "versionInfo":  "13.0.6"
+                     },
+                     {
+                         "name":  "minimatch",
+                         "versionInfo":  "10.2.5"
+                     },
+                     {
+                         "name":  "npm",
+                         "versionInfo":  "11.21.3"
+                     },
+                     {
+                         "name":  "tar",
+                         "versionInfo":  "7.5.22"
+                     }
+                 ]
+}

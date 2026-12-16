@@ -1,0 +1,84 @@
+{
+    "created":  "2026-11-24T05:03:50.279777053Z",
+    "architecture":  "amd64",
+    "os":  "linux",
+    "config":  {
+                   "Env":  [
+                               "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                               "LANG=C.UTF-8",
+                               "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                               "PYTHON_VERSION=3.13.18",
+                               "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+                           ],
+                   "Cmd":  [
+                               "python3"
+                           ]
+               },
+    "rootfs":  {
+                   "type":  "layers",
+                   "diff_ids":  [
+                                    "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                                    "sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a",
+                                    "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e",
+                                    "sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d"
+                                ]
+               },
+    "history":  [
+                    {
+                        "created":  "2026-11-23T00:00:00Z",
+                        "created_by":  "# debian.sh --arch \u0027amd64\u0027 out/ \u0027trixie\u0027 \u0027@1795392000\u0027",
+                        "comment":  "debuerreotype 0.17"
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "ENV LANG=C.UTF-8",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit",
+                        "comment":  "buildkit.dockerfile.v0"
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "ENV PYTHON_VERSION=3.13.18",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    },
+                    {
+                        "created":  "2026-11-24T04:53:11.302774647Z",
+                        "created_by":  "ENV PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    },
+                    {
+                        "created":  "2026-11-24T05:03:50.151855782Z",
+                        "created_by":  "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \twget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\"; \tGNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\"; \tgpg --batch --verify python.tar.xz.asc python.tar.xz; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" python.tar.xz.asc; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != \u0027riscv64\u0027 \u0026\u0026 echo \u0027--with-lto\u0027) \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath=\u0027\\$\\$ORIGIN/../lib\u0027\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name \u0027*.pyc\u0027 -o -name \u0027*.pyo\u0027 -o -name \u0027libpython*.a\u0027 \\) \\) \t\t\\) -exec rm -rf \u0027{}\u0027 + \t; \t\tldconfig; \t\tapt-mark auto \u0027.*\u0027 \u003e /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name \u0027*tkinter*\u0027 \\) -exec ldd \u0027{}\u0027 \u0027;\u0027 \t\t| awk \u0027/=\u003e/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }\u0027 \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk \u0027sub(\":$\", \"\", $1) { print $1 }\u0027 \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+                        "comment":  "buildkit.dockerfile.v0"
+                    },
+                    {
+                        "created":  "2026-11-24T05:03:50.279777053Z",
+                        "created_by":  "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+                        "comment":  "buildkit.dockerfile.v0"
+                    },
+                    {
+                        "created":  "2026-11-24T05:03:50.279777053Z",
+                        "created_by":  "CMD [\"python3\"]",
+                        "comment":  "buildkit.dockerfile.v0",
+                        "empty_layer":  true
+                    }
+                ]
+}

@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-16T23:55:10.063092+00:00",
+  "staticPythonSyntaxFiles": 7,
+  "auditHelperTestsPassed": 5,
+  "preflightTestsPassed": 15,
+  "dependencyManifestsAndLocksChanged": false,
+  "applicationImports": false,
+  "dependencyInstalls": false,
+  "builds": false,
+  "containerStarts": false,
+  "runtimeTests": "deferred until security prerequisites clear"
+}

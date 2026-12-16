@@ -1,0 +1,35 @@
+{
+  "image": "ghcr.io/astral-sh/uv@sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+  "observedAt": "2026-12-16T23:43:23.621932+00:00",
+  "manifestSha256Verified": true,
+  "configDigest": "sha256:f48a08eab350095380b0ed69241186000004432c8f11b1c8b72f0032e68533a8",
+  "configSha256Verified": true,
+  "versionLabel": "0.13.17",
+  "layers": [
+    {
+      "digest": "sha256:290157071c84c40e30763b90e7ddb7bfd53ade0e252e8df74199d3498560484e",
+      "size": 20308231,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:d1819ef8d2c664e36e0a71299d4442fc40de4c96cc1aea75a0c231c1ed4aa8d9",
+      "size": 98,
+      "sha256Verified": true
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/uv",
+      "size": 44657440,
+      "sha256": "e59e7ee106af3084beb84dec1c8b461fe5135319b135e9cd3731f9893a774468",
+      "executed": false
+    },
+    {
+      "path": "/uvx",
+      "size": 362216,
+      "sha256": "736239cdd4cb6bc6ce2d38177eae7dadde25c96f70e37f6581c7df31d23f60a5",
+      "executed": false
+    }
+  ],
+  "method": "Downloaded and SHA-256 verified manifest, config and each layer. Read regular binary archive members for hashing only. No image execution, binary execution or build."
+}

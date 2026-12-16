@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+      "size": 669,
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:d97e4745bf30c599afc0eea6acea41a39878d85c9ef276266636e892c10af68e",
+      "size": 841,
+      "annotations": {
+        "vnd.docker.reference.digest": "sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:fda2cb43ae282ec0260cfb9a405b2e79336ac3165418edaf79ffc3a257de9622",
+      "size": 669,
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:a8e3186bf2586e99772039e066d5040e20b5fe68b56455c0a9b19de6b9b4389b",
+      "size": 841,
+      "annotations": {
+        "vnd.docker.reference.digest": "sha256:fda2cb43ae282ec0260cfb9a405b2e79336ac3165418edaf79ffc3a257de9622",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ],
+  "annotations": {
+    "org.opencontainers.image.created": "2026-12-16T21:04:36.938Z",
+    "org.opencontainers.image.description": "An extremely fast Python package and project manager, written in Rust.",
+    "org.opencontainers.image.licenses": "Apache-2.0",
+    "org.opencontainers.image.revision": "d5cdcc6f2ac75ce6eeb897bfa179389fd42a7dbe",
+    "org.opencontainers.image.source": "https://github.com/astral-sh/uv",
+    "org.opencontainers.image.title": "uv",
+    "org.opencontainers.image.url": "https://github.com/astral-sh/uv",
+    "org.opencontainers.image.version": "0.13.17"
+  }
+}

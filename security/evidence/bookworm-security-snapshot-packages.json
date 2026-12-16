@@ -1,0 +1,51 @@
+{
+  "observedAt": "2026-12-16T23:39:47.585153+00:00",
+  "snapshotBase": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/dists/bookworm-security/",
+  "inReleaseUrl": "https://snapshot.debian.org/file/6711164adb7861a611b53eaeab0145e90f38fc17/InRelease",
+  "inReleaseSha256": "570cc239579a3ad3f07035828ab38465d207270da423c4f2445ef1f64f96f2de",
+  "signatureVerified": true,
+  "keyringSource": "library/node base layer sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+  "keyringSha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+  "packagesUrl": "https://snapshot.debian.org/file/a27c8d4081ace1c00b74efb544358a61134f17e4/c3bac242027286215b4219d81b1875b7cb18f37af863b6e87b0d7ec9fdd5f04c",
+  "packagesSha256": "c3bac242027286215b4219d81b1875b7cb18f37af863b6e87b0d7ec9fdd5f04c",
+  "packagesHashVerified": true,
+  "packages": [
+    {
+      "Package": "libc-bin",
+      "Version": "2.36-9+deb12u15",
+      "Architecture": "amd64",
+      "Depends": "libc6 (>> 2.36), libc6 (<< 2.37)",
+      "Filename": "pool/updates/main/g/glibc/libc-bin_2.36-9+deb12u15_amd64.deb",
+      "Size": "609536",
+      "SHA256": "3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.36-9+deb12u15",
+      "Architecture": "amd64",
+      "Depends": "libgcc-s1",
+      "Filename": "pool/updates/main/g/glibc/libc6_2.36-9+deb12u15_amd64.deb",
+      "Size": "2756844",
+      "SHA256": "292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064"
+    },
+    {
+      "Package": "libzstd1",
+      "Version": "1.5.4+dfsg2-5+deb12u1",
+      "Architecture": "amd64",
+      "Depends": "libc6 (>= 2.34)",
+      "Filename": "pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+      "Size": "290236",
+      "SHA256": "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c"
+    },
+    {
+      "Package": "openssl",
+      "Version": "3.0.22-1~deb12u2",
+      "Architecture": "amd64",
+      "Depends": "libc6 (>= 2.34), libssl3 (>= 3.0.9)",
+      "Filename": "pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb",
+      "Size": "1441784",
+      "SHA256": "5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe"
+    }
+  ],
+  "limitation": "Metadata authentication and package availability only. No apt transaction, package installation, image build, runtime or dependency-closure verification was performed."
+}

@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-16T23:37:05.444469+00:00",
+  "source": "https://registry.npmjs.org/npm/latest",
+  "version": "12.2.3",
+  "dist": {
+    "shasum": "89b6df9d73dd53916e4a0ccbc01d6f9ce8837933",
+    "tarball": "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
+    "fileCount": 1943,
+    "integrity": "sha512-ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q==",
+    "signatures": [
+      {
+        "sig": "MEUCIFFIpH7g9p7y4AuMWOKRCC/EwO2TXvkEeMDKPh1kmIK4AiEA7EFMN7yKYy3HoWGB1Dp1h8sSAM1wurpzK7DGoMDD5AU=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIQDysf0u7F4mux5WZlaKYLxKtpVww7zPy+xgRFsih+Im2wIgNagxkPsajn2cmpHYNIW8b5aJmfXKpyVfn/iGXf9Uwb8=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 12467986
+  },
+  "integrityVerified": true,
+  "packages": {
+    "package/node_modules/glob/package.json": {
+      "name": "glob",
+      "version": "13.0.6"
+    },
+    "package/node_modules/minimatch/package.json": {
+      "name": "minimatch",
+      "version": "10.2.5"
+    },
+    "package/node_modules/tar/package.json": {
+      "name": "tar",
+      "version": "7.5.22"
+    },
+    "package/package.json": {
+      "name": "npm",
+      "version": "12.2.3"
+    }
+  }
+}

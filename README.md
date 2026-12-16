@@ -1,18 +1,27 @@
 # Quilter Collaborative Scaffold
 
-## Development
+This is a separate safety-hardening checkout of the upstream scaffold. **Builds and application execution are currently blocked.** The application dependencies passed the static checks, but the reviewed container bases and npm tooling still have unresolved security findings.
 
-Run from the project root.
+Read [the current safety status](security/STATUS.md) before doing anything with this project. No dependencies have been installed, no application code has been run, and no images have been built for this checkout.
 
-```sh
-docker compose up --build
+## Safe checks available now
+
+From the repository root, use an existing trusted Python installation:
+
+```powershell
+python -I -B security/preflight.py
 ```
 
-Open [http://localhost:5173](http://localhost:5173) and choose a JSON file. Flask
-validates the upload and returns its text for display on the same page. Uploads
-must be UTF-8 and fit within the 10 MiB file limit.
+This only checks local evidence, file hashes, and rendered Docker Compose configuration. It never installs, imports the application, builds, starts containers, or grants build approval. A blocked result and non-success exit are expected until the documented findings are resolved.
 
-Vite applies changes in `frontend/src/` as you edit. Flask restarts when Python
-source under `backend/` changes. Rebuild with the same command after updating
-dependencies. Set `FRONTEND_PORT` or `BACKEND_PORT` to change the host ports
-from 5173 or 8080.
+The dependency audit tool in `security/tools/` downloads package archives into ignored quarantine, verifies their hashes before inspecting archive metadata, and queries advisory services. It does not install or run those packages. See [dependency evidence and limitations](security/DEPENDENCY-AUDIT.md).
+
+## Intended local workflow after the gate clears
+
+The app accepts one UTF-8 JSON file up to 10 MiB and displays its text. Start with [the harmless sample](examples/sample.json); do not use private documents, API keys, or production data.
+
+The reviewed configuration restricts the browser UI to `http://127.0.0.1:5173` and the backend to loopback port 8080. Source mounts are read-only from inside the containers, while host edits remain visible to Vite HMR and Flask reload. Changes to dependencies, build recipes, access settings, or executable source require review before execution.
+
+The normal Compose command refuses to proceed without a review value. Dockerfiles also stop before dependency installation without the expected value. These prevent accidental starts; they are not an unbypassable security boundary. Do not set an approval value or run Docker directly to work around a failed preflight.
+
+This remains a local development scaffold. Public deployment is not enabled or approved. The source remote is named `upstream`, with pushes disabled; this repository has not been published elsewhere.

@@ -1,2 +1,23 @@
-node_modules
-dist
+# Only reviewed source and dependency manifests enter the build context.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!index.html
+!vite.config.ts
+!src/
+!src/**
+**/.env
+**/.env.*
+**/.git
+**/.npmrc
+**/*.key
+**/*.pem
+**/*credentials*
+**/*secret*
+**/.yarnrc.yml
+**/*.crt
+**/*.p12
+**/*.pfx
+**/*.cer
+**/*.der

@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-12-16T23:42:10.061093+00:00",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "query": {
+    "queries": [
+      {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "uv"
+        },
+        "version": "0.13.17"
+      }
+    ]
+  },
+  "response": {
+    "results": [
+      {}
+    ]
+  },
+  "limitation": "No returned advisory is not a guarantee of absence of vulnerabilities or a native binary audit."
+}

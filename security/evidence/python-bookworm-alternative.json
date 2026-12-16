@@ -1,0 +1,48 @@
+{
+    "image":  "python:3.13-slim-bookworm",
+    "amd64Manifest":  {
+                          "annotations":  {
+                                              "com.docker.official-images.bashbrew.arch":  "amd64",
+                                              "org.opencontainers.image.base.digest":  "sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f",
+                                              "org.opencontainers.image.base.name":  "debian:bookworm-slim",
+                                              "org.opencontainers.image.created":  "2026-11-24T04:53:04Z",
+                                              "org.opencontainers.image.revision":  "152874b138f0b1c4699fbdcb52b174608cfbfff5",
+                                              "org.opencontainers.image.source":  "https://github.com/docker-library/python.git#152874b138f0b1c4699fbdcb52b174608cfbfff5:3.13/slim-bookworm",
+                                              "org.opencontainers.image.url":  "https://hub.docker.com/_/python",
+                                              "org.opencontainers.image.version":  "3.13.18-slim-bookworm"
+                                          },
+                          "digest":  "sha256:1284ed9f6807edb3fb05db99bce501971395b964ea445bc6d19d4eb5712ffeb6",
+                          "mediaType":  "application/vnd.oci.image.manifest.v1+json",
+                          "platform":  {
+                                           "architecture":  "amd64",
+                                           "os":  "linux"
+                                       },
+                          "size":  1752
+                      },
+    "packages":  [
+                     {
+                         "name":  "libc-bin",
+                         "versionInfo":  "2.36-9+deb12u14"
+                     },
+                     {
+                         "name":  "libc6",
+                         "versionInfo":  "2.36-9+deb12u14"
+                     },
+                     {
+                         "name":  "libssl3",
+                         "versionInfo":  "3.0.22-1~deb12u2"
+                     },
+                     {
+                         "name":  "libzstd1",
+                         "versionInfo":  "1.5.4+dfsg2-5"
+                     },
+                     {
+                         "name":  "openssl",
+                         "versionInfo":  "3.0.22-1~deb12u2"
+                     },
+                     {
+                         "name":  "tar",
+                         "versionInfo":  "1.34+dfsg-1.2+deb12u1"
+                     }
+                 ]
+}

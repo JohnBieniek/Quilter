@@ -1,19 +1,84 @@
+name: quilter-local
+
+# The preflight does not grant this approval while any review blocker remains.
+x-reviewed-build: &reviewed-build
+  SECURITY_REVIEW: ${QUILTER_BUILD_APPROVAL:?Build blocked. Read security/STATUS.md and run security/preflight.py.}
+
+x-local-service: &local-service
+  platform: linux/amd64
+  user: "10001:10001"
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  cpus: 1
+  networks: [local]
+  logging:
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: "2"
+
 services:
   backend:
-    build: ./backend
+    <<: *local-service
+    build:
+      context: ./backend
+      args: *reviewed-build
     ports:
-      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+      - "127.0.0.1:8080:8080"
+    mem_limit: 512m
+    memswap_limit: 512m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
     volumes:
-      - ./backend:/app
+      - type: bind
+        source: ./backend/main.py
+        target: /app/main.py
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./backend/server
+        target: /app/server
+        read_only: true
+        bind:
+          create_host_path: false
   frontend:
-    build: ./frontend
+    <<: *local-service
+    build:
+      context: ./frontend
+      args: *reviewed-build
     ports:
-      - "127.0.0.1:${FRONTEND_PORT:-5173}:5173"
+      - "127.0.0.1:5173:5173"
     environment:
       BACKEND_URL: http://backend:8080
-    depends_on:
-      - backend
+    depends_on: [backend]
+    mem_limit: 1g
+    memswap_limit: 1g
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777
     volumes:
-      - ./frontend/src:/app/src
-      - ./frontend/index.html:/app/index.html
-      - ./frontend/vite.config.ts:/app/vite.config.ts
+      - type: bind
+        source: ./frontend/src
+        target: /app/src
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./frontend/index.html
+        target: /app/index.html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./frontend/vite.config.ts
+        target: /app/vite.config.ts
+        read_only: true
+        bind:
+          create_host_path: false
+
+networks:
+  local:
+    internal: true

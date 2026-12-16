@@ -1,2 +1,25 @@
-.venv
+# Only reviewed source and dependency manifests enter the build context.
+**
+!pyproject.toml
+!uv.lock
+!main.py
+!server/
+!server/**
+!tests/
+!tests/**
 **/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/.git
+**/.npmrc
+**/*.key
+**/*.pem
+**/*credentials*
+**/*secret*
+**/.yarnrc.yml
+**/*.crt
+**/*.p12
+**/*.pfx
+**/*.cer
+**/*.der

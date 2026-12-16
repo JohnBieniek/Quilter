@@ -1,0 +1,580 @@
+{
+  "image": "library/node@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+  "observedAt": "2026-12-16T23:37:01.508773+00:00",
+  "method": "Downloaded and SHA-256 verified layers; read selected regular archive members only; no extraction to filesystem, image execution or build.",
+  "layers": [
+    {
+      "digest": "sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+      "size": 28247960,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:27e98448a7009784b903749e5ae4a750cb1f64475ede66e1e555a8a0d327e635",
+      "size": 3310,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:230619265295a29a96298bdf5c900d1ea44b30f47596d221fcd948c53f1ee03f",
+      "size": 51311607,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:b54500babeb9eebe5d49d713ab0a60d09103909079fbd2c51458c5ac00a302e4",
+      "size": 1713044,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:c08859d11dfd17e559029f47b5a0ad7923e4985f56f0083439c7f935f97b72e8",
+      "size": 449,
+      "sha256Verified": true
+    }
+  ],
+  "installedDebianPackages": [
+    {
+      "Package": "adduser",
+      "Version": "3.134",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "apt",
+      "Version": "2.6.2",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "base-files",
+      "Version": "12.4+deb12u15",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "base-passwd",
+      "Version": "3.6.1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "bash",
+      "Version": "5.2.15-2+b13",
+      "Source": "bash (5.2.15-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "bsdutils",
+      "Version": "1:2.38.1-5+deb12u3",
+      "Source": "util-linux (2.38.1-5+deb12u3)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "coreutils",
+      "Version": "9.1-1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "dash",
+      "Version": "0.5.12-2",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "debconf",
+      "Version": "1.5.82",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "debian-archive-keyring",
+      "Version": "2023.3+deb12u2",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "debianutils",
+      "Version": "5.7-0.5~deb12u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "diffutils",
+      "Version": "1:3.8-4",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "dpkg",
+      "Version": "1.21.23",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "e2fsprogs",
+      "Version": "1.47.0-2+b2",
+      "Source": "e2fsprogs (1.47.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "findutils",
+      "Version": "4.9.0-4",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "gcc-12-base",
+      "Version": "12.2.0-14+deb12u1",
+      "Source": "gcc-12",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "gpgv",
+      "Version": "2.2.40-1.1+deb12u2",
+      "Source": "gnupg2",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "grep",
+      "Version": "3.8-5",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "gzip",
+      "Version": "1.12-1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "hostname",
+      "Version": "3.23+nmu1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "init-system-helpers",
+      "Version": "1.65.2+deb12u1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "libacl1",
+      "Version": "2.3.1-3",
+      "Source": "acl",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libapt-pkg6.0",
+      "Version": "2.6.2",
+      "Source": "apt",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libattr1",
+      "Version": "1:2.5.1-4",
+      "Source": "attr",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libaudit-common",
+      "Version": "1:3.0.9-1",
+      "Source": "audit",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libaudit1",
+      "Version": "1:3.0.9-1",
+      "Source": "audit",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libblkid1",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libbz2-1.0",
+      "Version": "1.0.8-5+b1",
+      "Source": "bzip2 (1.0.8-5)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libc-bin",
+      "Version": "2.36-9+deb12u14",
+      "Source": "glibc",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.36-9+deb12u14",
+      "Source": "glibc",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcap-ng0",
+      "Version": "0.8.3-1+b3",
+      "Source": "libcap-ng (0.8.3-1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcap2",
+      "Version": "1:2.66-4+deb12u3+b1",
+      "Source": "libcap2 (1:2.66-4+deb12u3)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcom-err2",
+      "Version": "1.47.0-2+b2",
+      "Source": "e2fsprogs (1.47.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcrypt1",
+      "Version": "1:4.4.33-2",
+      "Source": "libxcrypt",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libdb5.3",
+      "Version": "5.3.28+dfsg2-1",
+      "Source": "db5.3",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libdebconfclient0",
+      "Version": "0.270",
+      "Source": "cdebconf",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libext2fs2",
+      "Version": "1.47.0-2+b2",
+      "Source": "e2fsprogs (1.47.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libffi8",
+      "Version": "3.4.4-1",
+      "Source": "libffi",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgcc-s1",
+      "Version": "12.2.0-14+deb12u1",
+      "Source": "gcc-12",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgcrypt20",
+      "Version": "1.10.1-3+deb12u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgmp10",
+      "Version": "2:6.2.1+dfsg1-1.1",
+      "Source": "gmp",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgnutls30",
+      "Version": "3.7.9-2+deb12u7",
+      "Source": "gnutls28",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgpg-error0",
+      "Version": "1.46-1",
+      "Source": "libgpg-error",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libhogweed6",
+      "Version": "3.8.1-2",
+      "Source": "nettle",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libidn2-0",
+      "Version": "2.3.3-1+b1",
+      "Source": "libidn2 (2.3.3-1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "liblz4-1",
+      "Version": "1.9.4-1",
+      "Source": "lz4",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "liblzma5",
+      "Version": "5.4.1-1+deb12u2",
+      "Source": "xz-utils",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libmd0",
+      "Version": "1.0.4-2",
+      "Source": "libmd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libmount1",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libnettle8",
+      "Version": "3.8.1-2",
+      "Source": "nettle",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libp11-kit0",
+      "Version": "0.24.1-2",
+      "Source": "p11-kit",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-modules",
+      "Version": "1.5.2-6+deb12u2",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-modules-bin",
+      "Version": "1.5.2-6+deb12u2",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-runtime",
+      "Version": "1.5.2-6+deb12u2",
+      "Source": "pam",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libpam0g",
+      "Version": "1.5.2-6+deb12u2",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpcre2-8-0",
+      "Version": "10.42-1+deb12u2",
+      "Source": "pcre2",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libseccomp2",
+      "Version": "2.5.4-1+deb12u1",
+      "Source": "libseccomp",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libselinux1",
+      "Version": "3.4-1+b6",
+      "Source": "libselinux (3.4-1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsemanage-common",
+      "Version": "3.4-1",
+      "Source": "libsemanage",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libsemanage2",
+      "Version": "3.4-1+b5",
+      "Source": "libsemanage (3.4-1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsepol2",
+      "Version": "3.4-2.1",
+      "Source": "libsepol",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsmartcols1",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libss2",
+      "Version": "1.47.0-2+b2",
+      "Source": "e2fsprogs (1.47.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libstdc++6",
+      "Version": "12.2.0-14+deb12u1",
+      "Source": "gcc-12",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsystemd0",
+      "Version": "252.39-1~deb12u2",
+      "Source": "systemd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libtasn1-6",
+      "Version": "4.19.0-2+deb12u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libtinfo6",
+      "Version": "6.4-4",
+      "Source": "ncurses",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libudev1",
+      "Version": "252.39-1~deb12u2",
+      "Source": "systemd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libunistring2",
+      "Version": "1.0-2",
+      "Source": "libunistring",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libuuid1",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libxxhash0",
+      "Version": "0.8.1-1",
+      "Source": "xxhash",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libzstd1",
+      "Version": "1.5.4+dfsg2-5",
+      "Source": "libzstd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "login",
+      "Version": "1:4.13+dfsg1-1+deb12u2",
+      "Source": "shadow",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "logsave",
+      "Version": "1.47.0-2+b2",
+      "Source": "e2fsprogs (1.47.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "mawk",
+      "Version": "1.3.4.20200120-3.1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "mount",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "ncurses-base",
+      "Version": "6.4-4",
+      "Source": "ncurses",
+      "Architecture": "all"
+    },
+    {
+      "Package": "ncurses-bin",
+      "Version": "6.4-4",
+      "Source": "ncurses",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "passwd",
+      "Version": "1:4.13+dfsg1-1+deb12u2",
+      "Source": "shadow",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "perl-base",
+      "Version": "5.36.0-7+deb12u4",
+      "Source": "perl",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "sed",
+      "Version": "4.9-1+deb12u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "sysvinit-utils",
+      "Version": "3.06-4",
+      "Source": "sysvinit",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "tar",
+      "Version": "1.34+dfsg-1.2+deb12u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "tzdata",
+      "Version": "2026f-0+deb12u1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "usr-is-merged",
+      "Version": "37~deb12u1",
+      "Source": "usrmerge",
+      "Architecture": "all"
+    },
+    {
+      "Package": "util-linux",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "util-linux-extra",
+      "Version": "2.38.1-5+deb12u3",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "zlib1g",
+      "Version": "1:1.2.13.dfsg-1",
+      "Source": "zlib",
+      "Architecture": "amd64"
+    }
+  ],
+  "npmPackages": {
+    "usr/local/lib/node_modules/npm/node_modules/glob/package.json": {
+      "name": "glob",
+      "version": "13.0.6"
+    },
+    "usr/local/lib/node_modules/npm/node_modules/minimatch/package.json": {
+      "name": "minimatch",
+      "version": "10.2.5"
+    },
+    "usr/local/lib/node_modules/npm/node_modules/tar/package.json": {
+      "name": "tar",
+      "version": "7.5.22"
+    },
+    "usr/local/lib/node_modules/npm/package.json": {
+      "name": "npm",
+      "version": "11.21.3"
+    }
+  }
+}

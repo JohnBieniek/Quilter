@@ -1,0 +1,7 @@
+{
+  "title": "Sample project data",
+  "items": [
+    {"name": "First item", "complete": true},
+    {"name": "Next item", "complete": false}
+  ]
+}

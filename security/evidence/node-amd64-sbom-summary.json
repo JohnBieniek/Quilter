@@ -1,0 +1,1923 @@
+{
+  "source": "Published registry SPDX attestation for the reviewed linux/amd64 manifest.",
+  "fullEvidenceSha256": "c0d1a879c72b54f27b61ac4de56479ab9e8b3f66177a1f1a0363cbddc5bb1482",
+  "packageCount": 274,
+  "packages": [
+    {
+      "name": "sbom",
+      "version": null,
+      "purls": []
+    },
+    {
+      "name": "acl",
+      "version": "2.3.1-3",
+      "purls": [
+        "pkg:deb/debian/acl@2.3.1-3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "adduser",
+      "version": "3.134",
+      "purls": [
+        "pkg:deb/debian/adduser@3.134?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "apt",
+      "version": "2.6.2",
+      "purls": [
+        "pkg:deb/debian/apt@2.6.2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "attr",
+      "version": "1:2.5.1-4",
+      "purls": [
+        "pkg:deb/debian/attr@1%3A2.5.1-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "audit",
+      "version": "1:3.0.9-1",
+      "purls": [
+        "pkg:deb/debian/audit@1%3A3.0.9-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "base-files",
+      "version": "12.4+deb12u15",
+      "purls": [
+        "pkg:deb/debian/base-files@12.4%2Bdeb12u15?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "base-passwd",
+      "version": "3.6.1",
+      "purls": [
+        "pkg:deb/debian/base-passwd@3.6.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "bash",
+      "version": "5.2.15-2+b13",
+      "purls": [
+        "pkg:deb/debian/bash@5.2.15-2%2Bb13?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "bsdutils",
+      "version": "1:2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8-5",
+      "purls": [
+        "pkg:deb/debian/bzip2@1.0.8-5?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "cdebconf",
+      "version": "0.270",
+      "purls": [
+        "pkg:deb/debian/cdebconf@0.270?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "coreutils",
+      "version": "9.1-1",
+      "purls": [
+        "pkg:deb/debian/coreutils@9.1-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "dash",
+      "version": "0.5.12-2",
+      "purls": [
+        "pkg:deb/debian/dash@0.5.12-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "db5.3",
+      "version": "5.3.28+dfsg2-1",
+      "purls": [
+        "pkg:deb/debian/db5.3@5.3.28%2Bdfsg2-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "debconf",
+      "version": "1.5.82",
+      "purls": [
+        "pkg:deb/debian/debconf@1.5.82?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "debian-archive-keyring",
+      "version": "2023.3+deb12u2",
+      "purls": [
+        "pkg:deb/debian/debian-archive-keyring@2023.3%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "debianutils",
+      "version": "5.7-0.5~deb12u1",
+      "purls": [
+        "pkg:deb/debian/debianutils@5.7-0.5~deb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "diffutils",
+      "version": "1:3.8-4",
+      "purls": [
+        "pkg:deb/debian/diffutils@1%3A3.8-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "dpkg",
+      "version": "1.21.23",
+      "purls": [
+        "pkg:deb/debian/dpkg@1.21.23?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "e2fsprogs",
+      "version": "1.47.0-2+b2",
+      "purls": [
+        "pkg:deb/debian/e2fsprogs@1.47.0-2%2Bb2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "e2fsprogs",
+      "version": "1.47.0-2",
+      "purls": [
+        "pkg:deb/debian/e2fsprogs@1.47.0-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "findutils",
+      "version": "4.9.0-4",
+      "purls": [
+        "pkg:deb/debian/findutils@4.9.0-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gcc-12-base",
+      "version": "12.2.0-14+deb12u1",
+      "purls": [
+        "pkg:deb/debian/gcc-12-base@12.2.0-14%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gcc-12",
+      "version": "12.2.0-14+deb12u1",
+      "purls": [
+        "pkg:deb/debian/gcc-12@12.2.0-14%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "glibc",
+      "version": "2.36-9+deb12u14",
+      "purls": [
+        "pkg:deb/debian/glibc@2.36-9%2Bdeb12u14?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gmp",
+      "version": "2:6.2.1+dfsg1-1.1",
+      "purls": [
+        "pkg:deb/debian/gmp@2%3A6.2.1%2Bdfsg1-1.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gnupg2",
+      "version": "2.2.40-1.1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/gnupg2@2.2.40-1.1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gnutls28",
+      "version": "3.7.9-2+deb12u7",
+      "purls": [
+        "pkg:deb/debian/gnutls28@3.7.9-2%2Bdeb12u7?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gpgv",
+      "version": "2.2.40-1.1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/gpgv@2.2.40-1.1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "grep",
+      "version": "3.8-5",
+      "purls": [
+        "pkg:deb/debian/grep@3.8-5?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "gzip",
+      "version": "1.12-1",
+      "purls": [
+        "pkg:deb/debian/gzip@1.12-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "hostname",
+      "version": "3.23+nmu1",
+      "purls": [
+        "pkg:deb/debian/hostname@3.23%2Bnmu1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "init-system-helpers",
+      "version": "1.65.2+deb12u1",
+      "purls": [
+        "pkg:deb/debian/init-system-helpers@1.65.2%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libacl1",
+      "version": "2.3.1-3",
+      "purls": [
+        "pkg:deb/debian/libacl1@2.3.1-3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libapt-pkg6.0",
+      "version": "2.6.2",
+      "purls": [
+        "pkg:deb/debian/libapt-pkg6.0@2.6.2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libattr1",
+      "version": "1:2.5.1-4",
+      "purls": [
+        "pkg:deb/debian/libattr1@1%3A2.5.1-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libaudit-common",
+      "version": "1:3.0.9-1",
+      "purls": [
+        "pkg:deb/debian/libaudit-common@1%3A3.0.9-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libaudit1",
+      "version": "1:3.0.9-1",
+      "purls": [
+        "pkg:deb/debian/libaudit1@1%3A3.0.9-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libblkid1",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5+b1",
+      "purls": [
+        "pkg:deb/debian/libbz2-1.0@1.0.8-5%2Bb1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libc-bin",
+      "version": "2.36-9+deb12u14",
+      "purls": [
+        "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u14?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libc6",
+      "version": "2.36-9+deb12u14",
+      "purls": [
+        "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libcap-ng0",
+      "version": "0.8.3-1+b3",
+      "purls": [
+        "pkg:deb/debian/libcap-ng0@0.8.3-1%2Bb3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libcap-ng",
+      "version": "0.8.3-1",
+      "purls": [
+        "pkg:deb/debian/libcap-ng@0.8.3-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libcap2",
+      "version": "1:2.66-4+deb12u3+b1",
+      "purls": [
+        "pkg:deb/debian/libcap2@1%3A2.66-4%2Bdeb12u3%2Bb1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libcom-err2",
+      "version": "1.47.0-2+b2",
+      "purls": [
+        "pkg:deb/debian/libcom-err2@1.47.0-2%2Bb2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libcrypt1",
+      "version": "1:4.4.33-2",
+      "purls": [
+        "pkg:deb/debian/libcrypt1@1%3A4.4.33-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libdb5.3",
+      "version": "5.3.28+dfsg2-1",
+      "purls": [
+        "pkg:deb/debian/libdb5.3@5.3.28%2Bdfsg2-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libdebconfclient0",
+      "version": "0.270",
+      "purls": [
+        "pkg:deb/debian/libdebconfclient0@0.270?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libext2fs2",
+      "version": "1.47.0-2+b2",
+      "purls": [
+        "pkg:deb/debian/libext2fs2@1.47.0-2%2Bb2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libffi8",
+      "version": "3.4.4-1",
+      "purls": [
+        "pkg:deb/debian/libffi8@3.4.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libffi",
+      "version": "3.4.4-1",
+      "purls": [
+        "pkg:deb/debian/libffi@3.4.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgcc-s1",
+      "version": "12.2.0-14+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libgcc-s1@12.2.0-14%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgcrypt20",
+      "version": "1.10.1-3+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgmp10",
+      "version": "2:6.2.1+dfsg1-1.1",
+      "purls": [
+        "pkg:deb/debian/libgmp10@2%3A6.2.1%2Bdfsg1-1.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgnutls30",
+      "version": "3.7.9-2+deb12u7",
+      "purls": [
+        "pkg:deb/debian/libgnutls30@3.7.9-2%2Bdeb12u7?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgpg-error0",
+      "version": "1.46-1",
+      "purls": [
+        "pkg:deb/debian/libgpg-error0@1.46-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.46-1",
+      "purls": [
+        "pkg:deb/debian/libgpg-error@1.46-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libhogweed6",
+      "version": "3.8.1-2",
+      "purls": [
+        "pkg:deb/debian/libhogweed6@3.8.1-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libidn2-0",
+      "version": "2.3.3-1+b1",
+      "purls": [
+        "pkg:deb/debian/libidn2-0@2.3.3-1%2Bb1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.3-1",
+      "purls": [
+        "pkg:deb/debian/libidn2@2.3.3-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "liblz4-1",
+      "version": "1.9.4-1",
+      "purls": [
+        "pkg:deb/debian/liblz4-1@1.9.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "liblzma5",
+      "version": "5.4.1-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/liblzma5@5.4.1-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libmd0",
+      "version": "1.0.4-2",
+      "purls": [
+        "pkg:deb/debian/libmd0@1.0.4-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libmd",
+      "version": "1.0.4-2",
+      "purls": [
+        "pkg:deb/debian/libmd@1.0.4-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libmount1",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libnettle8",
+      "version": "3.8.1-2",
+      "purls": [
+        "pkg:deb/debian/libnettle8@3.8.1-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libp11-kit0",
+      "version": "0.24.1-2",
+      "purls": [
+        "pkg:deb/debian/libp11-kit0@0.24.1-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libpam-modules-bin",
+      "version": "1.5.2-6+deb12u2",
+      "purls": [
+        "pkg:deb/debian/libpam-modules-bin@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libpam-modules",
+      "version": "1.5.2-6+deb12u2",
+      "purls": [
+        "pkg:deb/debian/libpam-modules@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libpam-runtime",
+      "version": "1.5.2-6+deb12u2",
+      "purls": [
+        "pkg:deb/debian/libpam-runtime@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libpam0g",
+      "version": "1.5.2-6+deb12u2",
+      "purls": [
+        "pkg:deb/debian/libpam0g@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libpcre2-8-0",
+      "version": "10.42-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/libpcre2-8-0@10.42-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libseccomp2",
+      "version": "2.5.4-1+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libseccomp2@2.5.4-1%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libseccomp",
+      "version": "2.5.4-1+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libseccomp@2.5.4-1%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libselinux1",
+      "version": "3.4-1+b6",
+      "purls": [
+        "pkg:deb/debian/libselinux1@3.4-1%2Bb6?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libselinux",
+      "version": "3.4-1",
+      "purls": [
+        "pkg:deb/debian/libselinux@3.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsemanage-common",
+      "version": "3.4-1",
+      "purls": [
+        "pkg:deb/debian/libsemanage-common@3.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsemanage2",
+      "version": "3.4-1+b5",
+      "purls": [
+        "pkg:deb/debian/libsemanage2@3.4-1%2Bb5?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsemanage",
+      "version": "3.4-1",
+      "purls": [
+        "pkg:deb/debian/libsemanage@3.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsepol2",
+      "version": "3.4-2.1",
+      "purls": [
+        "pkg:deb/debian/libsepol2@3.4-2.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsepol",
+      "version": "3.4-2.1",
+      "purls": [
+        "pkg:deb/debian/libsepol@3.4-2.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsmartcols1",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libss2",
+      "version": "1.47.0-2+b2",
+      "purls": [
+        "pkg:deb/debian/libss2@1.47.0-2%2Bb2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libstdc++6",
+      "version": "12.2.0-14+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libstdc%2B%2B6@12.2.0-14%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libsystemd0",
+      "version": "252.39-1~deb12u2",
+      "purls": [
+        "pkg:deb/debian/libsystemd0@252.39-1~deb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libtasn1-6",
+      "version": "4.19.0-2+deb12u1",
+      "purls": [
+        "pkg:deb/debian/libtasn1-6@4.19.0-2%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libtinfo6",
+      "version": "6.4-4",
+      "purls": [
+        "pkg:deb/debian/libtinfo6@6.4-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libudev1",
+      "version": "252.39-1~deb12u2",
+      "purls": [
+        "pkg:deb/debian/libudev1@252.39-1~deb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libunistring2",
+      "version": "1.0-2",
+      "purls": [
+        "pkg:deb/debian/libunistring2@1.0-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libunistring",
+      "version": "1.0-2",
+      "purls": [
+        "pkg:deb/debian/libunistring@1.0-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libuuid1",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libxcrypt",
+      "version": "1:4.4.33-2",
+      "purls": [
+        "pkg:deb/debian/libxcrypt@1%3A4.4.33-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libxxhash0",
+      "version": "0.8.1-1",
+      "purls": [
+        "pkg:deb/debian/libxxhash0@0.8.1-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libzstd1",
+      "version": "1.5.4+dfsg2-5",
+      "purls": [
+        "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "libzstd",
+      "version": "1.5.4+dfsg2-5",
+      "purls": [
+        "pkg:deb/debian/libzstd@1.5.4%2Bdfsg2-5?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "logsave",
+      "version": "1.47.0-2+b2",
+      "purls": [
+        "pkg:deb/debian/logsave@1.47.0-2%2Bb2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "lz4",
+      "version": "1.9.4-1",
+      "purls": [
+        "pkg:deb/debian/lz4@1.9.4-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "mawk",
+      "version": "1.3.4.20200120-3.1",
+      "purls": [
+        "pkg:deb/debian/mawk@1.3.4.20200120-3.1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "mount",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "ncurses-base",
+      "version": "6.4-4",
+      "purls": [
+        "pkg:deb/debian/ncurses-base@6.4-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "ncurses-bin",
+      "version": "6.4-4",
+      "purls": [
+        "pkg:deb/debian/ncurses-bin@6.4-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "ncurses",
+      "version": "6.4-4",
+      "purls": [
+        "pkg:deb/debian/ncurses@6.4-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "nettle",
+      "version": "3.8.1-2",
+      "purls": [
+        "pkg:deb/debian/nettle@3.8.1-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.24.1-2",
+      "purls": [
+        "pkg:deb/debian/p11-kit@0.24.1-2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "pam",
+      "version": "1.5.2-6+deb12u2",
+      "purls": [
+        "pkg:deb/debian/pam@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "pcre2",
+      "version": "10.42-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/pcre2@10.42-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "perl-base",
+      "version": "5.36.0-7+deb12u4",
+      "purls": [
+        "pkg:deb/debian/perl-base@5.36.0-7%2Bdeb12u4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "perl",
+      "version": "5.36.0-7+deb12u4",
+      "purls": [
+        "pkg:deb/debian/perl@5.36.0-7%2Bdeb12u4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "sed",
+      "version": "4.9-1+deb12u1",
+      "purls": [
+        "pkg:deb/debian/sed@4.9-1%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "shadow",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/shadow@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "systemd",
+      "version": "252.39-1~deb12u2",
+      "purls": [
+        "pkg:deb/debian/systemd@252.39-1~deb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "sysvinit-utils",
+      "version": "3.06-4",
+      "purls": [
+        "pkg:deb/debian/sysvinit-utils@3.06-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "sysvinit",
+      "version": "3.06-4",
+      "purls": [
+        "pkg:deb/debian/sysvinit@3.06-4?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "tar",
+      "version": "1.34+dfsg-1.2+deb12u1",
+      "purls": [
+        "pkg:deb/debian/tar@1.34%2Bdfsg-1.2%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "tzdata",
+      "version": "2026f-0+deb12u1",
+      "purls": [
+        "pkg:deb/debian/tzdata@2026f-0%2Bdeb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "usr-is-merged",
+      "version": "37~deb12u1",
+      "purls": [
+        "pkg:deb/debian/usr-is-merged@37~deb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "usrmerge",
+      "version": "37~deb12u1",
+      "purls": [
+        "pkg:deb/debian/usrmerge@37~deb12u1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "util-linux-extra",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "util-linux",
+      "version": "2.38.1-5+deb12u3",
+      "purls": [
+        "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "xxhash",
+      "version": "0.8.1-1",
+      "purls": [
+        "pkg:deb/debian/xxhash@0.8.1-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "xz-utils",
+      "version": "5.4.1-1+deb12u2",
+      "purls": [
+        "pkg:deb/debian/xz-utils@5.4.1-1%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.2.13.dfsg-1",
+      "purls": [
+        "pkg:deb/debian/zlib1g@1%3A1.2.13.dfsg-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "zlib",
+      "version": "1:1.2.13.dfsg-1",
+      "purls": [
+        "pkg:deb/debian/zlib@1%3A1.2.13.dfsg-1?os_distro=bookworm&os_name=debian&os_version=12"
+      ]
+    },
+    {
+      "name": "@gar/promise-retry",
+      "version": "1.0.3",
+      "purls": [
+        "pkg:npm/%40gar/promise-retry@1.0.3"
+      ]
+    },
+    {
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "purls": [
+        "pkg:npm/%40isaacs/fs-minipass@4.0.1"
+      ]
+    },
+    {
+      "name": "@isaacs/string-locale-compare",
+      "version": "1.1.0",
+      "purls": [
+        "pkg:npm/%40isaacs/string-locale-compare@1.1.0"
+      ]
+    },
+    {
+      "name": "@npmcli/agent",
+      "version": "4.0.2",
+      "purls": [
+        "pkg:npm/%40npmcli/agent@4.0.2"
+      ]
+    },
+    {
+      "name": "@npmcli/arborist",
+      "version": "9.9.4",
+      "purls": [
+        "pkg:npm/%40npmcli/arborist@9.9.4"
+      ]
+    },
+    {
+      "name": "@npmcli/config",
+      "version": "10.14.1",
+      "purls": [
+        "pkg:npm/%40npmcli/config@10.14.1"
+      ]
+    },
+    {
+      "name": "@npmcli/fs",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/fs@5.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/git",
+      "version": "7.0.2",
+      "purls": [
+        "pkg:npm/%40npmcli/git@7.0.2"
+      ]
+    },
+    {
+      "name": "@npmcli/installed-package-contents",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/installed-package-contents@4.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/map-workspaces",
+      "version": "5.0.3",
+      "purls": [
+        "pkg:npm/%40npmcli/map-workspaces@5.0.3"
+      ]
+    },
+    {
+      "name": "@npmcli/metavuln-calculator",
+      "version": "9.0.3",
+      "purls": [
+        "pkg:npm/%40npmcli/metavuln-calculator@9.0.3"
+      ]
+    },
+    {
+      "name": "@npmcli/name-from-folder",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/name-from-folder@4.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/node-gyp",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/node-gyp@5.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/package-json",
+      "version": "7.0.5",
+      "purls": [
+        "pkg:npm/%40npmcli/package-json@7.0.5"
+      ]
+    },
+    {
+      "name": "@npmcli/promise-spawn",
+      "version": "9.0.2",
+      "purls": [
+        "pkg:npm/%40npmcli/promise-spawn@9.0.2"
+      ]
+    },
+    {
+      "name": "@npmcli/query",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/query@5.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/redact",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/%40npmcli/redact@4.0.0"
+      ]
+    },
+    {
+      "name": "@npmcli/run-script",
+      "version": "10.0.4",
+      "purls": [
+        "pkg:npm/%40npmcli/run-script@10.0.4"
+      ]
+    },
+    {
+      "name": "@sigstore/bundle",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/%40sigstore/bundle@4.0.0"
+      ]
+    },
+    {
+      "name": "@sigstore/core",
+      "version": "3.2.1",
+      "purls": [
+        "pkg:npm/%40sigstore/core@3.2.1"
+      ]
+    },
+    {
+      "name": "@sigstore/protobuf-specs",
+      "version": "0.5.1",
+      "purls": [
+        "pkg:npm/%40sigstore/protobuf-specs@0.5.1"
+      ]
+    },
+    {
+      "name": "@sigstore/sign",
+      "version": "4.1.1",
+      "purls": [
+        "pkg:npm/%40sigstore/sign@4.1.1"
+      ]
+    },
+    {
+      "name": "@sigstore/tuf",
+      "version": "4.0.2",
+      "purls": [
+        "pkg:npm/%40sigstore/tuf@4.0.2"
+      ]
+    },
+    {
+      "name": "@sigstore/verify",
+      "version": "3.1.1",
+      "purls": [
+        "pkg:npm/%40sigstore/verify@3.1.1"
+      ]
+    },
+    {
+      "name": "@tufjs/canonical-json",
+      "version": "2.0.0",
+      "purls": [
+        "pkg:npm/%40tufjs/canonical-json@2.0.0"
+      ]
+    },
+    {
+      "name": "@tufjs/models",
+      "version": "4.1.0",
+      "purls": [
+        "pkg:npm/%40tufjs/models@4.1.0"
+      ]
+    },
+    {
+      "name": "abbrev",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/abbrev@4.0.0"
+      ]
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "purls": [
+        "pkg:npm/agent-base@7.1.4"
+      ]
+    },
+    {
+      "name": "aproba",
+      "version": "2.1.0",
+      "purls": [
+        "pkg:npm/aproba@2.1.0"
+      ]
+    },
+    {
+      "name": "archy",
+      "version": "1.0.0",
+      "purls": [
+        "pkg:npm/archy@1.0.0"
+      ]
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "purls": [
+        "pkg:npm/balanced-match@4.0.4"
+      ]
+    },
+    {
+      "name": "bin-links",
+      "version": "6.0.3",
+      "purls": [
+        "pkg:npm/bin-links@6.0.3"
+      ]
+    },
+    {
+      "name": "binary-extensions",
+      "version": "3.1.0",
+      "purls": [
+        "pkg:npm/binary-extensions@3.1.0"
+      ]
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.0.12",
+      "purls": [
+        "pkg:npm/brace-expansion@5.0.12"
+      ]
+    },
+    {
+      "name": "cacache",
+      "version": "20.0.4",
+      "purls": [
+        "pkg:npm/cacache@20.0.4"
+      ]
+    },
+    {
+      "name": "chalk",
+      "version": "5.6.2",
+      "purls": [
+        "pkg:npm/chalk@5.6.2"
+      ]
+    },
+    {
+      "name": "chownr",
+      "version": "3.0.0",
+      "purls": [
+        "pkg:npm/chownr@3.0.0"
+      ]
+    },
+    {
+      "name": "ci-info",
+      "version": "4.4.0",
+      "purls": [
+        "pkg:npm/ci-info@4.4.0"
+      ]
+    },
+    {
+      "name": "cidr-regex",
+      "version": "5.0.5",
+      "purls": [
+        "pkg:npm/cidr-regex@5.0.5"
+      ]
+    },
+    {
+      "name": "cmd-shim",
+      "version": "8.0.0",
+      "purls": [
+        "pkg:npm/cmd-shim@8.0.0"
+      ]
+    },
+    {
+      "name": "common-ancestor-path",
+      "version": "2.0.0",
+      "purls": [
+        "pkg:npm/common-ancestor-path@2.0.0"
+      ]
+    },
+    {
+      "name": "corepack",
+      "version": "0.37.0",
+      "purls": [
+        "pkg:npm/corepack@0.37.0"
+      ]
+    },
+    {
+      "name": "cssesc",
+      "version": "3.0.0",
+      "purls": [
+        "pkg:npm/cssesc@3.0.0"
+      ]
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "purls": [
+        "pkg:npm/debug@4.4.3"
+      ]
+    },
+    {
+      "name": "diff",
+      "version": "8.0.4",
+      "purls": [
+        "pkg:npm/diff@8.0.4"
+      ]
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1",
+      "purls": [
+        "pkg:npm/env-paths@2.2.1"
+      ]
+    },
+    {
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "purls": [
+        "pkg:npm/exponential-backoff@3.1.3"
+      ]
+    },
+    {
+      "name": "fastest-levenshtein",
+      "version": "1.0.16",
+      "purls": [
+        "pkg:npm/fastest-levenshtein@1.0.16"
+      ]
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "purls": [
+        "pkg:npm/fdir@6.5.0"
+      ]
+    },
+    {
+      "name": "fs-minipass",
+      "version": "3.0.3",
+      "purls": [
+        "pkg:npm/fs-minipass@3.0.3"
+      ]
+    },
+    {
+      "name": "glob",
+      "version": "13.0.6",
+      "purls": [
+        "pkg:npm/glob@13.0.6"
+      ]
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.11",
+      "purls": [
+        "pkg:npm/graceful-fs@4.2.11"
+      ]
+    },
+    {
+      "name": "hosted-git-info",
+      "version": "9.0.3",
+      "purls": [
+        "pkg:npm/hosted-git-info@9.0.3"
+      ]
+    },
+    {
+      "name": "http-cache-semantics",
+      "version": "4.3.0",
+      "purls": [
+        "pkg:npm/http-cache-semantics@4.3.0"
+      ]
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "purls": [
+        "pkg:npm/http-proxy-agent@7.0.2"
+      ]
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "purls": [
+        "pkg:npm/https-proxy-agent@7.0.6"
+      ]
+    },
+    {
+      "name": "iconv-lite",
+      "version": "0.7.2",
+      "purls": [
+        "pkg:npm/iconv-lite@0.7.2"
+      ]
+    },
+    {
+      "name": "ignore-walk",
+      "version": "8.0.0",
+      "purls": [
+        "pkg:npm/ignore-walk@8.0.0"
+      ]
+    },
+    {
+      "name": "ini",
+      "version": "6.0.0",
+      "purls": [
+        "pkg:npm/ini@6.0.0"
+      ]
+    },
+    {
+      "name": "init-package-json",
+      "version": "8.2.5",
+      "purls": [
+        "pkg:npm/init-package-json@8.2.5"
+      ]
+    },
+    {
+      "name": "ip-address",
+      "version": "10.7.5",
+      "purls": [
+        "pkg:npm/ip-address@10.7.5"
+      ]
+    },
+    {
+      "name": "is-cidr",
+      "version": "6.0.4",
+      "purls": [
+        "pkg:npm/is-cidr@6.0.4"
+      ]
+    },
+    {
+      "name": "isexe",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/isexe@4.0.0"
+      ]
+    },
+    {
+      "name": "json-parse-even-better-errors",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/json-parse-even-better-errors@5.0.0"
+      ]
+    },
+    {
+      "name": "json-stringify-nice",
+      "version": "1.1.4",
+      "purls": [
+        "pkg:npm/json-stringify-nice@1.1.4"
+      ]
+    },
+    {
+      "name": "jsonparse",
+      "version": "1.3.1",
+      "purls": [
+        "pkg:npm/jsonparse@1.3.1"
+      ]
+    },
+    {
+      "name": "just-diff-apply",
+      "version": "5.5.0",
+      "purls": [
+        "pkg:npm/just-diff-apply@5.5.0"
+      ]
+    },
+    {
+      "name": "just-diff",
+      "version": "6.0.2",
+      "purls": [
+        "pkg:npm/just-diff@6.0.2"
+      ]
+    },
+    {
+      "name": "libnpmaccess",
+      "version": "10.0.3",
+      "purls": [
+        "pkg:npm/libnpmaccess@10.0.3"
+      ]
+    },
+    {
+      "name": "libnpmdiff",
+      "version": "8.1.15",
+      "purls": [
+        "pkg:npm/libnpmdiff@8.1.15"
+      ]
+    },
+    {
+      "name": "libnpmexec",
+      "version": "10.3.6",
+      "purls": [
+        "pkg:npm/libnpmexec@10.3.6"
+      ]
+    },
+    {
+      "name": "libnpmfund",
+      "version": "7.0.29",
+      "purls": [
+        "pkg:npm/libnpmfund@7.0.29"
+      ]
+    },
+    {
+      "name": "libnpmorg",
+      "version": "8.0.1",
+      "purls": [
+        "pkg:npm/libnpmorg@8.0.1"
+      ]
+    },
+    {
+      "name": "libnpmpack",
+      "version": "9.1.16",
+      "purls": [
+        "pkg:npm/libnpmpack@9.1.16"
+      ]
+    },
+    {
+      "name": "libnpmpublish",
+      "version": "11.2.1",
+      "purls": [
+        "pkg:npm/libnpmpublish@11.2.1"
+      ]
+    },
+    {
+      "name": "libnpmsearch",
+      "version": "9.0.1",
+      "purls": [
+        "pkg:npm/libnpmsearch@9.0.1"
+      ]
+    },
+    {
+      "name": "libnpmteam",
+      "version": "8.0.2",
+      "purls": [
+        "pkg:npm/libnpmteam@8.0.2"
+      ]
+    },
+    {
+      "name": "libnpmversion",
+      "version": "8.0.4",
+      "purls": [
+        "pkg:npm/libnpmversion@8.0.4"
+      ]
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.5.1",
+      "purls": [
+        "pkg:npm/lru-cache@11.5.1"
+      ]
+    },
+    {
+      "name": "make-fetch-happen",
+      "version": "15.0.6",
+      "purls": [
+        "pkg:npm/make-fetch-happen@15.0.6"
+      ]
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.5",
+      "purls": [
+        "pkg:npm/minimatch@10.2.5"
+      ]
+    },
+    {
+      "name": "minipass-collect",
+      "version": "2.0.1",
+      "purls": [
+        "pkg:npm/minipass-collect@2.0.1"
+      ]
+    },
+    {
+      "name": "minipass-fetch",
+      "version": "5.0.2",
+      "purls": [
+        "pkg:npm/minipass-fetch@5.0.2"
+      ]
+    },
+    {
+      "name": "minipass-flush",
+      "version": "1.0.6",
+      "purls": [
+        "pkg:npm/minipass-flush@1.0.6"
+      ]
+    },
+    {
+      "name": "minipass-pipeline",
+      "version": "1.2.4",
+      "purls": [
+        "pkg:npm/minipass-pipeline@1.2.4"
+      ]
+    },
+    {
+      "name": "minipass-sized",
+      "version": "2.0.0",
+      "purls": [
+        "pkg:npm/minipass-sized@2.0.0"
+      ]
+    },
+    {
+      "name": "minipass",
+      "version": "3.3.6",
+      "purls": [
+        "pkg:npm/minipass@3.3.6"
+      ]
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "purls": [
+        "pkg:npm/minipass@7.1.3"
+      ]
+    },
+    {
+      "name": "minizlib",
+      "version": "3.1.0",
+      "purls": [
+        "pkg:npm/minizlib@3.1.0"
+      ]
+    },
+    {
+      "name": "ms",
+      "version": "2.1.3",
+      "purls": [
+        "pkg:npm/ms@2.1.3"
+      ]
+    },
+    {
+      "name": "mute-stream",
+      "version": "3.0.0",
+      "purls": [
+        "pkg:npm/mute-stream@3.0.0"
+      ]
+    },
+    {
+      "name": "negotiator",
+      "version": "1.0.0",
+      "purls": [
+        "pkg:npm/negotiator@1.0.0"
+      ]
+    },
+    {
+      "name": "node-gyp",
+      "version": "12.4.0",
+      "purls": [
+        "pkg:npm/node-gyp@12.4.0"
+      ]
+    },
+    {
+      "name": "nopt",
+      "version": "9.0.0",
+      "purls": [
+        "pkg:npm/nopt@9.0.0"
+      ]
+    },
+    {
+      "name": "npm-audit-report",
+      "version": "7.0.0",
+      "purls": [
+        "pkg:npm/npm-audit-report@7.0.0"
+      ]
+    },
+    {
+      "name": "npm-bundled",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/npm-bundled@5.0.0"
+      ]
+    },
+    {
+      "name": "npm-install-checks",
+      "version": "8.0.0",
+      "purls": [
+        "pkg:npm/npm-install-checks@8.0.0"
+      ]
+    },
+    {
+      "name": "npm-normalize-package-bin",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/npm-normalize-package-bin@5.0.0"
+      ]
+    },
+    {
+      "name": "npm-package-arg",
+      "version": "13.0.2",
+      "purls": [
+        "pkg:npm/npm-package-arg@13.0.2"
+      ]
+    },
+    {
+      "name": "npm-packlist",
+      "version": "10.0.4",
+      "purls": [
+        "pkg:npm/npm-packlist@10.0.4"
+      ]
+    },
+    {
+      "name": "npm-pick-manifest",
+      "version": "11.0.3",
+      "purls": [
+        "pkg:npm/npm-pick-manifest@11.0.3"
+      ]
+    },
+    {
+      "name": "npm-profile",
+      "version": "12.0.2",
+      "purls": [
+        "pkg:npm/npm-profile@12.0.2"
+      ]
+    },
+    {
+      "name": "npm-registry-fetch",
+      "version": "19.1.1",
+      "purls": [
+        "pkg:npm/npm-registry-fetch@19.1.1"
+      ]
+    },
+    {
+      "name": "npm-user-validate",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/npm-user-validate@4.0.0"
+      ]
+    },
+    {
+      "name": "npm",
+      "version": "11.21.3",
+      "purls": [
+        "pkg:npm/npm@11.21.3"
+      ]
+    },
+    {
+      "name": "p-map",
+      "version": "7.0.4",
+      "purls": [
+        "pkg:npm/p-map@7.0.4"
+      ]
+    },
+    {
+      "name": "pacote",
+      "version": "21.5.2",
+      "purls": [
+        "pkg:npm/pacote@21.5.2"
+      ]
+    },
+    {
+      "name": "parse-conflict-json",
+      "version": "5.0.1",
+      "purls": [
+        "pkg:npm/parse-conflict-json@5.0.1"
+      ]
+    },
+    {
+      "name": "path-scurry",
+      "version": "2.0.2",
+      "purls": [
+        "pkg:npm/path-scurry@2.0.2"
+      ]
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.4",
+      "purls": [
+        "pkg:npm/picomatch@4.0.4"
+      ]
+    },
+    {
+      "name": "postcss-selector-parser",
+      "version": "7.1.6",
+      "purls": [
+        "pkg:npm/postcss-selector-parser@7.1.6"
+      ]
+    },
+    {
+      "name": "proc-log",
+      "version": "6.1.0",
+      "purls": [
+        "pkg:npm/proc-log@6.1.0"
+      ]
+    },
+    {
+      "name": "proggy",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/proggy@4.0.0"
+      ]
+    },
+    {
+      "name": "promise-all-reject-late",
+      "version": "1.0.1",
+      "purls": [
+        "pkg:npm/promise-all-reject-late@1.0.1"
+      ]
+    },
+    {
+      "name": "promise-call-limit",
+      "version": "3.0.2",
+      "purls": [
+        "pkg:npm/promise-call-limit@3.0.2"
+      ]
+    },
+    {
+      "name": "promzard",
+      "version": "3.0.1",
+      "purls": [
+        "pkg:npm/promzard@3.0.1"
+      ]
+    },
+    {
+      "name": "qrcode-terminal",
+      "version": "0.12.0",
+      "purls": [
+        "pkg:npm/qrcode-terminal@0.12.0"
+      ]
+    },
+    {
+      "name": "read-cmd-shim",
+      "version": "6.0.0",
+      "purls": [
+        "pkg:npm/read-cmd-shim@6.0.0"
+      ]
+    },
+    {
+      "name": "read",
+      "version": "5.0.1",
+      "purls": [
+        "pkg:npm/read@5.0.1"
+      ]
+    },
+    {
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "purls": [
+        "pkg:npm/safer-buffer@2.1.2"
+      ]
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "purls": [
+        "pkg:npm/semver@7.8.6"
+      ]
+    },
+    {
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "purls": [
+        "pkg:npm/signal-exit@4.1.0"
+      ]
+    },
+    {
+      "name": "sigstore",
+      "version": "4.1.1",
+      "purls": [
+        "pkg:npm/sigstore@4.1.1"
+      ]
+    },
+    {
+      "name": "smart-buffer",
+      "version": "4.2.0",
+      "purls": [
+        "pkg:npm/smart-buffer@4.2.0"
+      ]
+    },
+    {
+      "name": "socks-proxy-agent",
+      "version": "8.0.5",
+      "purls": [
+        "pkg:npm/socks-proxy-agent@8.0.5"
+      ]
+    },
+    {
+      "name": "socks",
+      "version": "2.8.9",
+      "purls": [
+        "pkg:npm/socks@2.8.9"
+      ]
+    },
+    {
+      "name": "spdx-exceptions",
+      "version": "2.5.0",
+      "purls": [
+        "pkg:npm/spdx-exceptions@2.5.0"
+      ]
+    },
+    {
+      "name": "spdx-expression-parse",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/spdx-expression-parse@4.0.0"
+      ]
+    },
+    {
+      "name": "spdx-license-ids",
+      "version": "3.0.23",
+      "purls": [
+        "pkg:npm/spdx-license-ids@3.0.23"
+      ]
+    },
+    {
+      "name": "ssri",
+      "version": "13.0.1",
+      "purls": [
+        "pkg:npm/ssri@13.0.1"
+      ]
+    },
+    {
+      "name": "supports-color",
+      "version": "10.2.2",
+      "purls": [
+        "pkg:npm/supports-color@10.2.2"
+      ]
+    },
+    {
+      "name": "tar",
+      "version": "7.5.22",
+      "purls": [
+        "pkg:npm/tar@7.5.22"
+      ]
+    },
+    {
+      "name": "text-table",
+      "version": "0.2.0",
+      "purls": [
+        "pkg:npm/text-table@0.2.0"
+      ]
+    },
+    {
+      "name": "tiny-relative-date",
+      "version": "2.0.2",
+      "purls": [
+        "pkg:npm/tiny-relative-date@2.0.2"
+      ]
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "purls": [
+        "pkg:npm/tinyglobby@0.2.17"
+      ]
+    },
+    {
+      "name": "treeverse",
+      "version": "3.0.0",
+      "purls": [
+        "pkg:npm/treeverse@3.0.0"
+      ]
+    },
+    {
+      "name": "tuf-js",
+      "version": "4.1.0",
+      "purls": [
+        "pkg:npm/tuf-js@4.1.0"
+      ]
+    },
+    {
+      "name": "undici",
+      "version": "6.29.1",
+      "purls": [
+        "pkg:npm/undici@6.29.1"
+      ]
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "purls": [
+        "pkg:npm/util-deprecate@1.0.2"
+      ]
+    },
+    {
+      "name": "validate-npm-package-name",
+      "version": "7.0.2",
+      "purls": [
+        "pkg:npm/validate-npm-package-name@7.0.2"
+      ]
+    },
+    {
+      "name": "walk-up-path",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/walk-up-path@4.0.0"
+      ]
+    },
+    {
+      "name": "which",
+      "version": "6.0.1",
+      "purls": [
+        "pkg:npm/which@6.0.1"
+      ]
+    },
+    {
+      "name": "write-file-atomic",
+      "version": "7.0.1",
+      "purls": [
+        "pkg:npm/write-file-atomic@7.0.1"
+      ]
+    },
+    {
+      "name": "yallist",
+      "version": "4.0.0",
+      "purls": [
+        "pkg:npm/yallist@4.0.0"
+      ]
+    },
+    {
+      "name": "yallist",
+      "version": "5.0.0",
+      "purls": [
+        "pkg:npm/yallist@5.0.0"
+      ]
+    },
+    {
+      "name": "yarn",
+      "version": "1.22.22",
+      "purls": [
+        "pkg:npm/yarn@1.22.22"
+      ]
+    },
+    {
+      "name": "node",
+      "version": "24.24.0",
+      "purls": [
+        "pkg:generic/node@24.24.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "image": "library/python@sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+  "observedAt": "2026-12-16T23:37:04.888929+00:00",
+  "method": "Downloaded and SHA-256 verified layers; read selected regular archive members only; no extraction to filesystem, image execution or build.",
+  "layers": [
+    {
+      "digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "size": 29842182,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a",
+      "size": 1290241,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593",
+      "size": 11924013,
+      "sha256Verified": true
+    },
+    {
+      "digest": "sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde",
+      "size": 248,
+      "sha256Verified": true
+    }
+  ],
+  "installedDebianPackages": [
+    {
+      "Package": "adduser",
+      "Version": "3.152",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "apt",
+      "Version": "3.0.4",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "base-files",
+      "Version": "13.8+deb13u8",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "base-passwd",
+      "Version": "3.6.7",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "bash",
+      "Version": "5.2.37-2+b10",
+      "Source": "bash (5.2.37-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "bsdutils",
+      "Version": "1:2.41.5-0+deb13u1",
+      "Source": "util-linux (2.41.5-0+deb13u1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "ca-certificates",
+      "Version": "20250419+deb13u1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "coreutils",
+      "Version": "9.7-3",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "dash",
+      "Version": "0.5.12-12",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "debconf",
+      "Version": "1.5.91",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "debian-archive-keyring",
+      "Version": "2025.1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "debianutils",
+      "Version": "5.23.2",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "diffutils",
+      "Version": "1:3.10-4",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "dpkg",
+      "Version": "1.22.22",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "findutils",
+      "Version": "4.10.0-3",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "gcc-14-base",
+      "Version": "14.2.0-19",
+      "Source": "gcc-14",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "grep",
+      "Version": "3.11-4",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "gzip",
+      "Version": "1.13-1+deb13u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "hostname",
+      "Version": "3.25",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "init-system-helpers",
+      "Version": "1.69~deb13u1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "libacl1",
+      "Version": "2.3.2-2+b1",
+      "Source": "acl (2.3.2-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libapt-pkg7.0",
+      "Version": "3.0.4",
+      "Source": "apt",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libattr1",
+      "Version": "1:2.5.2-3",
+      "Source": "attr",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libaudit-common",
+      "Version": "1:4.0.2-2+deb13u1",
+      "Source": "audit",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libaudit1",
+      "Version": "1:4.0.2-2+deb13u1",
+      "Source": "audit",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libblkid1",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libbsd0",
+      "Version": "0.12.2-2",
+      "Source": "libbsd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libbz2-1.0",
+      "Version": "1.0.8-6",
+      "Source": "bzip2",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libc-bin",
+      "Version": "2.41-12+deb13u5",
+      "Source": "glibc",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.41-12+deb13u5",
+      "Source": "glibc",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcap-ng0",
+      "Version": "0.8.5-4+b1",
+      "Source": "libcap-ng (0.8.5-4)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcap2",
+      "Version": "1:2.75-10+deb13u1+b3",
+      "Source": "libcap2 (1:2.75-10+deb13u1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libcrypt1",
+      "Version": "1:4.4.38-1",
+      "Source": "libxcrypt",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libdb5.3t64",
+      "Version": "5.3.28+dfsg2-9",
+      "Source": "db5.3",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libdebconfclient0",
+      "Version": "0.280",
+      "Source": "cdebconf",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libffi8",
+      "Version": "3.4.8-2",
+      "Source": "libffi",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgcc-s1",
+      "Version": "14.2.0-19",
+      "Source": "gcc-14",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgdbm6t64",
+      "Version": "1.24-2",
+      "Source": "gdbm",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libgmp10",
+      "Version": "2:6.3.0+dfsg-3",
+      "Source": "gmp",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libhogweed6t64",
+      "Version": "3.10.1-1",
+      "Source": "nettle",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "liblastlog2-2",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "liblz4-1",
+      "Version": "1.10.0-4",
+      "Source": "lz4",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "liblzma5",
+      "Version": "5.8.1-1+deb13u2",
+      "Source": "xz-utils",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libmd0",
+      "Version": "1.1.0-2+b1",
+      "Source": "libmd (1.1.0-2)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libmount1",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libncursesw6",
+      "Version": "6.5+20250216-2",
+      "Source": "ncurses",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libnettle8t64",
+      "Version": "3.10.1-1",
+      "Source": "nettle",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-modules",
+      "Version": "1.7.0-5",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-modules-bin",
+      "Version": "1.7.0-5",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpam-runtime",
+      "Version": "1.7.0-5",
+      "Source": "pam",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libpam0g",
+      "Version": "1.7.0-5",
+      "Source": "pam",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libpcre2-8-0",
+      "Version": "10.46-1~deb13u3",
+      "Source": "pcre2",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libreadline8t64",
+      "Version": "8.2-6",
+      "Source": "readline",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libseccomp2",
+      "Version": "2.6.0-2",
+      "Source": "libseccomp",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libselinux1",
+      "Version": "3.8.1-1",
+      "Source": "libselinux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsemanage-common",
+      "Version": "3.8.1-1",
+      "Source": "libsemanage",
+      "Architecture": "all"
+    },
+    {
+      "Package": "libsemanage2",
+      "Version": "3.8.1-1",
+      "Source": "libsemanage",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsepol2",
+      "Version": "3.8.1-1",
+      "Source": "libsepol",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsmartcols1",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsqlite3-0",
+      "Version": "3.46.1-7+deb13u2",
+      "Source": "sqlite3",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libssl3t64",
+      "Version": "3.5.9-1~deb13u1",
+      "Source": "openssl",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libstdc++6",
+      "Version": "14.2.0-19",
+      "Source": "gcc-14",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libsystemd0",
+      "Version": "257.13-1~deb13u1",
+      "Source": "systemd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libtinfo6",
+      "Version": "6.5+20250216-2",
+      "Source": "ncurses",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libudev1",
+      "Version": "257.13-1~deb13u1",
+      "Source": "systemd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libuuid1",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libxxhash0",
+      "Version": "0.8.3-2",
+      "Source": "xxhash",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "libzstd1",
+      "Version": "1.5.7+dfsg-1",
+      "Source": "libzstd",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "login",
+      "Version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "Source": "util-linux (2.41.5-0+deb13u1)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "login.defs",
+      "Version": "1:4.17.4-2",
+      "Source": "shadow",
+      "Architecture": "all"
+    },
+    {
+      "Package": "mawk",
+      "Version": "1.3.4.20250131-1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "mount",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": "util-linux",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "ncurses-base",
+      "Version": "6.5+20250216-2",
+      "Source": "ncurses",
+      "Architecture": "all"
+    },
+    {
+      "Package": "ncurses-bin",
+      "Version": "6.5+20250216-2",
+      "Source": "ncurses",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "netbase",
+      "Version": "6.5",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "openssl",
+      "Version": "3.5.9-1~deb13u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "openssl-provider-legacy",
+      "Version": "3.5.9-1~deb13u1",
+      "Source": "openssl",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "passwd",
+      "Version": "1:4.17.4-2",
+      "Source": "shadow",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "perl-base",
+      "Version": "5.40.1-6+deb13u1",
+      "Source": "perl",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "readline-common",
+      "Version": "8.2-6",
+      "Source": "readline",
+      "Architecture": "all"
+    },
+    {
+      "Package": "sed",
+      "Version": "4.9-2+deb13u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "sqv",
+      "Version": "1.3.0-3+b2",
+      "Source": "rust-sequoia-sqv (1.3.0-3)",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "sysvinit-utils",
+      "Version": "3.14-4",
+      "Source": "sysvinit",
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "tar",
+      "Version": "1.35+dfsg-3.1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "tzdata",
+      "Version": "2026f-0+deb13u1",
+      "Source": null,
+      "Architecture": "all"
+    },
+    {
+      "Package": "util-linux",
+      "Version": "2.41.5-0+deb13u1",
+      "Source": null,
+      "Architecture": "amd64"
+    },
+    {
+      "Package": "zlib1g",
+      "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "Source": "zlib",
+      "Architecture": "amd64"
+    }
+  ],
+  "npmPackages": {}
+}
