@@ -1,6 +1,8 @@
 # Quilter Collaborative Scaffold
 
-This is a separate safety-hardening checkout of the upstream scaffold. **Builds and application execution are currently blocked.** The application dependencies passed the static checks, but the reviewed container bases and npm tooling still have unresolved security findings.
+This is a separate safety-hardening checkout of the upstream scaffold. **Builds and application execution remain prohibited.** The remediation pins exact authenticated Debian security patches, removes inherited JavaScript installers with affected parsers, and pins a reviewed pnpm distribution. The original application dependency versions are preserved.
+
+Three newer glibc advisories still affect the planned patched versions. Fixed locale settings restrict two trigger conditions, but the safety gate remains blocked. See [the current findings](security/STATUS.md).
 
 Read [the current safety status](security/STATUS.md) before doing anything with this project. No dependencies have been installed, no application code has been run, and no images have been built for this checkout.
 
@@ -12,9 +14,9 @@ From the repository root, use an existing trusted Python installation:
 python -I -B security/preflight.py
 ```
 
-This only checks local evidence, file hashes, and rendered Docker Compose configuration. It never installs, imports the application, builds, starts containers, or grants build approval. A blocked result and non-success exit are expected until the documented findings are resolved.
+This only checks local evidence, file hashes, dependency graph equivalence, and rendered Docker Compose configuration. It never installs, imports the application, builds, starts containers, or grants build approval. It reports static review separately from execution authorization. A blocked result and non-success exit remain expected because the user prohibited building or running.
 
-The current task authorizes static verification and a local commit only. **Do not build or run the application, even if a future static check passes.** The [verification record](security/VERIFICATION.md) separates passing checks from the unresolved safety decision.
+The current task authorizes source remediation, static verification and a local commit only. **Do not build or run the application, even if static checks pass.** The [verification record](security/VERIFICATION.md) separates static evidence from untested installation and runtime behavior.
 
 The dependency audit tool in `security/tools/` downloads package archives into ignored quarantine, verifies their hashes before inspecting archive metadata, and queries advisory services. It does not install or run those packages. See [dependency evidence and limitations](security/DEPENDENCY-AUDIT.md).
 

@@ -1,0 +1,282 @@
+{
+  "assessment": "No new-script blocker identified for these same-major package updates in the recorded minimal images, subject to the separately reviewed old scripts and trigger handlers.",
+  "baseInventories": {
+    "node": {
+      "absentServicePackages": [
+        "systemd",
+        "systemd-sysv",
+        "sysvinit-core",
+        "init",
+        "openssh-server",
+        "cron",
+        "postgresql-common"
+      ],
+      "evidencePath": "security/evidence/node-amd64-verified-inventory.json",
+      "glibcVersion": "2.36-9+deb12u14",
+      "sha256": "0c48fc68f3fc95d4e6ab61871d300047614e8b9388c4027039fda0c413b6f2ca"
+    },
+    "python": {
+      "absentServicePackages": [
+        "systemd",
+        "systemd-sysv",
+        "sysvinit-core",
+        "init",
+        "openssh-server",
+        "cron",
+        "postgresql-common"
+      ],
+      "evidencePath": "security/evidence/python-amd64-verified-inventory.json",
+      "glibcVersion": "2.41-12+deb13u5",
+      "sha256": "f8f38aba4de188092a507ad8a8313ece8d87b7c1449bb5d6584e5085b6b5597a"
+    }
+  },
+  "execution": {
+    "buildExecuted": false,
+    "containerStarted": false,
+    "maintainerScriptExecuted": false,
+    "packageInstalled": false,
+    "runtimeValidated": false
+  },
+  "findings": [],
+  "limits": [
+    "Static review does not establish that the package transaction has succeeded; no image was built.",
+    "System utility binaries invoked by maintainer scripts were not executed by this review.",
+    "This report does not independently establish the signed-index trust chain; it binds the reviewed bytes to the retained index identities."
+  ],
+  "method": "Recomputed archive SHA-256 and size against retained signed-index records, parsed ar/control tar as inert data, compared reviewed script bytes to retained control reports, and read the complete script bodies. No .deb was installed or executed.",
+  "networkAndUserBehavior": "No network client/download or account/user-management command appears in the reviewed new maintainer scripts. The proposed dpkg RUN also has --network=none. Conditional service/init branches are documented per libc6 package.",
+  "observedAt": "2026-12-17T16:57:45.969668+00:00",
+  "packages": [
+    {
+      "architecture": "amd64",
+      "archiveBytes": 609536,
+      "archiveSha256": "3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f",
+      "behaviors": [
+        "On configure/ldconfig trigger, invokes the installed ldconfig binary to update the linker cache.",
+        "Initial installation can copy default nsswitch.conf; an upgrade preserves modified configuration."
+      ],
+      "controlArchiveSha256": "8e48872f236a0d27231ff61045395df586ae7438c6a2ff4144bf6d5b8968ea47",
+      "name": "libc-bin",
+      "reviewedMembers": {
+        "postinst": {
+          "bytes": 847,
+          "sha256": "3daa7e3ffd429c1d77287f0fc840a490a607697906d2303452f70578647ce0d4"
+        },
+        "triggers": {
+          "bytes": 440,
+          "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4"
+        }
+      },
+      "suite": "bookworm",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc-bin_2.36-9+deb12u15_amd64.deb",
+      "version": "2.36-9+deb12u15"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 2756844,
+      "archiveSha256": "292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064",
+      "behaviors": [
+        "Preinst reads kernel/version/library-path and existing package state; same-major upgrades skip the version-gated NSS service restart checks.",
+        "Loads the installed debconf confmodule when available; DEBIAN_FRONTEND=noninteractive is set by the proposed transaction.",
+        "Postrm removal/purge behavior is not the normal successful upgrade path; old package upgrade scripts and existing trigger handlers are reviewed separately.",
+        "The 2.36-9+deb12u14 to 2.36-9+deb12u15 upgrade does not enter branches guarded by old version <2.36.",
+        "Postinst may attempt telinit u when not identified as a chroot and no DPKG_ROOT/systemd context applies; failure is ignored. Init binary/path absence is checked in the separate old-base review.",
+        "Preinst touches /etc/ld.so.nohwcap; postinst removes it after checking optimized libc package versions. Existing merged-/usr symlinks may be completed."
+      ],
+      "controlArchiveSha256": "d7896741f3888b3cd66a50872a990b807fe83ed82598b00d92b52d0457cb741e",
+      "name": "libc6",
+      "reviewedMembers": {
+        "postinst": {
+          "bytes": 8660,
+          "sha256": "d6199bef27836198fe1c6e75b231dc2f3f38f582095e4485f6419152e1f144c1"
+        },
+        "postrm": {
+          "bytes": 809,
+          "sha256": "1a4690d39162ca4316e6ec31b296edc0c594017870e296f2a8d499280a5a64a6"
+        },
+        "preinst": {
+          "bytes": 13916,
+          "sha256": "77692462251006a8b8161b442c5b0b75b9580d70fd3d85c066a5c9a412c1ce9b"
+        },
+        "triggers": {
+          "bytes": 68,
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de"
+        }
+      },
+      "suite": "bookworm",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc6_2.36-9+deb12u15_amd64.deb",
+      "version": "2.36-9+deb12u15"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 290236,
+      "archiveSha256": "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c",
+      "behaviors": [
+        "No maintainer script; activates the ldconfig trigger."
+      ],
+      "controlArchiveSha256": "68bda4e9c8dd30dfb270a89770479e6042bfb3404c217a3adefb1f5dd2944483",
+      "name": "libzstd1",
+      "reviewedMembers": {
+        "triggers": {
+          "bytes": 68,
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de"
+        }
+      },
+      "suite": "bookworm",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+      "version": "1.5.4+dfsg2-5+deb12u1"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 640492,
+      "archiveSha256": "dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0",
+      "behaviors": [
+        "On configure/ldconfig trigger, invokes the installed ldconfig binary to update the linker cache.",
+        "Initial installation can copy default nsswitch.conf; an upgrade preserves modified configuration."
+      ],
+      "controlArchiveSha256": "832909696b87565eeab00b40d23a39f61b5f97f494f2d6b4c23f7be88ee24e3f",
+      "name": "libc-bin",
+      "reviewedMembers": {
+        "postinst": {
+          "bytes": 847,
+          "sha256": "3daa7e3ffd429c1d77287f0fc840a490a607697906d2303452f70578647ce0d4"
+        },
+        "triggers": {
+          "bytes": 440,
+          "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4"
+        }
+      },
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc-bin_2.41-12+deb13u6_amd64.deb",
+      "version": "2.41-12+deb13u6"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 2852508,
+      "archiveSha256": "e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e",
+      "behaviors": [
+        "Preinst reads kernel/version/library-path and existing package state; same-major upgrades skip the version-gated NSS service restart checks.",
+        "Loads the installed debconf confmodule when available; DEBIAN_FRONTEND=noninteractive is set by the proposed transaction.",
+        "Postrm removal/purge behavior is not the normal successful upgrade path; old package upgrade scripts and existing trigger handlers are reviewed separately.",
+        "The 2.41-12+deb13u5 to 2.41-12+deb13u6 upgrade does not enter branches guarded by old version <2.41.",
+        "Preinst validates merged-/usr and registers protective linker diversions using dpkg-divert.",
+        "Postinst emits libc-upgrade; libc-major-upgrade is skipped for this same-major update. Any existing receivers must be covered by the separate old-base trigger review.",
+        "Legacy systemd reexec branch requires a systemd executable and /run/systemd/system. The installed package inventory contains no systemd/init service package."
+      ],
+      "controlArchiveSha256": "9b6261221149d3790ed28c9ce8232935f669c4238229ccf32548fc906a19c64e",
+      "name": "libc6",
+      "reviewedMembers": {
+        "postinst": {
+          "bytes": 7887,
+          "sha256": "ff2a3a7a0e74ceac331ca5ad22e7ef57c974a7b891a9b1e7f3def4377ec6f1b5"
+        },
+        "postrm": {
+          "bytes": 427,
+          "sha256": "d911893b23b52a371e843a621a27d49060f0aefdc07c8cb43ef77563a84fbd5b"
+        },
+        "preinst": {
+          "bytes": 15455,
+          "sha256": "964a417b9c330f80213fe8aebb1f44eaea307203962aecb0de493742583bb454"
+        },
+        "triggers": {
+          "bytes": 68,
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4"
+        }
+      },
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_amd64.deb",
+      "version": "2.41-12+deb13u6"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 304140,
+      "archiveSha256": "23a6f8a774d5dceda5f759b4ecdcdd652dfbefbf8271912e6a7ab0ee3250dc75",
+      "behaviors": [
+        "No maintainer script; activates the ldconfig trigger."
+      ],
+      "controlArchiveSha256": "c4d7dab19cd85d7b9472e03e3896ac0a2f41365d0dcd84dcc157e4f95161e467",
+      "name": "libzstd1",
+      "reviewedMembers": {
+        "triggers": {
+          "bytes": 68,
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4"
+        }
+      },
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/libz/libzstd/libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb",
+      "version": "1.5.7+dfsg-1+deb13u1"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 2472404,
+      "archiveSha256": "0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031",
+      "behaviors": [
+        "No maintainer script; activates the ldconfig trigger."
+      ],
+      "controlArchiveSha256": "4577480ff2f7fe34393ae5d7f82ca9253d747363704afa1532653eb2ae3a55a2",
+      "name": "libssl3t64",
+      "reviewedMembers": {
+        "triggers": {
+          "bytes": 68,
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4"
+        }
+      },
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/o/openssl/libssl3t64_3.5.10-1~deb13u1_amd64.deb",
+      "version": "3.5.10-1~deb13u1"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 1524276,
+      "archiveSha256": "e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890",
+      "behaviors": [
+        "Postinst creates /usr/lib/ssl -> /etc/ssl only if /usr/lib/ssl does not exist."
+      ],
+      "controlArchiveSha256": "52b875eb112c2594b8d62f6a766586e6d3fecae2314de03ce1253ffb22a881c9",
+      "name": "openssl",
+      "reviewedMembers": {
+        "postinst": {
+          "bytes": 120,
+          "sha256": "625ae8f649ec61f00e1ab53568a84f85f964f10fdbd9f25b800cc229205d1714"
+        }
+      },
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/o/openssl/openssl_3.5.10-1~deb13u1_amd64.deb",
+      "version": "3.5.10-1~deb13u1"
+    },
+    {
+      "architecture": "amd64",
+      "archiveBytes": 325656,
+      "archiveSha256": "15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda",
+      "behaviors": [
+        "No preinst/postinst/prerm/postrm/config or trigger control member."
+      ],
+      "controlArchiveSha256": "0ab40416d7127c1a4f4dcd1dd28e03300b1482100996416a429afceffbcd213f",
+      "name": "openssl-provider-legacy",
+      "reviewedMembers": {},
+      "suite": "trixie",
+      "url": "https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/o/openssl/openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb",
+      "version": "3.5.10-1~deb13u1"
+    }
+  ],
+  "recipeFeasibility": {
+    "inputs": {
+      "backend/Dockerfile": {
+        "sha256": "11c8552eb0005f97849ff6f6c0a7d7e0d039395986265f8799317ecd266dccc5"
+      },
+      "frontend/Dockerfile": {
+        "sha256": "237a894221a76d8a9de8ee459415e92bde8f0d98b93d7690228e0590afde1a73"
+      },
+      "frontend/pnpm-workspace.yaml": {
+        "sha256": "b0efbac4d62306cdee07749b096e559c2f774bea9a88d0336d3abd976757a46f"
+      }
+    },
+    "locale": "Final source review adds fixed LANG=C.UTF-8 and LC_ALL=C.UTF-8 to the patch stage and both services. This preserves reviewed transaction/installer behavior and restricts locale inputs; three residual glibc advisories remain blocking.",
+    "node": "Original Debian Node 24.24.0 meets pnpm 11.29.1 engine >=22.13. Removal paths now cover /usr/local/lib/node_modules, /usr/local/bin manager links and /opt/yarn*. The runtime explicitly sets ENTRYPOINT node; the inherited shell entrypoint does not wrap shell-form RUN.",
+    "pnpmLayout": "Explicit nodeLinker isolated and virtualStoreType project retain dependencies beneath /app/node_modules; the complete directory is copied to runtime. Frozen lock, ignore scripts/hooks and no automatic manager/runtime controls are unchanged from reviewed installer evidence.",
+    "python": "Original Python 3.13.18 image has no inherited entrypoint. Both virtualenv stages derive from the same patched base; unchanged project requires Python>=3.13 and the lock contains the previously reviewed cp313 Linux wheel.",
+    "transaction": "All patch ADD sources have exact checksums. The guarded offline dpkg transaction unpacks the complete listed set, configures pending packages, requires an empty dpkg audit and exact resulting versions. Both dependency/runtime stages derive from os-patched."
+  },
+  "schema": 1,
+  "scope": "Independent static review of the new maintainer scripts and trigger declarations in the nine exact proposed Debian patch archives. Old installed scripts, existing trigger handlers, payload/file integrity, dependency closure and advisory coverage are separate review scopes."
+}

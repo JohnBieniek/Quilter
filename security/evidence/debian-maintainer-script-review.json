@@ -1,0 +1,2818 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-17T17:02:29.828684+00:00",
+  "status": "static-review-pass",
+  "patchesApplied": false,
+  "commandsExecuted": false,
+  "buildExecuted": false,
+  "imageExecuted": false,
+  "runtimeValidated": false,
+  "images": {
+    "node": {
+      "image": "library/node@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+      "suite": "bookworm",
+      "inputs": {
+        "node-amd64-manifest.json": "987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+        "node-amd64-config.json": "171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670",
+        "node-amd64-dpkg-status.txt": "de7de65494bd0092817ef521c31f49e5301ddb01e1c1d948add5d7b703485680",
+        "node-amd64-verified-inventory.json": "0c48fc68f3fc95d4e6ab61871d300047614e8b9388c4027039fda0c413b6f2ca"
+      },
+      "layers": [
+        {
+          "digest": "sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+          "size": 28247960,
+          "diffId": "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:27e98448a7009784b903749e5ae4a750cb1f64475ede66e1e555a8a0d327e635",
+          "size": 3310,
+          "diffId": "sha256:9283ff9ed23e9e2ca9ce434377492ecc042075cc6dcf799bd4c8e84e1b3b5756",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:230619265295a29a96298bdf5c900d1ea44b30f47596d221fcd948c53f1ee03f",
+          "size": 51311607,
+          "diffId": "sha256:775fc6f2b621b43866eb57ff8e0e82ca6ba05ffae266dea169e06ef18abe3a23",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:b54500babeb9eebe5d49d713ab0a60d09103909079fbd2c51458c5ac00a302e4",
+          "size": 1713044,
+          "diffId": "sha256:71341df1c1d3e62664d4fd869b4b23b0c25476127b8f25ad8bcb683d538599af",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:c08859d11dfd17e559029f47b5a0ad7923e4985f56f0083439c7f935f97b72e8",
+          "size": 449,
+          "diffId": "sha256:63e024c7a58c7c52ec47ca2881c637eda5f178824e1d7ab4cab042d799c4f586",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        }
+      ],
+      "oldControlScripts": {
+        "libc-bin": {
+          "installedVersion": "2.36-9+deb12u14",
+          "targetVersion": "2.36-9+deb12u15",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": {
+              "path": "var/lib/dpkg/info/libc-bin.postinst",
+              "sha256": "3daa7e3ffd429c1d77287f0fc840a490a607697906d2303452f70578647ce0d4",
+              "size": 847,
+              "text": "#!/bin/sh\nset -e\nexport LC_ALL=C\n\ninstall_from_default() {\n  if [ ! -f $2 ]; then\n    cp -p $1 $2\n  fi\n}\n\nupdate_to_current_default() {\n  if [ -f $2 ]; then\n    md5=`md5sum $2 | cut -f 1 -d \" \"`\n    case \"$md5\" in\n      # modified file\n      *)\n        return\n        ;;\n    esac\n    if ! cmp -s $1 $2; then\n      echo \"Updating $2 to current default.\"\n      cp -p $1 $2\n    fi\n  fi\n}\n\nif [ \"$1\" = \"configure\" ] && [ \"$2\" = \"\" ] ; then\n  install_from_default \"$DPKG_ROOT/usr/share/libc-bin/nsswitch.conf\" \"$DPKG_ROOT/etc/nsswitch.conf\"\nfi\n\nif [ \"$1\" = \"configure\" ] && [ \"$2\" != \"\" ]; then\n  update_to_current_default \"$DPKG_ROOT/usr/share/libc-bin/nsswitch.conf\" \"$DPKG_ROOT/etc/nsswitch.conf\"\nfi\n\nif [ \"$1\" = \"triggered\" ] || [ \"$1\" = \"configure\" ]; then\n  ldconfig -r \"$DPKG_ROOT/\" || ldconfig --verbose -r \"$DPKG_ROOT/\"\n  exit 0\nfi\n\n\n\nexit 0\n\n",
+              "identicalToReplacement": true
+            },
+            "postrm": null,
+            "triggers": {
+              "path": "var/lib/dpkg/info/libc-bin.triggers",
+              "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4",
+              "size": 440,
+              "text": "# For standard directories the ldconfig call can be delayed, the dynamic\n# linker will search the standard directories itself, which will incur a\n# small performance penalty.\n#\n# For non-standard directories listed in /etc/ld.so.conf or in a file in\n# /etc/ld.so.conf.d/, the call to ldconfig is essential and can not be\n# skipped, otherwise libraries won't be found. Therefore declare ldconfig\n# as interest-await.\ninterest-await ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        },
+        "libc6": {
+          "installedVersion": "2.36-9+deb12u14",
+          "targetVersion": "2.36-9+deb12u15",
+          "members": {
+            "preinst": {
+              "path": "var/lib/dpkg/info/libc6:amd64.preinst",
+              "sha256": "77692462251006a8b8161b442c5b0b75b9580d70fd3d85c066a5c9a412c1ce9b",
+              "size": 13916,
+              "text": "#!/bin/sh\nset -e\n\ntype=$1\npreversion=$2\n\nkernel_compare_versions () {\n    verA=$(($(echo \"$1\" | sed 's/\\([0-9]*\\)\\.\\([0-9]*\\).*/\\1 \\* 100 + \\2/')))\n    verB=$(($(echo \"$3\" | sed 's/\\([0-9]*\\)\\.\\([0-9]*\\).*/\\1 \\* 100 + \\2/')))\n\n    test $verA -$2 $verB\n}\n\nif [ \"$type\" != abort-upgrade ]\nthen\n    # Load debconf module if available and usable\n    if [ -f /usr/share/debconf/confmodule ] && \\\n       ( [ \"$DEBCONF_USE_CDEBCONF\" ] || perl -e \"\" 2>/dev/null ) ; then\n        . /usr/share/debconf/confmodule\n        USE_DEBCONF=1\n    else\n        USE_DEBCONF=\n    fi\n\n    # Only change LC_ALL after loading debconf to ensure the debconf templates\n    # are properly localized.\n    export LC_ALL=C\n\n    # See if LD_LIBRARY_PATH contains the traditional /lib, but not the\n    # multiarch path\n    dirs=$(echo $LD_LIBRARY_PATH | sed 's/:/ /g')\n    for dir in $dirs ; do\n        dir=$(readlink -e $dir || true)\n        case \"$dir\" in\n        /lib)\n            seen_traditional=1\n            ;;\n        /lib/x86_64-linux-gnu)\n            seen_multiarch=1\n            ;;\n        esac\n    done\n    if test -n \"$seen_traditional\" && test -z \"$seen_multiarch\" ; then\n        echo\n        echo \"LD_LIBRARY_PATH contains the traditional /lib directory,\"\n        echo \"but not the multiarch directory /lib/x86_64-linux-gnu.\"\n        echo \"It is not safe to upgrade the C library in this situation;\"\n        echo \"please remove the /lib/directory from LD_LIBRARY_PATH and\" \n        echo \"try again.\"\n        echo\n        exit 1\n    fi\n\n    # glibc kernel version check\n    system=`uname -s`\n    if [ \"$system\" = \"Linux\" ]\n    then\n        # sanity checking for the appropriate kernel on each architecture.\n        kernel_ver=`uname -r`\n        case ${DPKG_MAINTSCRIPT_ARCH} in\n            *)\n                # The GNU libc requires a >= 3.2 kernel, found in wheezy\n                kernel_ver_min=3.2\n                kernel_ver_rec=3.2\n                ;;\n        esac\n\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_rec\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_rec or later.  Please upgrade your kernel and reboot before installing\"\n                echo 'glibc. You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_rec\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-not-supported seen false\n                db_reset glibc/kernel-not-supported\n                db_subst glibc/kernel-not-supported kernel_ver $kernel_ver_rec\n                db_input critical glibc/kernel-not-supported || true\n                db_go\n                db_stop\n            else\n                echo \"WARNING: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_rec or later.  Older versions might work but are not officially\"\n                echo \"supported.  Please consider upgrading your kernel.\"\n                echo\n            fi\n        fi\n\n    elif [ $system = \"GNU/kFreeBSD\" ]\n    then\n        kernel_ver=`uname -r`\n        kernel_ver_min=8.3\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_min\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_min or later.  Please upgrade your kernel and reboot before installing\"\n                echo 'glibc. You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n\n    elif [ $system = \"GNU\" ]\n    then\n        kernel_ver=`uname -v | cut -d / -f 1 | cut -d ' ' -f 2`\n        kernel_ver_git=${kernel_ver#*+git}\n        kernel_ver_git=${kernel_ver_git%%-*}\n        kernel_ver=${kernel_ver%+git*}\n        kernel_ver_min=1.8\n        kernel_ver_git_min=20210923\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min || \\\n         ( kernel_compare_versions \"$kernel_ver\" eq $kernel_ver_min && \\\n            [ \"$kernel_ver_git\" -lt $kernel_ver_git_min ] )\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_min+git$kernel_ver_git_min\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_min+git$kernel_ver_git_min or later.\"\n                echo \"Please upgrade your kernel and reboot before installing glibc.\"\n                echo 'You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n    fi\nfi\n\nif [ \"$type\" = upgrade ]\nthen\n    if [ -n \"$preversion\" ] && [ -x \"$(command -v ischroot)\" ] && ! ischroot; then\n\t# NSS authentication trouble guard\n\tif dpkg --compare-versions \"$preversion\" lt 2.36; then\n\t    if grep -E -q '(^|/)(xscreensaver|xlockmore)' /proc/*/cmdline 2>/dev/null; then\n\t\tif [ \"$USE_DEBCONF\" ] ; then\n\t\t    db_version 2.0\n\t\t    db_reset glibc/disable-screensaver\n\t\t    db_input critical glibc/disable-screensaver || true\n\t\t    db_go || true\n\t\telse\n\t\t    echo \"xscreensaver and xlockmore must be restarted before upgrading\"\n\t\t    echo\n\t\t    echo \"One or more running instances of xscreensaver or xlockmore have been\"\n\t\t    echo \"detected on this system. Because of incompatible library changes, the\"\n\t\t    echo \"upgrade of the GNU C library will leave you unable to authenticate to\"\n\t\t    echo \"these programs. You should arrange for these programs to be restarted\"\n\t\t    echo \"or stopped before continuing this upgrade, to avoid locking your users\"\n\t\t    echo \"out of their current sessions.\"\n\t\t    echo\n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t\techo \"Non-interactive mode, upgrade glibc forcibly\"\n\t\t    else\n\t\t        echo -n \"Press a key to continue\"\n\t\t        read answer\n\t\t    fi\n\t\t    echo\n\t\tfi\n\t    fi\n\n\t    check=\"kdm postgresql xdm\"\n\t    # NSS services check:\n\t    \t    echo -n \"Checking for services that may need to be restarted...\"\n\t    # Only get the ones that are installed, of the same architecture\n\t    # as libc (or arch all) and configured. Restart openssh-server even\n\t    # if only half-configured to continue accepting new connections\n\t    # during the upgrade.\n\t    check=$(dpkg-query -W -f='${binary:Package} ${Status} ${Architecture}\\n' $check 2> /dev/null | \\\n\t\t\tgrep -E \"(^openssh-server .* unpacked|installed) (all|${DPKG_MAINTSCRIPT_ARCH})$\" | sed 's/[: ].*//')\n\t    # some init scripts don't match the package names\n\t    check=$(echo $check | \\\n\t\t    sed -e's/\\bapache2.2-common\\b/apache2/g' \\\n\t\t\t-e's/\\bat\\b/atd/g' \\\n\t\t\t-e's/\\bdovecot-common\\b/dovecot/g' \\\n\t\t\t-e's/\\bexim4-base\\b/exim4/g' \\\n\t\t\t-e's/\\blpr\\b/lpd/g' \\\n\t\t\t-e's/\\blpr-ppd\\b/lpd-ppd/g' \\\n\t\t\t-e's/\\bmysql-server\\b/mysql/g' \\\n\t\t\t-e's/\\bopenssh-server\\b/ssh/g' \\\n\t\t\t-e's/\\bsasl2-bin\\b/saslauthd/g' \\\n\t\t\t-e's/\\bsamba\\b/smbd/g' \\\n\t\t\t-e's/\\bpostgresql-common\\b/postgresql/g' \\\n\t\t    )\n\t    echo\n\t    echo \"Checking init scripts...\"\n\t    for service in $check; do\n\t\tinvoke-rc.d ${service} status >/dev/null 2>/dev/null && status=0 || status=$?\n\t\tif [ \"$status\" = \"0\" ] || [ \"$status\" = \"2\" ] ; then\n\t\t    services=\"$service $services\"\n\t\telif [ \"$status\" = \"100\" ] ; then\n\t\t    echo \"WARNING: init script for $service not found.\"\n\t\tfi\n\t    done\n\n\t    if [ -n \"$services\" ]; then \n\t\tif [ \"$USE_DEBCONF\" ] ; then\n\t            db_version 2.0\n\t\t    db_reset glibc/upgrade\n\t\t    db_subst glibc/upgrade services $services\n\t\t    db_input critical glibc/upgrade || true\n\t\t    db_go || true\n\t\t    db_get glibc/upgrade\n\t\t    answer=$RET\n\t\telse\n\t\t    echo \"Do you want to upgrade glibc now?\"\n\t\t    echo\n\t\t    echo \"Running services and programs that are using NSS need to be restarted,\"\n\t\t    echo \"otherwise they might not be able to do lookup or authentication any more.\"\n\t\t    echo \"The installation process is able to restart some services (such as ssh or\"\n\t\t    echo \"telnetd), but other programs cannot be restarted automatically.  One such\"\n\t\t    echo \"program that needs manual stopping and restart after the glibc upgrade by\"\n\t\t    echo \"yourself is xdm - because automatic restart might disconnect your active\"\n\t\t    echo \"X11 sessions.\"\n\t\t    echo\n\t\t    echo \"This script detected the following installed services which must be\"\n\t\t    echo \"stopped before the upgrade: $services\"\n\t\t    echo\n\t\t    echo \"If you want to interrupt the upgrade now and continue later, please\"\n\t\t    echo \"answer No to the question below.\"\n\t\t    echo \n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t\techo \"Non-interactive mode, upgrade glibc forcibly\"\n\t\t\tanswer=true\n\t\t    else\n\t\t        echo -n \"Do you want to upgrade glibc now? [Y/n] \"\n\t\t        read answer\n\t\t        case $answer in\n\t\t\t    Y*|y*) answer=true ;;\n\t\t\t    N*|n*) answer=false ;;\n\t\t\t    *) answer=true ;;\n\t\t\tesac\n\t\t    fi\n\t\t    echo\n\t\tfi\n\n\t\tif [ \"x$answer\" != \"xtrue\" ]; then\n\t            echo \"Stopped glibc upgrade.  Please retry the upgrade after you have\"\n\t            echo \"checked or stopped services by hand.\"\n\t            exit 1\n\t\tfi\n\t    fi\n\n            # As long systemd-logind has not seen any login request since the system has been\n            # booted, it has not loaded any NSS module. In that condition if glibc is upgraded\n            # (that means with a non session shell or by some automation), the NSS modules are\n            # replaced by a new major version which might be incompatible (and definitely are\n            # for some versions).\n            #\n            # The solution implemented for most daemons is to restart them, but unfortunately\n            # it is not something supported with systemd-logind (see bug#91950).\n            #\n            # As a workaround, when detected that the system is using systemd and that the\n            # systemd-logind process has not not loaded any NSS module, force systemd-logind to\n            # load NSS modules. This is done by disabling lingering on a non-existing user. This\n            # has to be done by talking directly to systemd-logind through sd-bus, as loginctl\n            # first checks if the user actually exist. The nonexistent uid is chosen as\n            # 4294967294, which is reserved by Policy \u00a79.2.2.\n            #\n            # Note that starting with glibc 2.34, the nss_files is builtin. When glibc >= 2.34\n            # ends-up in a stable release, this workaround can therefore be dropped.\n            if dpkg --compare-versions \"$preversion\" lt 2.34 && [ -d /run/systemd/system ]; then\n                if ! grep -q -E 'libnss_(compat|db|files)' /proc/$(systemctl show --property MainPID --value systemd-logind.service)/maps >/dev/null 2>&1; then\n                    echo \"Forcing systemd-logind to load NSS modules...\"\n                    busctl call --system org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager \\\n                        SetUserLinger ubb 4294967294 false false >/dev/null 2>&1 || true\n                fi\n            fi\n\n\tfi # end upgrading and $preversion lt 2.36\n    fi # Upgrading\n\n    # This will keep us from using hwcap libs (optimized) during an\n    # upgrade.\n    touch \"$DPKG_ROOT/etc/ld.so.nohwcap\"\nfi\n\n# We create the top-level lib symlink on merged-usr systems, so that we can\n# cover cases where for example libc6:amd64 on i386 is installed and then removed\n# (which deletes the symlink too). Note that we only suppor the simplest case,\n# no conversion (moving files) is done here, as that's the job of the usrmerge\n# package. See: https://bugs.debian.org/926699\n# Once all packages install only under /usr, this can be removed, as removing\n# this package will no longer result in the symlink being deleted.\nif [ \"$1\" = \"install\" ] || [ \"$1\" = \"upgrade\" ]; then\n    if [ -L \"$DPKG_ROOT/lib\" ]; then\n        # Has the link already been created?\n        # If it has not, is a directory already there? Half-merged systems are\n        # the problem of usrmerge, simply ignore them here.\n        if [ ! -L \"${DPKG_ROOT}/lib64\" ] && [ ! -d \"${DPKG_ROOT}/lib64\" ]; then\n            mkdir -p \"$DPKG_ROOT/usr/lib64\"\n            ln -s usr/lib64 \"${DPKG_ROOT}/lib64\"\n        fi\n    fi\nfi\n\n\n\nif [ -n \"$preversion\" ]; then\n    if dpkg --compare-versions \"$preversion\" lt 2.36; then\n       # unconditionally wipe ld.so.cache on major version upgrades; this\n       # makes those upgrades a bit slower, but is less error-prone than\n       # hoping we notice every time the cache format is changed upstream\n       rm -f \"$DPKG_ROOT/etc/ld.so.cache\"\n       rm -f \"$DPKG_ROOT/var/cache/ldconfig/aux-cache\"\n    fi\nfi\n\nexit 0\n",
+              "identicalToReplacement": true
+            },
+            "prerm": null,
+            "postinst": {
+              "path": "var/lib/dpkg/info/libc6:amd64.postinst",
+              "sha256": "21a471a4fb29dd983b61999088fa3d26b892147f729049db648eb839a464beda",
+              "size": 8660,
+              "text": "#!/bin/sh\nset -e\n\ntype=$1\npreversion=$2\n\ncheckpkgver () {\n    local status pkg\n    pkg=$1\n    status=$(dpkg -s $pkg 2>/dev/null | grep ^Status: | sed -e 's/^Status: \\(.*\\) \\(.*\\) \\(.*\\)/\\3/g')\n    if [ -n \"$status\" ] && [ \"$status\" != \"not-installed\" ] && [ \"$status\" != \"config-files\" ]; then\n\techo $(dpkg -s $pkg 2>/dev/null | grep ^Version: | sed -e 's/^Version: *//');\n    fi\n}\n\nif [ \"$type\" = \"configure\" ]\nthen\n    # /etc/ld.so.nohwcap code:\n        # Handle upgrades when libc-opt package has been installed.\n    # When a /etc/ld.so.nohwcap file exists, ld.so only use libraries\n    # from /lib, and ignore all optimised libraries. This file is\n    # inconditionaly created in the preinst script of libc.\n \n    # We check the version between the current installed libc and\n    # all optimized packages. Due to multiarch, this has to be done\n    # independently of the architecture of the package.\n    all_upgraded=yes\n    for pkg in libc6.1-alphaev67 ; do\n        ver=$(dpkg-query -l $pkg 2>/dev/null | sed -e '/^[a-z][a-z]\\s/!d;/^.[nc]/d;' -e \"s/^..\\s\\+$pkg[0-9a-z:]*\\s\\+//;s/\\s.*//g\")\n        if [ -n \"$ver\" ] && [ \"$ver\" != \"2.36-9+deb12u14\" ]; then\n            all_upgraded=no\n        fi\n    done\n\n    # If the versions of all optimized packages are the same as the libc\n    # one, we could remove /etc/ld.so.nohwcap. Otherwise, it will be removed\n    # when all optimized packages are upgraded or removed.\n    if [ \"$all_upgraded\" = yes ] ; then\n        rm -f \"$DPKG_ROOT/etc/ld.so.nohwcap\"\n    fi\n\nfi\n\nif [ \"$type\" = configure ]\nthen\n    # Load debconf module if available\n    if [ -f /usr/share/debconf/confmodule ] ; then\n\t. /usr/share/debconf/confmodule\n    fi\n\n    # Only change LC_ALL after loading debconf to ensure the debconf templates\n    # are properly localized.\n    export LC_ALL=C\n\n    if [ -n \"$preversion\" ] && [ -x \"$(command -v ischroot)\" ] && ! ischroot; then\n\tif dpkg --compare-versions \"$preversion\" lt 2.36; then\n\t    check=\"apache2.2-common apache apache-ssl apache-perl autofs at\"\n\t    check=\"$check boa cucipop courier-authdaemon cron cups exim\"\n\t    check=\"$check exim4-base dovecot-common cucipop incron lprng lpr\"\n\t    check=\"$check lpr-ppd mysql-server nis openbsd-inetd\"\n\t    check=\"$check openldapd openssh-server postgresql-common proftpd\"\n\t    check=\"$check postfix postfix-tls rsync samba sasl2-bin slapd\"\n\t    check=\"$check smail sendmail snmpd spamassassin vsftpd\"\n\t    check=\"$check wu-ftpd wu-ftpd-academ wwwoffle\"\n\t    check=\"$check webmin dropbear gdm\"\n\t    # NSS services check: \n\t    \t    echo -n \"Checking for services that may need to be restarted...\"\n\t    # Only get the ones that are installed, of the same architecture\n\t    # as libc (or arch all) and configured. Restart openssh-server even\n\t    # if only half-configured to continue accepting new connections\n\t    # during the upgrade.\n\t    check=$(dpkg-query -W -f='${binary:Package} ${Status} ${Architecture}\\n' $check 2> /dev/null | \\\n\t\t\tgrep -E \"(^openssh-server .* unpacked|installed) (all|${DPKG_MAINTSCRIPT_ARCH})$\" | sed 's/[: ].*//')\n\t    # some init scripts don't match the package names\n\t    check=$(echo $check | \\\n\t\t    sed -e's/\\bapache2.2-common\\b/apache2/g' \\\n\t\t\t-e's/\\bat\\b/atd/g' \\\n\t\t\t-e's/\\bdovecot-common\\b/dovecot/g' \\\n\t\t\t-e's/\\bexim4-base\\b/exim4/g' \\\n\t\t\t-e's/\\blpr\\b/lpd/g' \\\n\t\t\t-e's/\\blpr-ppd\\b/lpd-ppd/g' \\\n\t\t\t-e's/\\bmysql-server\\b/mysql/g' \\\n\t\t\t-e's/\\bopenssh-server\\b/ssh/g' \\\n\t\t\t-e's/\\bsasl2-bin\\b/saslauthd/g' \\\n\t\t\t-e's/\\bsamba\\b/smbd/g' \\\n\t\t\t-e's/\\bpostgresql-common\\b/postgresql/g' \\\n\t\t    )\n\t    echo\n\t    echo \"Checking init scripts...\"\n\t    for service in $check; do\n\t\tinvoke-rc.d ${service} status >/dev/null 2>/dev/null && status=0 || status=$?\n\t\tif [ \"$status\" = \"0\" ] || [ \"$status\" = \"2\" ] ; then\n\t\t    services=\"$service $services\"\n\t\telif [ \"$status\" = \"100\" ] ; then\n\t\t    echo \"WARNING: init script for $service not found.\"\n\t\tfi\n\t    done\n\n\t    if [ -n \"$services\" ]; then\n\n\t        if [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    db_version 2.0\n\t\t    db_input critical libraries/restart-without-asking || true\n\t\t    db_go || true\n\t\t    db_get libraries/restart-without-asking\n\t\t    if [ \"$RET\" != true ]; then\n\t\t\tdb_reset glibc/restart-services\n\t\t\tdb_set glibc/restart-services \"$services\"\n\t\t\tdb_input critical glibc/restart-services || true\n\t\t\tdb_go || true\n\t\t\tdb_get glibc/restart-services\n\t\t\tif [ \"x$RET\" != \"x\" ]\n\t\t\tthen\n\t\t\t    services=\"$RET\"\n\t\t\telse\n\t\t\t    services=\"\"\n\t\t\tfi\n\t\t    fi\n\t\telse\n\t\t    echo\n\t\t    echo \"Name Service Switch update in the C Library: post-installation question.\"\n\t\t    echo\n\t\t    echo \"Running services and programs that are using NSS need to be restarted,\"\n\t\t    echo \"otherwise they might not be able to do lookup or authentication any more\"\n\t\t    echo \"(for services such as ssh, this can affect your ability to login).\"\n\t\t    echo \"Note: restarting sshd/telnetd should not affect any existing connections.\"\n\t\t    echo\n\t\t    echo \"The services detected are: \"\n\t\t    echo \"        $services\"\n\t\t    echo\n\t\t    echo \"If other services have begun to fail mysteriously after this upgrade, it is\"\n\t\t    echo \"probably necessary to restart them too.  We recommend that you reboot your\"\n\t\t    echo \"machine after the upgrade to avoid NSS-related troubles.\"\n\t\t    echo\n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t    \techo \"Non-interactive mode, restarting services\"\n\t\t    \tanswer=yes\n\t\t    else\n\t\t    \techo -n \"Do you wish to restart services? [Y/n] \"\n\t\t    \tread answer\n\t\t    \tcase $answer in\n\t\t\t    N*|n*) services=\"\" ;;\n\t\t\t    *) ;;\n\t\t        esac\n\t\t    fi\n\t\tfi\n\t\techo\n\t\tif [ \"$services\" != \"\" ]; then\n\t\t    echo \"Restarting services possibly affected by the upgrade:\"\n\t\t    failed=\"\"\n\t\t    for service in $services; do\n\t\t\tcase \"$service\" in\n\t\t\t    gdm)\n\t\t\t\techo -n \"  $service: reloading...\"\n\t\t\t\tif invoke-rc.d ${service} reload > /dev/null 2>&1; then\n\t\t\t\t    echo \"done.\"\n\t\t\t\telse\n\t\t\t\t    echo \"FAILED! ($?)\"\n\t\t\t\t    failed=\"$service $failed\"\n\t\t\t\tfi\n\t\t\t\t;;\n\t\t\t    *)\n\t\t\t\techo -n \"  $service: restarting...\"\n\t\t\t\tif invoke-rc.d ${service} restart > /dev/null 2>&1; then\n\t\t\t\t    echo \"done.\"\n\t\t\t\telse\n\t\t\t\t    echo \"FAILED! ($?)\"\n\t\t\t\t    failed=\"$service $failed\"\n\t\t\t\tfi\n\t\t\t\t;;\n\t\t\tesac\n\t\t    done\n\t\t    echo\n\t\t    if [ -n \"$failed\" ]; then\n\t        \tif [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    \t    db_fset glibc/restart-failed seen false\n\t\t\t    db_subst glibc/restart-failed services \"$failed\"\n\t\t\t    db_input critical glibc/restart-failed || true\n\t\t\t    db_go || true\n\t\t\telse\n\t\t\t    echo \"The following services failed to start: $failed\"\n\t\t\t    echo\n\t\t\t    echo \"You will need to start these manually by running \\`invoke-rc.d <service> start'\"\n\t\t\t    echo \"If the service still fails to start, you may need to file a bug on\"\n\t\t\t    echo \"${DPKG_MAINTSCRIPT_PACKAGE}:${DPKG_MAINTSCRIPT_ARCH} or the service involved.\"\n\t\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t\t    if [ \"$frontend\" != noninteractive ]; then\n\t\t\t    \techo\n\t\t\t    \techo -n \"Press ENTER to continue: \"\n\t\t\t    \tread foo\n\t\t\t    fi\n\t\t\tfi\n\t\t    else\n\t\t\techo \"Services restarted successfully.\"\n                    fi\n\t\tfi\n                # Shut down the frontend, to make sure none of the\n\t\t# restarted services keep a connection open to it\n\t        if [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    db_stop\n\t\tfi\n\t    else\n\t\techo \"Nothing to restart.\"\n\t    fi\n\tfi # end upgrading and $preversion lt 2.36\n    fi # Upgrading\n\n    # Restart init.  Currently handles chroots, systemd and upstart, and\n    # assumes anything else is going to not fail at behaving like\n    # sysvinit:\n    TELINIT=yes\n    if ischroot 2>/dev/null; then\n        # Don't bother trying to re-exec init from a chroot:\n        TELINIT=no\n    elif [ -n \"${DPKG_ROOT:-}\" ]; then\n        # Do not re-exec init if we are operating on a chroot from outside:\n        TELINIT=no\n    elif [ -d /run/systemd/system ]; then\n        # Restart systemd on upgrade, but carefully.\n        # The restart is wanted because of LP: #1942276 and Bug: #993821\n        # The care is needed because of https://bugs.debian.org/753725\n        # (if systemd --help fails the system might still be quite broken but\n        # that seems better than the kernel panic that results if systemd\n        # cannot reexec itself).\n        TELINIT=no\n        if systemd --help >/dev/null 2>/dev/null; then\n            systemctl daemon-reexec\n        else\n            echo \"Error: Could not restart systemd, systemd binary not working\" >&2\n        fi\n    fi\n    if [ \"$TELINIT\" = \"yes\" ]; then\n        telinit u 2>/dev/null || true ; sleep 1\n    fi\nfi\n\n\n\nexit 0\n",
+              "identicalToReplacement": false
+            },
+            "postrm": {
+              "path": "var/lib/dpkg/info/libc6:amd64.postrm",
+              "sha256": "1a4690d39162ca4316e6ec31b296edc0c594017870e296f2a8d499280a5a64a6",
+              "size": 809,
+              "text": "#! /bin/sh\nset -e\n\nif [ \"$1\" = remove ]; then\n    # When both the multiarch and the corresponding biarch packages are\n    # installed, removing the multiarch package will remove the dynamic\n    # linker. Recreate it in the postinst.\n    ARCH=${DPKG_MAINTSCRIPT_ARCH}\n    target=$(dpkg-query -L libc6-${ARCH} 2>/dev/null | grep -E '/lib.+/(ld\\.so|ld-linux-x86-64.so.2)$' || true)\n    if [ -f \"$target\" ] && ! [ -f /lib64/ld-linux-x86-64.so.2 ] ; then\n        ln -sf ${target#/lib64/} /lib64/ld-linux-x86-64.so.2\n    fi\nfi\n\nif [ \"$1\" = deconfigure ]; then\n    :; # blah, do something useful with ldso\nfi\n\n# Automatically added by dh_installdebconf/13.11.4\nif [ \"$1\" = purge ] && [ -e /usr/share/debconf/confmodule ]; then\n\t. /usr/share/debconf/confmodule\n\tdb_purge\nfi\n# End automatically added section\n\n\nexit 0\n",
+              "identicalToReplacement": true
+            },
+            "triggers": {
+              "path": "var/lib/dpkg/info/libc6:amd64.triggers",
+              "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+              "size": 68,
+              "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        },
+        "libzstd1": {
+          "installedVersion": "1.5.4+dfsg2-5",
+          "targetVersion": "1.5.4+dfsg2-5+deb12u1",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": null,
+            "postrm": null,
+            "triggers": {
+              "path": "var/lib/dpkg/info/libzstd1:amd64.triggers",
+              "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+              "size": 68,
+              "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        }
+      },
+      "allTriggerDeclarations": {
+        "var/lib/dpkg/info/apt.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/debianutils.triggers": {
+          "sha256": "3ce557d2c051964127472f4d1c6cdf13a789cd01f7e0454dec5225d7c9480255",
+          "size": 49,
+          "text": "interest-noawait /usr/share/debianutils/shells.d\n"
+        },
+        "var/lib/dpkg/info/libacl1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libapt-pkg6.0:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libattr1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libaudit1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libblkid1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libbz2-1.0:amd64.triggers": {
+          "sha256": "c7e165d8d60fbf5fb602cb11d51cb67bf14590b69fdc9af6c56670288e5fa613",
+          "size": 67,
+          "text": "# Triggers added by dh_makeshlibs/13.9.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libc-bin.triggers": {
+          "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4",
+          "size": 440,
+          "text": "# For standard directories the ldconfig call can be delayed, the dynamic\n# linker will search the standard directories itself, which will incur a\n# small performance penalty.\n#\n# For non-standard directories listed in /etc/ld.so.conf or in a file in\n# /etc/ld.so.conf.d/, the call to ldconfig is essential and can not be\n# skipped, otherwise libraries won't be found. Therefore declare ldconfig\n# as interest-await.\ninterest-await ldconfig\n"
+        },
+        "var/lib/dpkg/info/libc6:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcap-ng0:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcap2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcom-err2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcrypt1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libdb5.3:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libdebconfclient0:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libext2fs2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libffi8:amd64.triggers": {
+          "sha256": "51f5be62283c451f6f4bff5aa7129619a928165707426bd1ad0d5335586a0116",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.10\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgcc-s1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgcrypt20:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgmp10:amd64.triggers": {
+          "sha256": "c7e165d8d60fbf5fb602cb11d51cb67bf14590b69fdc9af6c56670288e5fa613",
+          "size": 67,
+          "text": "# Triggers added by dh_makeshlibs/13.9.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgnutls30:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgpg-error0:amd64.triggers": {
+          "sha256": "51f5be62283c451f6f4bff5aa7129619a928165707426bd1ad0d5335586a0116",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.10\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libhogweed6:amd64.triggers": {
+          "sha256": "cac85cde5d75b8eb737d273122a43adc5a0c9e9275312e35cd592b97f8ada54b",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.8\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libidn2-0:amd64.triggers": {
+          "sha256": "0faec520344624955fa4f457c63776ae3447884d9386265b165e71e55148a94d",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.9\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/liblz4-1:amd64.triggers": {
+          "sha256": "0faec520344624955fa4f457c63776ae3447884d9386265b165e71e55148a94d",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.9\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/liblzma5:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libmd0:amd64.triggers": {
+          "sha256": "cac85cde5d75b8eb737d273122a43adc5a0c9e9275312e35cd592b97f8ada54b",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.8\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libmount1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libnettle8:amd64.triggers": {
+          "sha256": "cac85cde5d75b8eb737d273122a43adc5a0c9e9275312e35cd592b97f8ada54b",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.8\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libp11-kit0:amd64.triggers": {
+          "sha256": "86b7d09e8c72f6d7a2198cdcae33b778a2b344f0c548e4e8fbc9b07c3a9a645f",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.3\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libpam0g:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libpcre2-8-0:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libseccomp2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libselinux1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsemanage2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsepol2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsmartcols1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libss2:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libstdc++6:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsystemd0:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libtasn1-6:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libtinfo6:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libudev1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libunistring2:amd64.triggers": {
+          "sha256": "c7e165d8d60fbf5fb602cb11d51cb67bf14590b69fdc9af6c56670288e5fa613",
+          "size": 67,
+          "text": "# Triggers added by dh_makeshlibs/13.9.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libuuid1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libxxhash0:amd64.triggers": {
+          "sha256": "c4f3fae7b0c31143ffbb4242be0144be972fb29201618750d85dee31e5000ef0",
+          "size": 65,
+          "text": "# Triggers added by dh_makeshlibs/13.6\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libzstd1:amd64.triggers": {
+          "sha256": "0a19ada1c65348b986992096777df4232177012e2f12b3612cce1c4f675365de",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.11.4\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/zlib1g:amd64.triggers": {
+          "sha256": "613b61f67e38b5d739458663db88be221ea6dd9b66d926cd0cceec10bfd7e0f1",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.10.1\nactivate-noawait ldconfig\n"
+        }
+      },
+      "registeredTriggerFiles": {
+        "var/lib/dpkg/triggers/File": {
+          "sha256": "d1f9498d380096d178b7018f059a93d861121f0ea079c200573e2cc3604d0eb3",
+          "size": 52,
+          "text": "/usr/share/debianutils/shells.d debianutils/noawait\n"
+        },
+        "var/lib/dpkg/triggers/Lock": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "text": ""
+        },
+        "var/lib/dpkg/triggers/Unincorp": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "text": ""
+        },
+        "var/lib/dpkg/triggers/ldconfig": {
+          "sha256": "e1919c8b2afb858bd2aadc7ccb27c847b3b687ed9dffe00219d645d0c30b8b83",
+          "size": 9,
+          "text": "libc-bin\n"
+        }
+      },
+      "payloads": {
+        "libc-bin": {
+          "archiveSha256": "3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f",
+          "archiveSize": 609536,
+          "dataArchiveSha256": "08a8f541316692c8e18bc4acdd2546e13d79d8d5b6f83073e1cfd76584970439",
+          "paths": [
+            ".",
+            "etc",
+            "etc/bindresvport.blacklist",
+            "etc/default",
+            "etc/default/nss",
+            "etc/gai.conf",
+            "etc/ld.so.conf",
+            "etc/ld.so.conf.d",
+            "etc/ld.so.conf.d/libc.conf",
+            "sbin",
+            "sbin/ldconfig",
+            "usr",
+            "usr/bin",
+            "usr/bin/getconf",
+            "usr/bin/getent",
+            "usr/bin/iconv",
+            "usr/bin/ldd",
+            "usr/bin/locale",
+            "usr/bin/localedef",
+            "usr/bin/pldd",
+            "usr/bin/tzselect",
+            "usr/bin/zdump",
+            "usr/lib",
+            "usr/lib/locale",
+            "usr/lib/locale/C.utf8",
+            "usr/lib/locale/C.utf8/LC_ADDRESS",
+            "usr/lib/locale/C.utf8/LC_COLLATE",
+            "usr/lib/locale/C.utf8/LC_CTYPE",
+            "usr/lib/locale/C.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/C.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/C.utf8/LC_MESSAGES",
+            "usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/C.utf8/LC_MONETARY",
+            "usr/lib/locale/C.utf8/LC_NAME",
+            "usr/lib/locale/C.utf8/LC_NUMERIC",
+            "usr/lib/locale/C.utf8/LC_PAPER",
+            "usr/lib/locale/C.utf8/LC_TELEPHONE",
+            "usr/lib/locale/C.utf8/LC_TIME",
+            "usr/sbin",
+            "usr/sbin/iconvconfig",
+            "usr/sbin/zic",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libc-bin",
+            "usr/share/doc/libc-bin/changelog.Debian.gz",
+            "usr/share/doc/libc-bin/changelog.gz",
+            "usr/share/doc/libc-bin/copyright",
+            "usr/share/libc-bin",
+            "usr/share/libc-bin/nsswitch.conf",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/libc-bin",
+            "usr/share/man",
+            "usr/share/man/man1",
+            "usr/share/man/man1/getconf.1.gz",
+            "usr/share/man/man1/tzselect.1.gz",
+            "var",
+            "var/cache",
+            "var/cache/ldconfig",
+            "usr/bin/ld.so"
+          ],
+          "memberCount": 60,
+          "fileTriggerMatches": []
+        },
+        "libc6": {
+          "archiveSha256": "292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064",
+          "archiveSize": 2756844,
+          "dataArchiveSha256": "bdfb75ceb0d6d1e8e7300c55d9632101543c5047593e26d536c1589da00b66fb",
+          "paths": [
+            ".",
+            "etc",
+            "etc/ld.so.conf.d",
+            "etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+            "lib",
+            "lib/x86_64-linux-gnu",
+            "lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "lib/x86_64-linux-gnu/libBrokenLocale.so.1",
+            "lib/x86_64-linux-gnu/libanl.so.1",
+            "lib/x86_64-linux-gnu/libc.so.6",
+            "lib/x86_64-linux-gnu/libc_malloc_debug.so.0",
+            "lib/x86_64-linux-gnu/libdl.so.2",
+            "lib/x86_64-linux-gnu/libm.so.6",
+            "lib/x86_64-linux-gnu/libmemusage.so",
+            "lib/x86_64-linux-gnu/libmvec.so.1",
+            "lib/x86_64-linux-gnu/libnsl.so.1",
+            "lib/x86_64-linux-gnu/libnss_compat.so.2",
+            "lib/x86_64-linux-gnu/libnss_dns.so.2",
+            "lib/x86_64-linux-gnu/libnss_files.so.2",
+            "lib/x86_64-linux-gnu/libnss_hesiod.so.2",
+            "lib/x86_64-linux-gnu/libpcprofile.so",
+            "lib/x86_64-linux-gnu/libpthread.so.0",
+            "lib/x86_64-linux-gnu/libresolv.so.2",
+            "lib/x86_64-linux-gnu/librt.so.1",
+            "lib/x86_64-linux-gnu/libthread_db.so.1",
+            "lib/x86_64-linux-gnu/libutil.so.1",
+            "lib64",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/gconv",
+            "usr/lib/x86_64-linux-gnu/gconv/ANSI_X3.110.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ARMSCII-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ASMO_449.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BIG5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BIG5HKSCS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BRF.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP10007.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1125.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1250.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1251.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1252.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1253.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1254.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1255.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1256.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1257.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1258.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP737.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP770.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP771.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP772.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP773.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP774.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP775.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP932.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CSN_369103.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CWI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/DEC-MCS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-CA-FR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-S.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IS-FRISS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-PT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-UK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-US.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ECMA-CYRILLIC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-CN.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JP-MS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JP.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-KR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-TW.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GB18030.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBBIG5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBGBK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-ACADEMY.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-PS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GOST_19768-74.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK-CCITT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK7-OLD.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-GREEK8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN9.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-THAI8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-TURKISH8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM037.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM038.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1004.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1008.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1008_420.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1025.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1026.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1046.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1047.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1097.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1112.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1122.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1123.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1124.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1129.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1130.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1132.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1133.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1137.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1140.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1141.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1142.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1143.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1144.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1145.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1146.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1147.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1148.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1149.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1153.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1154.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1155.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1156.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1157.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1158.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1160.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1161.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1162.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1163.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1164.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1166.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1167.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM12712.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1364.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1371.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1388.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1390.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1399.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM16804.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM256.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM273.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM274.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM275.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM277.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM278.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM280.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM281.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM284.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM285.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM290.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM297.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM420.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM423.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM424.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM437.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4517.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4899.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4909.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4971.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM500.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM5347.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM803.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM850.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM851.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM852.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM855.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM856.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM857.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM858.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM860.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM861.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM862.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM863.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM864.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM865.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM866.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM866NAV.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM868.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM869.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM870.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM871.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM874.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM875.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM880.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM891.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM901.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM902.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM903.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9030.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM904.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM905.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9066.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM918.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM921.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM922.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM930.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM932.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM933.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM935.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM937.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM939.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM943.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9448.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IEC_P27-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS-CYRILLIC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISIRI-3342.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN-EXT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP-3.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-KR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-197.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-209.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO646.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-10.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-11.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-13.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-14.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-15.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-16.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-3.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-4.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-6.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9E.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_10367-BOX.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_11548-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_2033.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5427-EXT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5427.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5428.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_6937-2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_6937.so",
+            "usr/lib/x86_64-linux-gnu/gconv/JOHAB.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-R.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-RU.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-T.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-U.so",
+            "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-CENTRALEUROPE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-IS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-SAMI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-UK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MACINTOSH.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MIK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/NATS-DANO.so",
+            "usr/lib/x86_64-linux-gnu/gconv/NATS-SEFI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/PT154.so",
+            "usr/lib/x86_64-linux-gnu/gconv/RK1048.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SAMI-WS2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SHIFT_JISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SJIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/T.61.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TCVN5712-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TIS-620.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TSCII.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UHC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UNICODE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-16.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-32.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/VISCII.so",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d/gconv-modules-extra.conf",
+            "usr/lib/x86_64-linux-gnu/gconv/libCNS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libGB.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libISOIR165.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libJIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libJISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libKSC.so",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libc6",
+            "usr/share/doc/libc6/NEWS.Debian.gz",
+            "usr/share/doc/libc6/NEWS.gz",
+            "usr/share/doc/libc6/README.Debian.gz",
+            "usr/share/doc/libc6/README.hesiod.gz",
+            "usr/share/doc/libc6/changelog.Debian.gz",
+            "usr/share/doc/libc6/changelog.gz",
+            "usr/share/doc/libc6/copyright",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/libc6",
+            "lib64/ld-linux-x86-64.so.2"
+          ],
+          "memberCount": 302,
+          "fileTriggerMatches": []
+        },
+        "libzstd1": {
+          "archiveSha256": "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c",
+          "archiveSize": 290236,
+          "dataArchiveSha256": "7efe4aeed550d212feea787179a74a06d4857c52d84d8efc250d8c06edae2b48",
+          "paths": [
+            ".",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/libzstd.so.1.5.4",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libzstd1",
+            "usr/share/doc/libzstd1/changelog.Debian.gz",
+            "usr/share/doc/libzstd1/changelog.gz",
+            "usr/share/doc/libzstd1/copyright",
+            "usr/lib/x86_64-linux-gnu/libzstd.so.1"
+          ],
+          "memberCount": 12,
+          "fileTriggerMatches": []
+        }
+      },
+      "environmentFiles": {
+        "usr/sbin/policy-rc.d": {
+          "sha256": "21a8dca0d6a52cbac52cb7a86178d973616ffb42ea08747e6ff311659ab095e1",
+          "size": 255,
+          "text": "#!/bin/sh\n\n# For most Docker users, \"apt-get install\" only happens during \"docker build\",\n# where starting services doesn't work and often fails in humorous ways. This\n# prevents those failures by stopping the services from attempting to start.\n\nexit 101\n"
+        },
+        "etc/debconf.conf": {
+          "sha256": "fe7e76d4162e80e0bc8c24bc638c56ae92c07a80db750cbf0a87e0904e143f4e",
+          "size": 2969,
+          "text": "# This is the main config file for debconf. It tells debconf where to\n# store data. The format of this file is a set of stanzas. Each stanza\n# except the first sets up a database for debconf to use. For details, see\n# debconf.conf(5) (in the debconf-doc package).\n#\n# So first things first. This first stanza gives the names of two databases.\n\n# Debconf will use this database to store the data you enter into it,\n# and some other dynamic data.\nConfig: configdb\n# Debconf will use this database to store static template data.\nTemplates: templatedb\n\n# World-readable, and accepts everything but passwords.\nName: config\nDriver: File\nMode: 644\nReject-Type: password\nFilename: /var/cache/debconf/config.dat\n\n# Not world readable (the default), and accepts only passwords.\nName: passwords\nDriver: File\nMode: 600\nBackup: false\nRequired: false\nAccept-Type: password\nFilename: /var/cache/debconf/passwords.dat\n\n# Set up the configdb database. By default, it consists of a stack of two\n# databases, one to hold passwords and one for everything else.\nName: configdb\nDriver: Stack\nStack: config, passwords\n\n# Set up the templatedb database, which is a single flat text file\n# by default.\nName: templatedb\nDriver: File\nMode: 644\nFilename: /var/cache/debconf/templates.dat\n\n# Well that was pretty straightforward, and it will be enough for most\n# people's needs, but debconf's database drivers can be used to do much\n# more interesting things. For example, suppose you want to use config \n# data from another host, which is mounted over nfs or perhaps the database\n# is accessed via LDAP. You don't want to write to the remote debconf database,\n# just read from it, so you still need a local database for local changes.\n#\n# A remote NFS mounted database, read-only. It is optional; if debconf\n# fails to use it it will not abort.\n#Name: remotedb\n#Driver: DirTree\n#Directory: /mnt/otherhost/var/cache/debconf/config\n#Readonly: true\n#Required: false\n#\n# A remote LDAP database. It is also read-only. The password is really\n# only necessary if the database is not accessible anonymously.\n# Option KeyByKey instructs the backend to retrieve keys from the LDAP\n# server individually (when they are requested), instead of loading all\n# keys at startup. The default is 0, and should only be enabled if you\n# want to track accesses to individual keys on the LDAP server side.\n#Name: remotedb\n#Driver: LDAP\n#Server: remotehost\n#BaseDN: cn=debconf,dc=domain,dc=com\n#BindDN: uid=admin,dc=domain,dc=com\n#BindPasswd: secret\n#KeyByKey: 0\n#\n# A stack consisting of two databases. Values will be read from\n# the first database in the stack to contain a value. In this example,\n# writes always go to the first database.\n#Name: fulldb\n#Driver: Stack\n#Stack: configdb, remotedb\n#\n# In this example, we'd use Config: fulldb at the top of the file\n# to make it use the combination of the databases.\n#\n# Even more complex and interesting setups are possible, see the \n# debconf.conf(5) page for details.\n"
+        },
+        "usr/share/debconf/confmodule": {
+          "sha256": "5d3d4df0fda6e6bc3c81a81e5f2ba2cfd68921d5f17621d1a56dd7f860d0ac4d",
+          "size": 2707,
+          "text": "#!/bin/sh\n# This is a shell library to interface to the Debian configuration management\n# system.\n\n###############################################################################\n# Initialization.\n\n# Check to see if a FrontEnd is running.\nif [ ! \"${DEBIAN_HAS_FRONTEND:-}\" ]; then\n\tPERL_DL_NONLAZY=1\n\texport PERL_DL_NONLAZY\n\t# Since there is no FrontEnd, this program execs a FrontEnd.\n\t# It will then run a new copy of $0 that can talk to it.\n\tif [ \"${DEBCONF_USE_CDEBCONF:-}\" ]; then\n\t\texec /usr/lib/cdebconf/debconf $0 \"$@\"\n\telse\n\t\texec /usr/share/debconf/frontend $0 \"$@\"\n\tfi\nfi\n\n# Only do this once.\nif [ -z \"${DEBCONF_REDIR:-}\" ]; then\n\t# Redirect standard output to standard error. This prevents common\n\t# mistakes by making all the output of the postinst or whatever\n\t# script is using this library not be parsed as confmodule commands.\n\t#\n\t# To actually send something to standard output, send it to fd 3.\n\texec 3>&1\n\tif [ \"${DEBCONF_USE_CDEBCONF:-}\" ]; then\n\t\texec 1>&5\n\telse\n\t\texec 1>&2\n\tfi\n\tDEBCONF_REDIR=1\n\texport DEBCONF_REDIR\nfi\n\n###############################################################################\n# Commands.\n\n_db_cmd () {\n\t_db_internal_IFS=\"$IFS\"\n\tIFS=' '\n\tprintf '%s\\n' \"$*\" >&3\n\t# Set to newline to get whole line.\n\tIFS='\n'\n\tread -r _db_internal_line\n\tIFS=\"$_db_internal_IFS\"\n\t# Disgusting, but it's the only good way to split the line,\n\t# preserving all other whitespace.\n\tRET=\"${_db_internal_line#[! \t][ \t]}\"\n\tcase ${_db_internal_line%%[ \t]*} in\n\t\t1)\t# escaped data\n\t\t\tRET=\"$(printf '%s' \"$RET\" | debconf-escape -u)\"\n\t\t\treturn 0\n\t\t\t;;\n\tesac\n\treturn ${_db_internal_line%%[ \t]*}\n}\n\ndb_capb ()\t{ _db_cmd \"CAPB $@\"; }\ndb_set ()\t{ _db_cmd \"SET $@\"; }\ndb_reset ()\t{ _db_cmd \"RESET $@\"; }\ndb_title ()\t{ _db_cmd \"TITLE $@\"; }\ndb_input ()\t{ _db_cmd \"INPUT $@\"; }\ndb_beginblock () { _db_cmd \"BEGINBLOCK $@\"; }\ndb_endblock () \t{ _db_cmd \"ENDBLOCK $@\"; }\ndb_go ()\t{ _db_cmd \"GO $@\"; }\ndb_get ()\t{ _db_cmd \"GET $@\"; }\ndb_register ()\t{ _db_cmd \"REGISTER $@\"; }\ndb_unregister () { _db_cmd \"UNREGISTER $@\"; }\ndb_subst ()\t{ _db_cmd \"SUBST $@\"; }\ndb_fset ()\t{ _db_cmd \"FSET $@\"; }\ndb_fget ()\t{ _db_cmd \"FGET $@\"; }\ndb_purge ()\t{ _db_cmd \"PURGE $@\"; }\ndb_metaget ()\t{ _db_cmd \"METAGET $@\"; }\ndb_version ()\t{ _db_cmd \"VERSION $@\"; }\ndb_clear ()\t{ _db_cmd \"CLEAR $@\"; }\ndb_settitle ()\t{ _db_cmd \"SETTITLE $@\"; }\ndb_previous_module () { _db_cmd \"PREVIOUS_MODULE $@\"; }\ndb_info ()\t{ _db_cmd \"INFO $@\"; }\ndb_progress ()\t{ _db_cmd \"PROGRESS $@\"; }\ndb_data ()\t{ _db_cmd \"DATA $@\"; }\ndb_x_loadtemplatefile ()\t{ _db_cmd \"X_LOADTEMPLATEFILE $@\"; }\n\n# An old alias for input.\ndb_text () {\n\tdb_input $@\n}\n\n# Cannot read a return code, since there is none and it would block.\ndb_stop () {\n\techo STOP >&3\n}\n"
+        }
+      },
+      "commandMetadata": {
+        "/bin/sh": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/bin/dash",
+          "links": [
+            {
+              "path": "bin",
+              "target": "usr/bin"
+            },
+            {
+              "path": "usr/bin/sh",
+              "target": "dash"
+            }
+          ],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 125640
+          }
+        },
+        "/usr/bin/perl": {
+          "requestedPath": "/usr/bin/perl",
+          "resolvedPath": "/usr/bin/perl",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 3808560
+          }
+        },
+        "/usr/share/debconf/frontend": {
+          "requestedPath": "/usr/share/debconf/frontend",
+          "resolvedPath": "/usr/share/debconf/frontend",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 2494
+          }
+        },
+        "/usr/bin/debconf-escape": {
+          "requestedPath": "/usr/bin/debconf-escape",
+          "resolvedPath": "/usr/bin/debconf-escape",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 647
+          }
+        },
+        "/usr/bin/dpkg": {
+          "requestedPath": "/usr/bin/dpkg",
+          "resolvedPath": "/usr/bin/dpkg",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 318096
+          }
+        },
+        "/usr/bin/dpkg-query": {
+          "requestedPath": "/usr/bin/dpkg-query",
+          "resolvedPath": "/usr/bin/dpkg-query",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 162384
+          }
+        },
+        "/usr/bin/dpkg-divert": {
+          "requestedPath": "/usr/bin/dpkg-divert",
+          "resolvedPath": "/usr/bin/dpkg-divert",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 158264
+          }
+        },
+        "/usr/bin/dpkg-trigger": {
+          "requestedPath": "/usr/bin/dpkg-trigger",
+          "resolvedPath": "/usr/bin/dpkg-trigger",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 88560
+          }
+        },
+        "/usr/sbin/ldconfig": {
+          "requestedPath": "/usr/sbin/ldconfig",
+          "resolvedPath": "/usr/sbin/ldconfig",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 982880
+          }
+        },
+        "/sbin/ldconfig": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/ldconfig",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 982880
+          }
+        },
+        "/usr/bin/ischroot": {
+          "requestedPath": "/usr/bin/ischroot",
+          "resolvedPath": "/usr/bin/ischroot",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 14664
+          }
+        },
+        "/usr/bin/sed": {
+          "requestedPath": "/usr/bin/sed",
+          "resolvedPath": "/usr/bin/sed",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 126424
+          }
+        },
+        "/usr/bin/grep": {
+          "requestedPath": "/usr/bin/grep",
+          "resolvedPath": "/usr/bin/grep",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 203152
+          }
+        },
+        "/usr/bin/readlink": {
+          "requestedPath": "/usr/bin/readlink",
+          "resolvedPath": "/usr/bin/readlink",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 52112
+          }
+        },
+        "/usr/bin/uname": {
+          "requestedPath": "/usr/bin/uname",
+          "resolvedPath": "/usr/bin/uname",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 43888
+          }
+        },
+        "/usr/bin/md5sum": {
+          "requestedPath": "/usr/bin/md5sum",
+          "resolvedPath": "/usr/bin/md5sum",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 52176
+          }
+        },
+        "/usr/bin/cut": {
+          "requestedPath": "/usr/bin/cut",
+          "resolvedPath": "/usr/bin/cut",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 48112
+          }
+        },
+        "/usr/bin/ln": {
+          "requestedPath": "/usr/bin/ln",
+          "resolvedPath": "/usr/bin/ln",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 72824
+          }
+        },
+        "/usr/bin/mkdir": {
+          "requestedPath": "/usr/bin/mkdir",
+          "resolvedPath": "/usr/bin/mkdir",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 97552
+          }
+        },
+        "/usr/bin/rm": {
+          "requestedPath": "/usr/bin/rm",
+          "resolvedPath": "/usr/bin/rm",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 72752
+          }
+        },
+        "/usr/bin/cp": {
+          "requestedPath": "/usr/bin/cp",
+          "resolvedPath": "/usr/bin/cp",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 151152
+          }
+        },
+        "/usr/bin/cmp": {
+          "requestedPath": "/usr/bin/cmp",
+          "resolvedPath": "/usr/bin/cmp",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 52176
+          }
+        },
+        "/sbin/init": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/init",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": null
+        },
+        "/usr/sbin/init": {
+          "requestedPath": "/usr/sbin/init",
+          "resolvedPath": "/usr/sbin/init",
+          "links": [],
+          "metadata": null
+        },
+        "/sbin/telinit": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/telinit",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": null
+        },
+        "/usr/sbin/telinit": {
+          "requestedPath": "/usr/sbin/telinit",
+          "resolvedPath": "/usr/sbin/telinit",
+          "links": [],
+          "metadata": null
+        },
+        "/usr/bin/systemd": {
+          "requestedPath": "/usr/bin/systemd",
+          "resolvedPath": "/usr/bin/systemd",
+          "links": [],
+          "metadata": null
+        },
+        "/usr/bin/systemctl": {
+          "requestedPath": "/usr/bin/systemctl",
+          "resolvedPath": "/usr/bin/systemctl",
+          "links": [],
+          "metadata": null
+        },
+        "/run/systemd/system": {
+          "requestedPath": "/run/systemd/system",
+          "resolvedPath": "/run/systemd/system",
+          "links": [],
+          "metadata": null
+        },
+        "/lib": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/lib",
+          "links": [
+            {
+              "path": "lib",
+              "target": "usr/lib"
+            }
+          ],
+          "metadata": {
+            "type": "5",
+            "target": "",
+            "size": 0
+          }
+        },
+        "/lib64": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/lib64",
+          "links": [
+            {
+              "path": "lib64",
+              "target": "usr/lib64"
+            }
+          ],
+          "metadata": {
+            "type": "5",
+            "target": "",
+            "size": 0
+          }
+        }
+      },
+      "absentPaths": [
+        "/sbin/init",
+        "/usr/sbin/init",
+        "/sbin/telinit",
+        "/usr/sbin/telinit",
+        "/usr/bin/systemd",
+        "/usr/bin/systemctl",
+        "/run/systemd/system"
+      ],
+      "reviewedBehavior": [
+        "No upgraded package has an installed prerm. The only installed postrm is libc6; its remove/deconfigure/purge branches do not execute during an ordinary upgrade.",
+        "All retained old preinst/postrm and libc-bin postinst text equals the independently reviewed replacement scripts. Bookworm libc6 postinst differs only in an alpha-only version literal; amd64 does not take that branch.",
+        "All package payload paths were compared with every registered file-trigger prefix. No payload reaches a file trigger.",
+        "The only activated explicit trigger with a registered receiver is ldconfig, handled by libc-bin postinst (identical before and after). Trixie libc-upgrade has no installed receiver; same-major version guards skip libc-major-upgrade.",
+        "Unincorp is empty and retained dpkg status has no pending/awaited trigger fields. Unrelated ca-certificates and debianutils/base-files handlers are not activated by the reviewed payloads.",
+        "Both pinned filesystems lack init, telinit, systemd and systemctl executables and /run/systemd/system. Bookworm's conditional telinit attempt cannot launch init and ignores command failure; policy-rc.d returns101.",
+        "Same-major libc preinst/postinst version checks skip NSS/service scanning and restart branches. Expected remaining effects are local dpkg metadata/diversions, linker cache refresh, existing configuration handling and debconf File/Stack databases.",
+        "Required shell/coreutils/dpkg/Perl/debconf helpers are present as base filesystem metadata. This verifies presence and path resolution, not the runtime integrity or success of their execution.",
+        "No network transfer or application command occurs in the reviewed selected scripts. Future package transaction must be isolated with network disabled, noninteractive environment, all selected packages unpacked before configuration, and no package repair solver."
+      ],
+      "findings": []
+    },
+    "python": {
+      "image": "library/python@sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+      "suite": "trixie",
+      "inputs": {
+        "python-amd64-manifest.json": "e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+        "python-amd64-config.json": "1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+        "python-amd64-dpkg-status.txt": "25e701cff40b079f7562f63fe1dadefb40fac361606bf6ae820a4a4878af5dd3",
+        "python-amd64-verified-inventory.json": "f8f38aba4de188092a507ad8a8313ece8d87b7c1449bb5d6584e5085b6b5597a"
+      },
+      "layers": [
+        {
+          "digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+          "size": 29842182,
+          "diffId": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a",
+          "size": 1290241,
+          "diffId": "sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593",
+          "size": 11924013,
+          "diffId": "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        },
+        {
+          "digest": "sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde",
+          "size": 248,
+          "diffId": "sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d",
+          "sha256Verified": true,
+          "diffIdVerified": true
+        }
+      ],
+      "oldControlScripts": {
+        "libc-bin": {
+          "installedVersion": "2.41-12+deb13u5",
+          "targetVersion": "2.41-12+deb13u6",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": {
+              "path": "var/lib/dpkg/info/libc-bin.postinst",
+              "sha256": "3daa7e3ffd429c1d77287f0fc840a490a607697906d2303452f70578647ce0d4",
+              "size": 847,
+              "text": "#!/bin/sh\nset -e\nexport LC_ALL=C\n\ninstall_from_default() {\n  if [ ! -f $2 ]; then\n    cp -p $1 $2\n  fi\n}\n\nupdate_to_current_default() {\n  if [ -f $2 ]; then\n    md5=`md5sum $2 | cut -f 1 -d \" \"`\n    case \"$md5\" in\n      # modified file\n      *)\n        return\n        ;;\n    esac\n    if ! cmp -s $1 $2; then\n      echo \"Updating $2 to current default.\"\n      cp -p $1 $2\n    fi\n  fi\n}\n\nif [ \"$1\" = \"configure\" ] && [ \"$2\" = \"\" ] ; then\n  install_from_default \"$DPKG_ROOT/usr/share/libc-bin/nsswitch.conf\" \"$DPKG_ROOT/etc/nsswitch.conf\"\nfi\n\nif [ \"$1\" = \"configure\" ] && [ \"$2\" != \"\" ]; then\n  update_to_current_default \"$DPKG_ROOT/usr/share/libc-bin/nsswitch.conf\" \"$DPKG_ROOT/etc/nsswitch.conf\"\nfi\n\nif [ \"$1\" = \"triggered\" ] || [ \"$1\" = \"configure\" ]; then\n  ldconfig -r \"$DPKG_ROOT/\" || ldconfig --verbose -r \"$DPKG_ROOT/\"\n  exit 0\nfi\n\n\n\nexit 0\n\n",
+              "identicalToReplacement": true
+            },
+            "postrm": null,
+            "triggers": {
+              "path": "var/lib/dpkg/info/libc-bin.triggers",
+              "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4",
+              "size": 440,
+              "text": "# For standard directories the ldconfig call can be delayed, the dynamic\n# linker will search the standard directories itself, which will incur a\n# small performance penalty.\n#\n# For non-standard directories listed in /etc/ld.so.conf or in a file in\n# /etc/ld.so.conf.d/, the call to ldconfig is essential and can not be\n# skipped, otherwise libraries won't be found. Therefore declare ldconfig\n# as interest-await.\ninterest-await ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        },
+        "libc6": {
+          "installedVersion": "2.41-12+deb13u5",
+          "targetVersion": "2.41-12+deb13u6",
+          "members": {
+            "preinst": {
+              "path": "var/lib/dpkg/info/libc6:amd64.preinst",
+              "sha256": "964a417b9c330f80213fe8aebb1f44eaea307203962aecb0de493742583bb454",
+              "size": 15455,
+              "text": "#!/bin/sh\nset -e\n\ntype=$1\npreversion=$2\n\nkernel_compare_versions () {\n    verA=$(($(echo \"$1\" | sed 's/\\([0-9]*\\)\\.\\([0-9]*\\).*/\\1 \\* 100 + \\2/')))\n    verB=$(($(echo \"$3\" | sed 's/\\([0-9]*\\)\\.\\([0-9]*\\).*/\\1 \\* 100 + \\2/')))\n\n    test $verA -$2 $verB\n}\n\nif [ \"$type\" != abort-upgrade ]\nthen\n    # Load debconf module if available and usable\n    if [ -f /usr/share/debconf/confmodule ] && \\\n       ( [ \"$DEBCONF_USE_CDEBCONF\" ] || perl -e \"\" 2>/dev/null ) ; then\n        . /usr/share/debconf/confmodule\n        USE_DEBCONF=1\n    else\n        USE_DEBCONF=\n    fi\n\n    # Only change LC_ALL after loading debconf to ensure the debconf templates\n    # are properly localized.\n    export LC_ALL=C\nfi\n\nif [ \"$type\" != abort-upgrade ] && [ -z \"$DPKG_ROOT\" ]\nthen\n    # See if LD_LIBRARY_PATH contains the traditional /lib, but not the\n    # multiarch path\n    dirs=$(echo $LD_LIBRARY_PATH | sed 's/:/ /g')\n    for dir in $dirs ; do\n        dir=$(readlink -e $dir || true)\n        case \"$dir\" in\n        /lib)\n            seen_traditional=1\n            ;;\n        /lib/x86_64-linux-gnu)\n            seen_multiarch=1\n            ;;\n        esac\n    done\n    if test -n \"$seen_traditional\" && test -z \"$seen_multiarch\" ; then\n        echo\n        echo \"LD_LIBRARY_PATH contains the traditional /lib directory,\"\n        echo \"but not the multiarch directory /lib/x86_64-linux-gnu.\"\n        echo \"It is not safe to upgrade the C library in this situation;\"\n        echo \"please remove the /lib/directory from LD_LIBRARY_PATH and\" \n        echo \"try again.\"\n        echo\n        exit 1\n    fi\n\n    # glibc kernel version check\n    system=`uname -s`\n    if [ \"$system\" = \"Linux\" ]\n    then\n        # sanity checking for the appropriate kernel on each architecture.\n        kernel_ver=`uname -r`\n        case ${DPKG_MAINTSCRIPT_ARCH} in\n            *)\n                # The GNU libc requires a >= 3.2 kernel, found in wheezy\n                kernel_ver_min=3.2\n                kernel_ver_rec=3.2\n                ;;\n        esac\n\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_rec\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_rec or later.  Please upgrade your kernel and reboot before installing\"\n                echo 'glibc. You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_rec\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-not-supported seen false\n                db_reset glibc/kernel-not-supported\n                db_subst glibc/kernel-not-supported kernel_ver $kernel_ver_rec\n                db_input critical glibc/kernel-not-supported || true\n                db_go\n                db_stop\n            else\n                echo \"WARNING: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_rec or later.  Older versions might work but are not officially\"\n                echo \"supported.  Please consider upgrading your kernel.\"\n                echo\n            fi\n        fi\n\n    elif [ $system = \"GNU/kFreeBSD\" ]\n    then\n        kernel_ver=`uname -r`\n        kernel_ver_min=8.3\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_min\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_min or later.  Please upgrade your kernel and reboot before installing\"\n                echo 'glibc. You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n\n    elif [ $system = \"GNU\" ]\n    then\n        kernel_ver=`uname -v | cut -d / -f 1 | cut -d ' ' -f 2`\n        kernel_ver_git=${kernel_ver#*+git}\n        kernel_ver_git=${kernel_ver_git%%-*}\n        kernel_ver=${kernel_ver%+git*}\n        kernel_ver_min=1.8\n        kernel_ver_git_min=20210923\n        if kernel_compare_versions \"$kernel_ver\" lt $kernel_ver_min || \\\n         ( kernel_compare_versions \"$kernel_ver\" eq $kernel_ver_min && \\\n            [ \"$kernel_ver_git\" -lt $kernel_ver_git_min ] )\n        then\n            if [ \"$USE_DEBCONF\" ]\n            then\n                db_version 2.0\n                db_fset glibc/kernel-too-old seen false\n                db_reset glibc/kernel-too-old\n                db_subst glibc/kernel-too-old kernel_ver $kernel_ver_min+git$kernel_ver_git_min\n                db_input critical glibc/kernel-too-old || true\n                db_go\n                db_stop\n            else\n                echo \"ERROR: This version of the GNU libc requires kernel version\"\n                echo \"$kernel_ver_min+git$kernel_ver_git_min or later.\"\n                echo \"Please upgrade your kernel and reboot before installing glibc.\"\n                echo 'You may need to use \"apt -f install\" after reboot to solve dependencies.'\n                echo\n            fi\n            exit 1\n        fi\n    fi\nfi\n\nif [ \"$type\" = upgrade ]\nthen\n    if [ -n \"$preversion\" ] && [ -x \"$(command -v ischroot)\" ] && ! ischroot; then\n\t# NSS authentication trouble guard\n\tif dpkg --compare-versions \"$preversion\" lt 2.41; then\n\t    if grep -E -q '(^|/)(xscreensaver|xlockmore)' /proc/*/cmdline 2>/dev/null; then\n\t\tif [ \"$USE_DEBCONF\" ] ; then\n\t\t    db_version 2.0\n\t\t    db_reset glibc/disable-screensaver\n\t\t    db_input critical glibc/disable-screensaver || true\n\t\t    db_go || true\n\t\telse\n\t\t    echo \"xscreensaver and xlockmore must be restarted before upgrading\"\n\t\t    echo\n\t\t    echo \"One or more running instances of xscreensaver or xlockmore have been\"\n\t\t    echo \"detected on this system. Because of incompatible library changes, the\"\n\t\t    echo \"upgrade of the GNU C library will leave you unable to authenticate to\"\n\t\t    echo \"these programs. You should arrange for these programs to be restarted\"\n\t\t    echo \"or stopped before continuing this upgrade, to avoid locking your users\"\n\t\t    echo \"out of their current sessions.\"\n\t\t    echo\n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t\techo \"Non-interactive mode, upgrade glibc forcibly\"\n\t\t    else\n\t\t        echo -n \"Press a key to continue\"\n\t\t        read answer\n\t\t    fi\n\t\t    echo\n\t\tfi\n\t    fi\n\n\t    check=\"kdm postgresql xdm\"\n\t    # NSS services check:\n\t    \t    echo -n \"Checking for services that may need to be restarted...\"\n\t    # Only get the ones that are installed, of the same architecture\n\t    # as libc (or arch all) and configured. Restart openssh-server even\n\t    # if only half-configured to continue accepting new connections\n\t    # during the upgrade.\n\t    check=$(dpkg-query -W -f='${binary:Package} ${Status} ${Architecture}\\n' $check 2> /dev/null | \\\n\t\t\tgrep -E \"(^openssh-server .* unpacked|installed) (all|${DPKG_MAINTSCRIPT_ARCH})$\" | sed 's/[: ].*//')\n\t    # some init scripts don't match the package names\n\t    check=$(echo $check | \\\n\t\t    sed -e's/\\bapache2.2-common\\b/apache2/g' \\\n\t\t\t-e's/\\bat\\b/atd/g' \\\n\t\t\t-e's/\\bdovecot-common\\b/dovecot/g' \\\n\t\t\t-e's/\\bexim4-base\\b/exim4/g' \\\n\t\t\t-e's/\\blpr\\b/lpd/g' \\\n\t\t\t-e's/\\blpr-ppd\\b/lpd-ppd/g' \\\n\t\t\t-e's/\\bmysql-server\\b/mysql/g' \\\n\t\t\t-e's/\\bopenssh-server\\b/ssh/g' \\\n\t\t\t-e's/\\bsasl2-bin\\b/saslauthd/g' \\\n\t\t\t-e's/\\bsamba\\b/smbd/g' \\\n\t\t\t-e's/\\bpostgresql-common\\b/postgresql/g' \\\n\t\t    )\n\t    echo\n\t    echo \"Checking init scripts...\"\n\t    for service in $check; do\n\t\tinvoke-rc.d ${service} status >/dev/null 2>/dev/null && status=0 || status=$?\n\t\tif [ \"$status\" = \"0\" ] || [ \"$status\" = \"2\" ] ; then\n\t\t    services=\"$service $services\"\n\t\telif [ \"$status\" = \"100\" ] ; then\n\t\t    echo \"WARNING: init script for $service not found.\"\n\t\tfi\n\t    done\n\n\t    if [ -n \"$services\" ]; then \n\t\tif [ \"$USE_DEBCONF\" ] ; then\n\t            db_version 2.0\n\t\t    db_reset glibc/upgrade\n\t\t    db_subst glibc/upgrade services $services\n\t\t    db_input critical glibc/upgrade || true\n\t\t    db_go || true\n\t\t    db_get glibc/upgrade\n\t\t    answer=$RET\n\t\telse\n\t\t    echo \"Do you want to upgrade glibc now?\"\n\t\t    echo\n\t\t    echo \"Running services and programs that are using NSS need to be restarted,\"\n\t\t    echo \"otherwise they might not be able to do lookup or authentication any more.\"\n\t\t    echo \"The installation process is able to restart some services (such as ssh or\"\n\t\t    echo \"telnetd), but other programs cannot be restarted automatically.  One such\"\n\t\t    echo \"program that needs manual stopping and restart after the glibc upgrade by\"\n\t\t    echo \"yourself is xdm - because automatic restart might disconnect your active\"\n\t\t    echo \"X11 sessions.\"\n\t\t    echo\n\t\t    echo \"This script detected the following installed services which must be\"\n\t\t    echo \"stopped before the upgrade: $services\"\n\t\t    echo\n\t\t    echo \"If you want to interrupt the upgrade now and continue later, please\"\n\t\t    echo \"answer No to the question below.\"\n\t\t    echo \n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t\techo \"Non-interactive mode, upgrade glibc forcibly\"\n\t\t\tanswer=true\n\t\t    else\n\t\t        echo -n \"Do you want to upgrade glibc now? [Y/n] \"\n\t\t        read answer\n\t\t        case $answer in\n\t\t\t    Y*|y*) answer=true ;;\n\t\t\t    N*|n*) answer=false ;;\n\t\t\t    *) answer=true ;;\n\t\t\tesac\n\t\t    fi\n\t\t    echo\n\t\tfi\n\n\t\tif [ \"x$answer\" != \"xtrue\" ]; then\n\t            echo \"Stopped glibc upgrade.  Please retry the upgrade after you have\"\n\t            echo \"checked or stopped services by hand.\"\n\t            exit 1\n\t\tfi\n\t    fi\n\n            # As long systemd-logind has not seen any login request since the system has been\n            # booted, it has not loaded any NSS module. In that condition if glibc is upgraded\n            # (that means with a non session shell or by some automation), the NSS modules are\n            # replaced by a new major version which might be incompatible (and definitely are\n            # for some versions).\n            #\n            # The solution implemented for most daemons is to restart them, but unfortunately\n            # it is not something supported with systemd-logind (see bug#91950).\n            #\n            # As a workaround, when detected that the system is using systemd and that the\n            # systemd-logind process has not not loaded any NSS module, force systemd-logind to\n            # load NSS modules. This is done by disabling lingering on a non-existing user. This\n            # has to be done by talking directly to systemd-logind through sd-bus, as loginctl\n            # first checks if the user actually exist. The nonexistent uid is chosen as\n            # 4294967294, which is reserved by Policy \u00a79.2.2.\n            #\n            # Note that starting with glibc 2.34, the nss_files is builtin. When glibc >= 2.34\n            # ends-up in a stable release, this workaround can therefore be dropped.\n            if dpkg --compare-versions \"$preversion\" lt 2.34 && [ -d /run/systemd/system ]; then\n                if ! grep -q -E 'libnss_(compat|db|files)' /proc/$(systemctl show --property MainPID --value systemd-logind.service)/maps >/dev/null 2>&1; then\n                    echo \"Forcing systemd-logind to load NSS modules...\"\n                    busctl call --system org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager \\\n                        SetUserLinger ubb 4294967294 false false >/dev/null 2>&1 || true\n                fi\n            fi\n\n\tfi # end upgrading and $preversion lt 2.41\n    fi # Upgrading\nfi\n\n# We create the top-level lib symlink on merged-usr systems, so that we can\n# cover cases where for example libc6:amd64 on i386 is installed and then removed\n# (which deletes the symlink too). Note that we only suppor the simplest case,\n# no conversion (moving files) is done here, as that's the job of the usrmerge\n# package. See: https://bugs.debian.org/926699\n# Once all packages install only under /usr, this can be removed, as removing\n# this package will no longer result in the symlink being deleted.\nif [ \"$1\" = \"install\" ] || [ \"$1\" = \"upgrade\" ]; then\n    if [ -L \"$DPKG_ROOT/lib\" ]; then\n        # Has the link already been created?\n        # If it has not, is a directory already there? Half-merged systems are\n        # the problem of usrmerge, simply ignore them here.\n        if [ ! -L \"${DPKG_ROOT}/lib64\" ] && [ ! -d \"${DPKG_ROOT}/lib64\" ]; then\n            mkdir -p \"$DPKG_ROOT/usr/lib64\"\n            ln -s usr/lib64 \"${DPKG_ROOT}/lib64\"\n        fi\n    fi\nfi\n\n# begin-remove-after: released:forky\n# Add DEP17 M4 protective diversions. These are needed for old base-files and\n# for multilib symlinks not included in base-files. Since we want to avoid\n# Pre-Depends: base-files (>= trixie) and we add them on behalf of base-files\n# when needed. As bookworm's base-files installs bin lib and sbin, the only\n# directory we may miss is the one containing the runtime linker when it is not\n# /lib.\nrtlddir=/lib64\nif [ \"$1\" = install -o \"$1\" = upgrade ] && [ \"$rtlddir\" != \"/lib\" ]; then\n    if test -d \"$DPKG_ROOT$rtlddir\" && ! test -h \"$DPKG_ROOT$rtlddir\"; then\n        echo\n        echo \"The current installation does not have a merged-/usr layout.\"\n        echo \"This is unsupported and unpacking libc6 would break the system.\"\n        echo \"Refusing to unpack. Please install the usrmerge package and try again.\"\n        echo\n        exit 1\n    fi\n    if dpkg --compare-versions \"$(dpkg-query -f '${Version}' -W base-files)\" le 13 || ! dpkg-query -L base-files | grep -qxF \"$rtlddir\"; then\n        dpkg-divert --quiet --add --no-rename --package base-files --divert \"/.${rtlddir#/}.usr-is-merged\" \"$rtlddir\"\n    fi\nfi\n# end-remove-after\n\n# Add DEP17 M8 protective diversions for the runtime dynamic linker. It is\n# installed in both libc (multiarch) and libc-alt (multilib) amounting to a\n# move and thus DEP17 P1 problem. This diversion should be removed by forky's\n# libc.postinst.\nif [ \"$1\" = install ] || [ \"$1\" = upgrade ]; then\n    dpkg-divert --quiet --add --no-rename --divert \"/lib64/ld-linux-x86-64.so.2.usr-is-merged\" \"/lib64/ld-linux-x86-64.so.2\"\nfi\n\n\n\nif [ -n \"$preversion\" ]; then\n    if dpkg --compare-versions \"$preversion\" lt 2.41; then\n       # unconditionally wipe ld.so.cache on major version upgrades; this\n       # makes those upgrades a bit slower, but is less error-prone than\n       # hoping we notice every time the cache format is changed upstream\n       rm -f \"$DPKG_ROOT/etc/ld.so.cache\"\n       rm -f \"$DPKG_ROOT/var/cache/ldconfig/aux-cache\"\n    fi\nfi\n\nexit 0\n",
+              "identicalToReplacement": true
+            },
+            "prerm": null,
+            "postinst": {
+              "path": "var/lib/dpkg/info/libc6:amd64.postinst",
+              "sha256": "ff2a3a7a0e74ceac331ca5ad22e7ef57c974a7b891a9b1e7f3def4377ec6f1b5",
+              "size": 7887,
+              "text": "#!/bin/sh\nset -e\n\ntype=$1\npreversion=$2\n\ncheckpkgver () {\n    local status pkg\n    pkg=$1\n    status=$(dpkg -s $pkg 2>/dev/null | grep ^Status: | sed -e 's/^Status: \\(.*\\) \\(.*\\) \\(.*\\)/\\3/g')\n    if [ -n \"$status\" ] && [ \"$status\" != \"not-installed\" ] && [ \"$status\" != \"config-files\" ]; then\n\techo $(dpkg -s $pkg 2>/dev/null | grep ^Version: | sed -e 's/^Version: *//');\n    fi\n}\n\nif [ \"$type\" = configure ]\nthen\n    # Load debconf module if available\n    if [ -f /usr/share/debconf/confmodule ] ; then\n\t. /usr/share/debconf/confmodule\n    fi\n\n    # Only change LC_ALL after loading debconf to ensure the debconf templates\n    # are properly localized.\n    export LC_ALL=C\n\n    if [ -n \"$preversion\" ] && [ -x \"$(command -v ischroot)\" ] && ! ischroot; then\n\tif dpkg --compare-versions \"$preversion\" lt 2.41; then\n\t    check=\"apache2.2-common apache apache-ssl apache-perl autofs at\"\n\t    check=\"$check boa cucipop courier-authdaemon cron cups exim\"\n\t    check=\"$check exim4-base dovecot-common cucipop incron lprng lpr\"\n\t    check=\"$check lpr-ppd mysql-server nis openbsd-inetd\"\n\t    check=\"$check openldapd openssh-server postgresql-common proftpd\"\n\t    check=\"$check postfix postfix-tls rsync samba sasl2-bin slapd\"\n\t    check=\"$check smail sendmail snmpd spamassassin vsftpd\"\n\t    check=\"$check wu-ftpd wu-ftpd-academ wwwoffle\"\n\t    check=\"$check webmin dropbear gdm\"\n\t    # NSS services check: \n\t    \t    echo -n \"Checking for services that may need to be restarted...\"\n\t    # Only get the ones that are installed, of the same architecture\n\t    # as libc (or arch all) and configured. Restart openssh-server even\n\t    # if only half-configured to continue accepting new connections\n\t    # during the upgrade.\n\t    check=$(dpkg-query -W -f='${binary:Package} ${Status} ${Architecture}\\n' $check 2> /dev/null | \\\n\t\t\tgrep -E \"(^openssh-server .* unpacked|installed) (all|${DPKG_MAINTSCRIPT_ARCH})$\" | sed 's/[: ].*//')\n\t    # some init scripts don't match the package names\n\t    check=$(echo $check | \\\n\t\t    sed -e's/\\bapache2.2-common\\b/apache2/g' \\\n\t\t\t-e's/\\bat\\b/atd/g' \\\n\t\t\t-e's/\\bdovecot-common\\b/dovecot/g' \\\n\t\t\t-e's/\\bexim4-base\\b/exim4/g' \\\n\t\t\t-e's/\\blpr\\b/lpd/g' \\\n\t\t\t-e's/\\blpr-ppd\\b/lpd-ppd/g' \\\n\t\t\t-e's/\\bmysql-server\\b/mysql/g' \\\n\t\t\t-e's/\\bopenssh-server\\b/ssh/g' \\\n\t\t\t-e's/\\bsasl2-bin\\b/saslauthd/g' \\\n\t\t\t-e's/\\bsamba\\b/smbd/g' \\\n\t\t\t-e's/\\bpostgresql-common\\b/postgresql/g' \\\n\t\t    )\n\t    echo\n\t    echo \"Checking init scripts...\"\n\t    for service in $check; do\n\t\tinvoke-rc.d ${service} status >/dev/null 2>/dev/null && status=0 || status=$?\n\t\tif [ \"$status\" = \"0\" ] || [ \"$status\" = \"2\" ] ; then\n\t\t    services=\"$service $services\"\n\t\telif [ \"$status\" = \"100\" ] ; then\n\t\t    echo \"WARNING: init script for $service not found.\"\n\t\tfi\n\t    done\n\n\t    if [ -n \"$services\" ]; then\n\n\t        if [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    db_version 2.0\n\t\t    db_input critical libraries/restart-without-asking || true\n\t\t    db_go || true\n\t\t    db_get libraries/restart-without-asking\n\t\t    if [ \"$RET\" != true ]; then\n\t\t\tdb_reset glibc/restart-services\n\t\t\tdb_set glibc/restart-services \"$services\"\n\t\t\tdb_input critical glibc/restart-services || true\n\t\t\tdb_go || true\n\t\t\tdb_get glibc/restart-services\n\t\t\tif [ \"x$RET\" != \"x\" ]\n\t\t\tthen\n\t\t\t    services=\"$RET\"\n\t\t\telse\n\t\t\t    services=\"\"\n\t\t\tfi\n\t\t    fi\n\t\telse\n\t\t    echo\n\t\t    echo \"Name Service Switch update in the C Library: post-installation question.\"\n\t\t    echo\n\t\t    echo \"Running services and programs that are using NSS need to be restarted,\"\n\t\t    echo \"otherwise they might not be able to do lookup or authentication any more\"\n\t\t    echo \"(for services such as ssh, this can affect your ability to login).\"\n\t\t    echo \"Note: restarting sshd/telnetd should not affect any existing connections.\"\n\t\t    echo\n\t\t    echo \"The services detected are: \"\n\t\t    echo \"        $services\"\n\t\t    echo\n\t\t    echo \"If other services have begun to fail mysteriously after this upgrade, it is\"\n\t\t    echo \"probably necessary to restart them too.  We recommend that you reboot your\"\n\t\t    echo \"machine after the upgrade to avoid NSS-related troubles.\"\n\t\t    echo\n\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t    if [ \"$frontend\" = noninteractive ]; then\n\t\t    \techo \"Non-interactive mode, restarting services\"\n\t\t    \tanswer=yes\n\t\t    else\n\t\t    \techo -n \"Do you wish to restart services? [Y/n] \"\n\t\t    \tread answer\n\t\t    \tcase $answer in\n\t\t\t    N*|n*) services=\"\" ;;\n\t\t\t    *) ;;\n\t\t        esac\n\t\t    fi\n\t\tfi\n\t\techo\n\t\tif [ \"$services\" != \"\" ]; then\n\t\t    echo \"Restarting services possibly affected by the upgrade:\"\n\t\t    failed=\"\"\n\t\t    for service in $services; do\n\t\t\tcase \"$service\" in\n\t\t\t    gdm)\n\t\t\t\techo -n \"  $service: reloading...\"\n\t\t\t\tif invoke-rc.d ${service} reload > /dev/null 2>&1; then\n\t\t\t\t    echo \"done.\"\n\t\t\t\telse\n\t\t\t\t    echo \"FAILED! ($?)\"\n\t\t\t\t    failed=\"$service $failed\"\n\t\t\t\tfi\n\t\t\t\t;;\n\t\t\t    *)\n\t\t\t\techo -n \"  $service: restarting...\"\n\t\t\t\tif invoke-rc.d ${service} restart > /dev/null 2>&1; then\n\t\t\t\t    echo \"done.\"\n\t\t\t\telse\n\t\t\t\t    echo \"FAILED! ($?)\"\n\t\t\t\t    failed=\"$service $failed\"\n\t\t\t\tfi\n\t\t\t\t;;\n\t\t\tesac\n\t\t    done\n\t\t    echo\n\t\t    if [ -n \"$failed\" ]; then\n\t        \tif [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    \t    db_fset glibc/restart-failed seen false\n\t\t\t    db_subst glibc/restart-failed services \"$failed\"\n\t\t\t    db_input critical glibc/restart-failed || true\n\t\t\t    db_go || true\n\t\t\telse\n\t\t\t    echo \"The following services failed to start: $failed\"\n\t\t\t    echo\n\t\t\t    echo \"You will need to start these manually by running \\`invoke-rc.d <service> start'\"\n\t\t\t    echo \"If the service still fails to start, you may need to file a bug on\"\n\t\t\t    echo \"${DPKG_MAINTSCRIPT_PACKAGE}:${DPKG_MAINTSCRIPT_ARCH} or the service involved.\"\n\t\t\t    frontend=`echo \"$DEBIAN_FRONTEND\" | tr '[:upper:]' '[:lower:]'`\n\t\t\t    if [ \"$frontend\" != noninteractive ]; then\n\t\t\t    \techo\n\t\t\t    \techo -n \"Press ENTER to continue: \"\n\t\t\t    \tread foo\n\t\t\t    fi\n\t\t\tfi\n\t\t    else\n\t\t\techo \"Services restarted successfully.\"\n                    fi\n\t\tfi\n                # Shut down the frontend, to make sure none of the\n\t\t# restarted services keep a connection open to it\n\t        if [ -f /usr/share/debconf/confmodule ] ; then\n\t\t    db_stop\n\t\tfi\n\t    else\n\t\techo \"Nothing to restart.\"\n\t    fi\n\tfi # end upgrading and $preversion lt 2.41\n    fi # Upgrading\n\n# begin-remove-after: released:trixie\n    # Restart systemd. Starting with trixie, inits restart themselves via\n    # dpkg-triggers. For inits other than systemd, versioned Breaks have been\n    # declared, but doing so for systemd would create a cycle.\n    if ! command -v systemd >/dev/null; then\n\t: # The systemd binary has been moved out of $PATH in trixie.\n\t# systemd's trigger interest or its postinst will handle reexecuting.\n    elif [ -n \"${DPKG_ROOT:-}\" ] || ischroot 2>/dev/null; then\n\t: # Do not re-exec init if we are operating on a chroot.\n    elif [ -d /run/systemd/system ]; then\n\t# Restart systemd on upgrade, but carefully.\n\t# The restart is wanted because of LP: #1942276 and Bug: #993821\n\t# The care is needed because of https://bugs.debian.org/753725\n\t# (if systemd --help fails the system might still be quite broken but\n\t# that seems better than the kernel panic that results if systemd\n\t# cannot reexec itself).\n\tif systemd --help >/dev/null 2>/dev/null; then\n\t    systemctl daemon-reexec\n\telse\n\t    echo \"Error: Could not restart systemd, systemd binary not working\" >&2\n\tfi\n    fi\n\n# end-remove-after\n    # Emit triggers to allow depending packages to restart themselves if\n    # needed.  The triggers are called with \"--no-await\", as packages with the\n    # triggers-awaited state do not satisfy dependencies.\n    dpkg-trigger --no-await libc-upgrade\n    if [ -n \"$preversion\" ] && dpkg --compare-versions \"$preversion\" lt 2.41; then\n        dpkg-trigger --no-await libc-major-upgrade\n    fi\nfi\n\n\n\nexit 0\n",
+              "identicalToReplacement": true
+            },
+            "postrm": {
+              "path": "var/lib/dpkg/info/libc6:amd64.postrm",
+              "sha256": "d911893b23b52a371e843a621a27d49060f0aefdc07c8cb43ef77563a84fbd5b",
+              "size": 427,
+              "text": "#! /bin/sh\nset -e\n\nif [ \"$1\" = remove ]; then\n    # Remove DEP17 M8 protective diversion\n    dpkg-divert --quiet --remove --no-rename --divert \"/lib64/ld-linux-x86-64.so.2.usr-is-merged\" \"/lib64/ld-linux-x86-64.so.2\"\nfi\n\n# Automatically added by dh_installdebconf/13.24.2\nif [ \"$1\" = purge ] && [ -e /usr/share/debconf/confmodule ]; then\n\t. /usr/share/debconf/confmodule\n\tdb_purge\nfi\n# End automatically added section\n\n\nexit 0\n",
+              "identicalToReplacement": true
+            },
+            "triggers": {
+              "path": "var/lib/dpkg/info/libc6:amd64.triggers",
+              "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+              "size": 68,
+              "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        },
+        "libzstd1": {
+          "installedVersion": "1.5.7+dfsg-1",
+          "targetVersion": "1.5.7+dfsg-1+deb13u1",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": null,
+            "postrm": null,
+            "triggers": {
+              "path": "var/lib/dpkg/info/libzstd1:amd64.triggers",
+              "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+              "size": 68,
+              "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n",
+              "identicalToReplacement": false
+            }
+          }
+        },
+        "libssl3t64": {
+          "installedVersion": "3.5.9-1~deb13u1",
+          "targetVersion": "3.5.10-1~deb13u1",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": null,
+            "postrm": null,
+            "triggers": {
+              "path": "var/lib/dpkg/info/libssl3t64:amd64.triggers",
+              "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+              "size": 68,
+              "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n",
+              "identicalToReplacement": true
+            }
+          }
+        },
+        "openssl": {
+          "installedVersion": "3.5.9-1~deb13u1",
+          "targetVersion": "3.5.10-1~deb13u1",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": {
+              "path": "var/lib/dpkg/info/openssl.postinst",
+              "sha256": "625ae8f649ec61f00e1ab53568a84f85f964f10fdbd9f25b800cc229205d1714",
+              "size": 120,
+              "text": "#!/bin/sh -e\n\nif [ ! -e /usr/lib/ssl ]\nthen\n  echo Linking /usr/lib/ssl to /etc/ssl\n  ln -sf /etc/ssl /usr/lib/ssl\nfi\n\n\n",
+              "identicalToReplacement": true
+            },
+            "postrm": null,
+            "triggers": null
+          }
+        },
+        "openssl-provider-legacy": {
+          "installedVersion": "3.5.9-1~deb13u1",
+          "targetVersion": "3.5.10-1~deb13u1",
+          "members": {
+            "preinst": null,
+            "prerm": null,
+            "postinst": null,
+            "postrm": null,
+            "triggers": null
+          }
+        }
+      },
+      "allTriggerDeclarations": {
+        "var/lib/dpkg/info/apt.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/base-files.triggers": {
+          "sha256": "c3b51e0e72961c4cc3c1a07e0f219f0a87eaeaa1af3eca7ce5c31b324b740477",
+          "size": 147,
+          "text": "# Triggers for creating multilib aliasing symlinks on demand\ninterest-noawait /usr/lib32\ninterest-noawait /usr/libo32\ninterest-noawait /usr/libx32\n"
+        },
+        "var/lib/dpkg/info/debianutils.triggers": {
+          "sha256": "3ce557d2c051964127472f4d1c6cdf13a789cd01f7e0454dec5225d7c9480255",
+          "size": 49,
+          "text": "interest-noawait /usr/share/debianutils/shells.d\n"
+        },
+        "var/lib/dpkg/info/libacl1:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libapt-pkg7.0:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libattr1:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libaudit1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libblkid1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libbsd0:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libbz2-1.0:amd64.triggers": {
+          "sha256": "1be5d0e3b847209368621bd240f95e56f88da138fb927c572794551dac858133",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.19\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libc-bin.triggers": {
+          "sha256": "c3d6b5df131336e54c31dc5687929467de7abea5c5798e3d6a6b2a64ef971fd4",
+          "size": 440,
+          "text": "# For standard directories the ldconfig call can be delayed, the dynamic\n# linker will search the standard directories itself, which will incur a\n# small performance penalty.\n#\n# For non-standard directories listed in /etc/ld.so.conf or in a file in\n# /etc/ld.so.conf.d/, the call to ldconfig is essential and can not be\n# skipped, otherwise libraries won't be found. Therefore declare ldconfig\n# as interest-await.\ninterest-await ldconfig\n"
+        },
+        "var/lib/dpkg/info/libc6:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcap-ng0:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcap2:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libcrypt1:amd64.triggers": {
+          "sha256": "c0e5984317d90a62bd6cd8ae3085701c41be739887d9a341762669f9da1d5f57",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.23\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libdb5.3t64:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libdebconfclient0:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgcc-s1:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgmp10:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libhogweed6t64:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/liblastlog2-2:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/liblz4-1:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/liblzma5:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libmd0:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libmount1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libnettle8t64:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libpam0g:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libpcre2-8-0:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libseccomp2:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libselinux1:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsemanage2:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsepol2:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsmartcols1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsqlite3-0:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libssl3t64:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libstdc++6:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libsystemd0:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libtinfo6:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libudev1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libuuid1:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libxxhash0:amd64.triggers": {
+          "sha256": "c0e5984317d90a62bd6cd8ae3085701c41be739887d9a341762669f9da1d5f57",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.23\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libzstd1:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/zlib1g:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/ca-certificates.triggers": {
+          "sha256": "f93b9730b11a1a18e7170368d631c6c580f62ea80e33022f078842ccc6ede38f",
+          "size": 70,
+          "text": "interest update-ca-certificates\ninterest update-ca-certificates-fresh\n"
+        },
+        "var/lib/dpkg/info/libffi8:amd64.triggers": {
+          "sha256": "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.2\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libgdbm6t64:amd64.triggers": {
+          "sha256": "830d6e83a80663393b99dbebe07cfc7053c8860157b7a0727a41e808a346567f",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.16\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libncursesw6:amd64.triggers": {
+          "sha256": "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          "size": 68,
+          "text": "# Triggers added by dh_makeshlibs/13.24.1\nactivate-noawait ldconfig\n"
+        },
+        "var/lib/dpkg/info/libreadline8t64:amd64.triggers": {
+          "sha256": "1dbe55839bbaebb58e032a4d423751e5a53fc12f159a1deda90daaec8b3dc500",
+          "size": 66,
+          "text": "# Triggers added by dh_makeshlibs/13.20\nactivate-noawait ldconfig\n"
+        }
+      },
+      "registeredTriggerFiles": {
+        "var/lib/dpkg/triggers/File": {
+          "sha256": "2081228c829e81d0dd946f7d472dbee94378c34348d8cfc625d006c4705a42af",
+          "size": 144,
+          "text": "/usr/lib32 base-files/noawait\n/usr/libo32 base-files/noawait\n/usr/libx32 base-files/noawait\n/usr/share/debianutils/shells.d debianutils/noawait\n"
+        },
+        "var/lib/dpkg/triggers/Lock": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "text": ""
+        },
+        "var/lib/dpkg/triggers/Unincorp": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "text": ""
+        },
+        "var/lib/dpkg/triggers/ldconfig": {
+          "sha256": "e1919c8b2afb858bd2aadc7ccb27c847b3b687ed9dffe00219d645d0c30b8b83",
+          "size": 9,
+          "text": "libc-bin\n"
+        },
+        "var/lib/dpkg/triggers/update-ca-certificates": {
+          "sha256": "e4f7fe96541f669b07bf6fd456f38e50a91716997939d95f4379e9aaa97fda08",
+          "size": 16,
+          "text": "ca-certificates\n"
+        },
+        "var/lib/dpkg/triggers/update-ca-certificates-fresh": {
+          "sha256": "e4f7fe96541f669b07bf6fd456f38e50a91716997939d95f4379e9aaa97fda08",
+          "size": 16,
+          "text": "ca-certificates\n"
+        }
+      },
+      "payloads": {
+        "libc-bin": {
+          "archiveSha256": "dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0",
+          "archiveSize": 640492,
+          "dataArchiveSha256": "832270739f175b86ad52b0126ae9c52634d037f622f374a5c339453d3b65c059",
+          "paths": [
+            ".",
+            "etc",
+            "etc/bindresvport.blacklist",
+            "etc/default",
+            "etc/default/nss",
+            "etc/gai.conf",
+            "etc/ld.so.conf",
+            "etc/ld.so.conf.d",
+            "etc/ld.so.conf.d/libc.conf",
+            "usr",
+            "usr/bin",
+            "usr/bin/getconf",
+            "usr/bin/getent",
+            "usr/bin/iconv",
+            "usr/bin/ldd",
+            "usr/bin/locale",
+            "usr/bin/localedef",
+            "usr/bin/pldd",
+            "usr/bin/tzselect",
+            "usr/bin/zdump",
+            "usr/lib",
+            "usr/lib/locale",
+            "usr/lib/locale/C.utf8",
+            "usr/lib/locale/C.utf8/LC_ADDRESS",
+            "usr/lib/locale/C.utf8/LC_COLLATE",
+            "usr/lib/locale/C.utf8/LC_CTYPE",
+            "usr/lib/locale/C.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/C.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/C.utf8/LC_MESSAGES",
+            "usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "usr/lib/locale/C.utf8/LC_MONETARY",
+            "usr/lib/locale/C.utf8/LC_NAME",
+            "usr/lib/locale/C.utf8/LC_NUMERIC",
+            "usr/lib/locale/C.utf8/LC_PAPER",
+            "usr/lib/locale/C.utf8/LC_TELEPHONE",
+            "usr/lib/locale/C.utf8/LC_TIME",
+            "usr/sbin",
+            "usr/sbin/iconvconfig",
+            "usr/sbin/ldconfig",
+            "usr/sbin/zic",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libc-bin",
+            "usr/share/doc/libc-bin/changelog.Debian.gz",
+            "usr/share/doc/libc-bin/changelog.gz",
+            "usr/share/doc/libc-bin/copyright",
+            "usr/share/libc-bin",
+            "usr/share/libc-bin/nsswitch.conf",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/libc-bin",
+            "usr/share/man",
+            "usr/share/man/man1",
+            "usr/share/man/man1/getconf.1.gz",
+            "usr/share/man/man1/tzselect.1.gz",
+            "var",
+            "var/cache",
+            "var/cache/ldconfig",
+            "usr/bin/ld.so"
+          ],
+          "memberCount": 59,
+          "fileTriggerMatches": []
+        },
+        "libc6": {
+          "archiveSha256": "e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e",
+          "archiveSize": 2852508,
+          "dataArchiveSha256": "a605a8d99da40eb5f34b0043c04319752091fcdaeb148f42917534dbda203b66",
+          "paths": [
+            ".",
+            "etc",
+            "etc/ld.so.conf.d",
+            "etc/ld.so.conf.d/x86_64-linux-gnu.conf",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/gconv",
+            "usr/lib/x86_64-linux-gnu/gconv/ANSI_X3.110.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ARMSCII-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ASMO_449.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BIG5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BIG5HKSCS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/BRF.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP10007.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1125.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1250.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1251.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1252.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1253.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1254.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1255.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1256.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1257.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP1258.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP737.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP770.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP771.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP772.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP773.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP774.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP775.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CP932.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CSN_369103.so",
+            "usr/lib/x86_64-linux-gnu/gconv/CWI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/DEC-MCS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-AT-DE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-CA-FR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-DK-NO.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES-S.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-ES.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE-A.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FI-SE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-FR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IS-FRISS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-IT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-PT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-UK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EBCDIC-US.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ECMA-CYRILLIC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-CN.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JP-MS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-JP.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-KR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/EUC-TW.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GB18030.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBBIG5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBGBK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GBK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-ACADEMY.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GEORGIAN-PS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GOST_19768-74.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK-CCITT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK7-OLD.so",
+            "usr/lib/x86_64-linux-gnu/gconv/GREEK7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-GREEK8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-ROMAN9.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-THAI8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/HP-TURKISH8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM037.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM038.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1004.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1008.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1008_420.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1025.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1026.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1046.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1047.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1097.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1112.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1122.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1123.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1124.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1129.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1130.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1132.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1133.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1137.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1140.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1141.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1142.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1143.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1144.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1145.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1146.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1147.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1148.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1149.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1153.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1154.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1155.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1156.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1157.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1158.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1160.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1161.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1162.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1163.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1164.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1166.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1167.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM12712.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1364.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1371.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1388.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1390.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM1399.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM16804.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM256.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM273.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM274.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM275.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM277.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM278.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM280.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM281.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM284.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM285.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM290.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM297.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM420.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM423.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM424.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM437.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4517.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4899.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4909.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM4971.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM500.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM5347.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM803.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM850.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM851.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM852.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM855.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM856.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM857.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM858.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM860.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM861.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM862.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM863.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM864.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM865.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM866.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM866NAV.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM868.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM869.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM870.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM871.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM874.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM875.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM880.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM891.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM901.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM902.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM903.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9030.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM904.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM905.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9066.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM918.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM921.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM922.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM930.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM932.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM933.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM935.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM937.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM939.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM943.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IBM9448.so",
+            "usr/lib/x86_64-linux-gnu/gconv/IEC_P27-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS-CYRILLIC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/INIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISIRI-3342.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN-EXT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP-3.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-JP.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-KR.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-197.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO-IR-209.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO646.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-10.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-11.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-13.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-14.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-15.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-16.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-3.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-4.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-5.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-6.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO8859-9E.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_10367-BOX.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_11548-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_2033.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5427-EXT.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5427.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_5428.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_6937-2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/ISO_6937.so",
+            "usr/lib/x86_64-linux-gnu/gconv/JOHAB.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI-8.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-R.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-RU.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-T.so",
+            "usr/lib/x86_64-linux-gnu/gconv/KOI8-U.so",
+            "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/LATIN-GREEK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-CENTRALEUROPE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-IS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-SAMI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MAC-UK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MACINTOSH.so",
+            "usr/lib/x86_64-linux-gnu/gconv/MIK.so",
+            "usr/lib/x86_64-linux-gnu/gconv/NATS-DANO.so",
+            "usr/lib/x86_64-linux-gnu/gconv/NATS-SEFI.so",
+            "usr/lib/x86_64-linux-gnu/gconv/PT154.so",
+            "usr/lib/x86_64-linux-gnu/gconv/RK1048.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SAMI-WS2.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SHIFT_JISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/SJIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/T.61.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TCVN5712-1.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TIS-620.so",
+            "usr/lib/x86_64-linux-gnu/gconv/TSCII.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UHC.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UNICODE.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-16.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-32.so",
+            "usr/lib/x86_64-linux-gnu/gconv/UTF-7.so",
+            "usr/lib/x86_64-linux-gnu/gconv/VISCII.so",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d",
+            "usr/lib/x86_64-linux-gnu/gconv/gconv-modules.d/gconv-modules-extra.conf",
+            "usr/lib/x86_64-linux-gnu/gconv/libCNS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libGB.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libISOIR165.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libJIS.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libJISX0213.so",
+            "usr/lib/x86_64-linux-gnu/gconv/libKSC.so",
+            "usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1",
+            "usr/lib/x86_64-linux-gnu/libanl.so.1",
+            "usr/lib/x86_64-linux-gnu/libc.so.6",
+            "usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0",
+            "usr/lib/x86_64-linux-gnu/libdl.so.2",
+            "usr/lib/x86_64-linux-gnu/libm.so.6",
+            "usr/lib/x86_64-linux-gnu/libmemusage.so",
+            "usr/lib/x86_64-linux-gnu/libmvec.so.1",
+            "usr/lib/x86_64-linux-gnu/libnsl.so.1",
+            "usr/lib/x86_64-linux-gnu/libnss_compat.so.2",
+            "usr/lib/x86_64-linux-gnu/libnss_dns.so.2",
+            "usr/lib/x86_64-linux-gnu/libnss_files.so.2",
+            "usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2",
+            "usr/lib/x86_64-linux-gnu/libpcprofile.so",
+            "usr/lib/x86_64-linux-gnu/libpthread.so.0",
+            "usr/lib/x86_64-linux-gnu/libresolv.so.2",
+            "usr/lib/x86_64-linux-gnu/librt.so.1",
+            "usr/lib/x86_64-linux-gnu/libthread_db.so.1",
+            "usr/lib/x86_64-linux-gnu/libutil.so.1",
+            "usr/lib64",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libc6",
+            "usr/share/doc/libc6/NEWS.Debian.gz",
+            "usr/share/doc/libc6/NEWS.gz",
+            "usr/share/doc/libc6/README.Debian.gz",
+            "usr/share/doc/libc6/README.hesiod.gz",
+            "usr/share/doc/libc6/changelog.Debian.gz",
+            "usr/share/doc/libc6/changelog.gz",
+            "usr/share/doc/libc6/copyright",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/libc6",
+            "usr/lib64/ld-linux-x86-64.so.2"
+          ],
+          "memberCount": 300,
+          "fileTriggerMatches": []
+        },
+        "libzstd1": {
+          "archiveSha256": "23a6f8a774d5dceda5f759b4ecdcdd652dfbefbf8271912e6a7ab0ee3250dc75",
+          "archiveSize": 304140,
+          "dataArchiveSha256": "719aebb89a94837d52d7d4717ee438d514396619852a9692f0d79920f7a2b08e",
+          "paths": [
+            ".",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libzstd1",
+            "usr/share/doc/libzstd1/changelog.Debian.gz",
+            "usr/share/doc/libzstd1/changelog.gz",
+            "usr/share/doc/libzstd1/copyright",
+            "usr/lib/x86_64-linux-gnu/libzstd.so.1"
+          ],
+          "memberCount": 12,
+          "fileTriggerMatches": []
+        },
+        "libssl3t64": {
+          "archiveSha256": "0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031",
+          "archiveSize": 2472404,
+          "dataArchiveSha256": "559bf0b8a881ccb040f8ffa59b42903ae69d746b4cfc25faaad5de22f1914316",
+          "paths": [
+            ".",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/engines-3",
+            "usr/lib/x86_64-linux-gnu/engines-3/afalg.so",
+            "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so",
+            "usr/lib/x86_64-linux-gnu/engines-3/padlock.so",
+            "usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+            "usr/lib/x86_64-linux-gnu/libssl.so.3",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/libssl3t64",
+            "usr/share/doc/libssl3t64/NEWS.Debian.gz",
+            "usr/share/doc/libssl3t64/changelog.Debian.gz",
+            "usr/share/doc/libssl3t64/changelog.gz",
+            "usr/share/doc/libssl3t64/copyright",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/libssl3t64"
+          ],
+          "memberCount": 20,
+          "fileTriggerMatches": []
+        },
+        "openssl": {
+          "archiveSha256": "e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890",
+          "archiveSize": 1524276,
+          "dataArchiveSha256": "e6b15346ffd883787d505e620c69ec3dfd15e18381c3267a19b05108bce35e4d",
+          "paths": [
+            ".",
+            "etc",
+            "etc/ssl",
+            "etc/ssl/certs",
+            "etc/ssl/openssl.cnf",
+            "etc/ssl/private",
+            "usr",
+            "usr/bin",
+            "usr/bin/c_rehash",
+            "usr/bin/openssl",
+            "usr/lib",
+            "usr/lib/ssl",
+            "usr/lib/ssl/misc",
+            "usr/lib/ssl/misc/CA.pl",
+            "usr/lib/ssl/misc/tsget.pl",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/openssl",
+            "usr/share/doc/openssl/HOWTO",
+            "usr/share/doc/openssl/HOWTO/certificates.txt.gz",
+            "usr/share/doc/openssl/HOWTO/documenting-functions-and-macros.md.gz",
+            "usr/share/doc/openssl/HOWTO/keys.txt.gz",
+            "usr/share/doc/openssl/NEWS.md.gz",
+            "usr/share/doc/openssl/README-ENGINES.md.gz",
+            "usr/share/doc/openssl/README-PROVIDERS.md.gz",
+            "usr/share/doc/openssl/README-QUIC.md.gz",
+            "usr/share/doc/openssl/README.Debian",
+            "usr/share/doc/openssl/README.md.gz",
+            "usr/share/doc/openssl/changelog.Debian.gz",
+            "usr/share/doc/openssl/changelog.gz",
+            "usr/share/doc/openssl/copyright",
+            "usr/share/doc/openssl/fingerprints.txt",
+            "usr/share/lintian",
+            "usr/share/lintian/overrides",
+            "usr/share/lintian/overrides/openssl",
+            "usr/share/man",
+            "usr/share/man/man1",
+            "usr/share/man/man1/CA.pl.1ssl.gz",
+            "usr/share/man/man1/openssl-asn1parse.1ssl.gz",
+            "usr/share/man/man1/openssl-ca.1ssl.gz",
+            "usr/share/man/man1/openssl-ciphers.1ssl.gz",
+            "usr/share/man/man1/openssl-cmds.1ssl.gz",
+            "usr/share/man/man1/openssl-cmp.1ssl.gz",
+            "usr/share/man/man1/openssl-cms.1ssl.gz",
+            "usr/share/man/man1/openssl-crl.1ssl.gz",
+            "usr/share/man/man1/openssl-crl2pkcs7.1ssl.gz",
+            "usr/share/man/man1/openssl-dgst.1ssl.gz",
+            "usr/share/man/man1/openssl-dhparam.1ssl.gz",
+            "usr/share/man/man1/openssl-dsa.1ssl.gz",
+            "usr/share/man/man1/openssl-dsaparam.1ssl.gz",
+            "usr/share/man/man1/openssl-ec.1ssl.gz",
+            "usr/share/man/man1/openssl-ecparam.1ssl.gz",
+            "usr/share/man/man1/openssl-enc.1ssl.gz",
+            "usr/share/man/man1/openssl-engine.1ssl.gz",
+            "usr/share/man/man1/openssl-errstr.1ssl.gz",
+            "usr/share/man/man1/openssl-fipsinstall.1ssl.gz",
+            "usr/share/man/man1/openssl-format-options.1ssl.gz",
+            "usr/share/man/man1/openssl-gendsa.1ssl.gz",
+            "usr/share/man/man1/openssl-genpkey.1ssl.gz",
+            "usr/share/man/man1/openssl-genrsa.1ssl.gz",
+            "usr/share/man/man1/openssl-info.1ssl.gz",
+            "usr/share/man/man1/openssl-kdf.1ssl.gz",
+            "usr/share/man/man1/openssl-list.1ssl.gz",
+            "usr/share/man/man1/openssl-mac.1ssl.gz",
+            "usr/share/man/man1/openssl-namedisplay-options.1ssl.gz",
+            "usr/share/man/man1/openssl-nseq.1ssl.gz",
+            "usr/share/man/man1/openssl-ocsp.1ssl.gz",
+            "usr/share/man/man1/openssl-passphrase-options.1ssl.gz",
+            "usr/share/man/man1/openssl-passwd.1ssl.gz",
+            "usr/share/man/man1/openssl-pkcs12.1ssl.gz",
+            "usr/share/man/man1/openssl-pkcs7.1ssl.gz",
+            "usr/share/man/man1/openssl-pkcs8.1ssl.gz",
+            "usr/share/man/man1/openssl-pkey.1ssl.gz",
+            "usr/share/man/man1/openssl-pkeyparam.1ssl.gz",
+            "usr/share/man/man1/openssl-pkeyutl.1ssl.gz",
+            "usr/share/man/man1/openssl-prime.1ssl.gz",
+            "usr/share/man/man1/openssl-rand.1ssl.gz",
+            "usr/share/man/man1/openssl-rehash.1ssl.gz",
+            "usr/share/man/man1/openssl-req.1ssl.gz",
+            "usr/share/man/man1/openssl-rsa.1ssl.gz",
+            "usr/share/man/man1/openssl-rsautl.1ssl.gz",
+            "usr/share/man/man1/openssl-s_client.1ssl.gz",
+            "usr/share/man/man1/openssl-s_server.1ssl.gz",
+            "usr/share/man/man1/openssl-s_time.1ssl.gz",
+            "usr/share/man/man1/openssl-sess_id.1ssl.gz",
+            "usr/share/man/man1/openssl-skeyutl.1ssl.gz",
+            "usr/share/man/man1/openssl-smime.1ssl.gz",
+            "usr/share/man/man1/openssl-speed.1ssl.gz",
+            "usr/share/man/man1/openssl-spkac.1ssl.gz",
+            "usr/share/man/man1/openssl-srp.1ssl.gz",
+            "usr/share/man/man1/openssl-storeutl.1ssl.gz",
+            "usr/share/man/man1/openssl-ts.1ssl.gz",
+            "usr/share/man/man1/openssl-verification-options.1ssl.gz",
+            "usr/share/man/man1/openssl-verify.1ssl.gz",
+            "usr/share/man/man1/openssl-version.1ssl.gz",
+            "usr/share/man/man1/openssl-x509.1ssl.gz",
+            "usr/share/man/man1/openssl.1ssl.gz",
+            "usr/share/man/man1/tsget.1ssl.gz",
+            "usr/share/man/man5",
+            "usr/share/man/man5/config.5ssl.gz",
+            "usr/share/man/man5/fips_config.5ssl.gz",
+            "usr/share/man/man5/x509v3_config.5ssl.gz",
+            "usr/share/man/man7",
+            "usr/share/man/man7/EVP_ASYM_CIPHER-RSA.7ssl.gz",
+            "usr/share/man/man7/EVP_ASYM_CIPHER-SM2.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-AES.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-ARIA.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-BLOWFISH.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-CAMELLIA.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-CAST.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-CHACHA.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-DES.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-IDEA.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-NULL.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-RC2.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-RC4.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-RC5.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-SEED.7ssl.gz",
+            "usr/share/man/man7/EVP_CIPHER-SM4.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-ARGON2.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-HKDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-HMAC-DRBG.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-KB.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-KRB5KDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-PBKDF1.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-PBKDF2.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-PKCS12KDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-PVKKDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-SCRYPT.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-SS.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-SSHKDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-TLS13_KDF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-TLS1_PRF.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-X942-ASN1.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-X942-CONCAT.7ssl.gz",
+            "usr/share/man/man7/EVP_KDF-X963.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-EC.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-ML-KEM.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-RSA.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-X25519.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYEXCH-DH.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYEXCH-ECDH.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYEXCH-X25519.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-BLAKE2.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-CMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-GMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-HMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-KMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-Poly1305.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-Siphash.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-BLAKE2.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-KECCAK.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-MD2.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-MD4.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-MD5-SHA1.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-MD5.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-MDC2.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-NULL.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-RIPEMD160.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-SHA1.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-SHA2.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-SHA3.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-SHAKE.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-SM3.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-WHIRLPOOL.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-common.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-DH.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-EC.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-FFC.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-HMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-KEM.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-RSA.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SM2.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-X25519.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-CRNG-TEST.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-CTR-DRBG.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-HASH-DRBG.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-HMAC-DRBG.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-JITTER.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-SEED-SRC.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND-TEST-RAND.7ssl.gz",
+            "usr/share/man/man7/EVP_RAND.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ECDSA.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ED25519.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-HMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ML-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-RSA.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA.7ssl.gz",
+            "usr/share/man/man7/OSSL_PROVIDER-FIPS.7ssl.gz",
+            "usr/share/man/man7/OSSL_PROVIDER-base.7ssl.gz",
+            "usr/share/man/man7/OSSL_PROVIDER-default.7ssl.gz",
+            "usr/share/man/man7/OSSL_PROVIDER-legacy.7ssl.gz",
+            "usr/share/man/man7/OSSL_PROVIDER-null.7ssl.gz",
+            "usr/share/man/man7/OSSL_STORE-winstore.7ssl.gz",
+            "usr/share/man/man7/RAND.7ssl.gz",
+            "usr/share/man/man7/RSA-PSS.7ssl.gz",
+            "usr/share/man/man7/X25519.7ssl.gz",
+            "usr/share/man/man7/bio.7ssl.gz",
+            "usr/share/man/man7/ct.7ssl.gz",
+            "usr/share/man/man7/des_modes.7ssl.gz",
+            "usr/share/man/man7/evp.7ssl.gz",
+            "usr/share/man/man7/fips_module.7ssl.gz",
+            "usr/share/man/man7/life_cycle-cipher.7ssl.gz",
+            "usr/share/man/man7/life_cycle-digest.7ssl.gz",
+            "usr/share/man/man7/life_cycle-kdf.7ssl.gz",
+            "usr/share/man/man7/life_cycle-mac.7ssl.gz",
+            "usr/share/man/man7/life_cycle-pkey.7ssl.gz",
+            "usr/share/man/man7/life_cycle-rand.7ssl.gz",
+            "usr/share/man/man7/openssl-core.h.7ssl.gz",
+            "usr/share/man/man7/openssl-core_dispatch.h.7ssl.gz",
+            "usr/share/man/man7/openssl-core_names.h.7ssl.gz",
+            "usr/share/man/man7/openssl-env.7ssl.gz",
+            "usr/share/man/man7/openssl-glossary.7ssl.gz",
+            "usr/share/man/man7/openssl-qlog.7ssl.gz",
+            "usr/share/man/man7/openssl-quic-concurrency.7ssl.gz",
+            "usr/share/man/man7/openssl-quic.7ssl.gz",
+            "usr/share/man/man7/openssl-threads.7ssl.gz",
+            "usr/share/man/man7/openssl_user_macros.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-libcrypto-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-libraries-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-libssl-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-migration.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-client-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-client-non-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-multi-stream.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-server-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-quic-server-non-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-tls-client-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-tls-client-non-block.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-tls-introduction.7ssl.gz",
+            "usr/share/man/man7/ossl-guide-tls-server-block.7ssl.gz",
+            "usr/share/man/man7/ossl_store-file.7ssl.gz",
+            "usr/share/man/man7/ossl_store.7ssl.gz",
+            "usr/share/man/man7/passphrase-encoding.7ssl.gz",
+            "usr/share/man/man7/property.7ssl.gz",
+            "usr/share/man/man7/provider-asym_cipher.7ssl.gz",
+            "usr/share/man/man7/provider-base.7ssl.gz",
+            "usr/share/man/man7/provider-cipher.7ssl.gz",
+            "usr/share/man/man7/provider-decoder.7ssl.gz",
+            "usr/share/man/man7/provider-digest.7ssl.gz",
+            "usr/share/man/man7/provider-encoder.7ssl.gz",
+            "usr/share/man/man7/provider-kdf.7ssl.gz",
+            "usr/share/man/man7/provider-kem.7ssl.gz",
+            "usr/share/man/man7/provider-keyexch.7ssl.gz",
+            "usr/share/man/man7/provider-keymgmt.7ssl.gz",
+            "usr/share/man/man7/provider-mac.7ssl.gz",
+            "usr/share/man/man7/provider-object.7ssl.gz",
+            "usr/share/man/man7/provider-rand.7ssl.gz",
+            "usr/share/man/man7/provider-signature.7ssl.gz",
+            "usr/share/man/man7/provider-skeymgmt.7ssl.gz",
+            "usr/share/man/man7/provider-storemgmt.7ssl.gz",
+            "usr/share/man/man7/provider.7ssl.gz",
+            "usr/share/man/man7/proxy-certificates.7ssl.gz",
+            "usr/share/man/man7/x509.7ssl.gz",
+            "usr/lib/ssl/cert.pem",
+            "usr/lib/ssl/certs",
+            "usr/lib/ssl/misc/tsget",
+            "usr/lib/ssl/openssl.cnf",
+            "usr/lib/ssl/private",
+            "usr/share/man/man1/asn1parse.1ssl.gz",
+            "usr/share/man/man1/c_rehash.1ssl.gz",
+            "usr/share/man/man1/ca.1ssl.gz",
+            "usr/share/man/man1/ciphers.1ssl.gz",
+            "usr/share/man/man1/cmp.1ssl.gz",
+            "usr/share/man/man1/cms.1ssl.gz",
+            "usr/share/man/man1/crl.1ssl.gz",
+            "usr/share/man/man1/crl2pkcs7.1ssl.gz",
+            "usr/share/man/man1/dgst.1ssl.gz",
+            "usr/share/man/man1/dhparam.1ssl.gz",
+            "usr/share/man/man1/dsa.1ssl.gz",
+            "usr/share/man/man1/dsaparam.1ssl.gz",
+            "usr/share/man/man1/ec.1ssl.gz",
+            "usr/share/man/man1/ecparam.1ssl.gz",
+            "usr/share/man/man1/enc.1ssl.gz",
+            "usr/share/man/man1/engine.1ssl.gz",
+            "usr/share/man/man1/errstr.1ssl.gz",
+            "usr/share/man/man1/gendsa.1ssl.gz",
+            "usr/share/man/man1/genpkey.1ssl.gz",
+            "usr/share/man/man1/genrsa.1ssl.gz",
+            "usr/share/man/man1/info.1ssl.gz",
+            "usr/share/man/man1/kdf.1ssl.gz",
+            "usr/share/man/man1/mac.1ssl.gz",
+            "usr/share/man/man1/nseq.1ssl.gz",
+            "usr/share/man/man1/ocsp.1ssl.gz",
+            "usr/share/man/man1/passwd.1ssl.gz",
+            "usr/share/man/man1/pkcs12.1ssl.gz",
+            "usr/share/man/man1/pkcs7.1ssl.gz",
+            "usr/share/man/man1/pkcs8.1ssl.gz",
+            "usr/share/man/man1/pkey.1ssl.gz",
+            "usr/share/man/man1/pkeyparam.1ssl.gz",
+            "usr/share/man/man1/pkeyutl.1ssl.gz",
+            "usr/share/man/man1/prime.1ssl.gz",
+            "usr/share/man/man1/rand.1ssl.gz",
+            "usr/share/man/man1/rehash.1ssl.gz",
+            "usr/share/man/man1/req.1ssl.gz",
+            "usr/share/man/man1/rsa.1ssl.gz",
+            "usr/share/man/man1/rsautl.1ssl.gz",
+            "usr/share/man/man1/s_client.1ssl.gz",
+            "usr/share/man/man1/s_server.1ssl.gz",
+            "usr/share/man/man1/s_time.1ssl.gz",
+            "usr/share/man/man1/sess_id.1ssl.gz",
+            "usr/share/man/man1/smime.1ssl.gz",
+            "usr/share/man/man1/speed.1ssl.gz",
+            "usr/share/man/man1/spkac.1ssl.gz",
+            "usr/share/man/man1/srp.1ssl.gz",
+            "usr/share/man/man1/storeutl.1ssl.gz",
+            "usr/share/man/man1/ts.1ssl.gz",
+            "usr/share/man/man1/verify.1ssl.gz",
+            "usr/share/man/man1/version.1ssl.gz",
+            "usr/share/man/man1/x509.1ssl.gz",
+            "usr/share/man/man7/EVP_KEM-ML-KEM-1024.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-ML-KEM-512.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-ML-KEM-768.7ssl.gz",
+            "usr/share/man/man7/EVP_KEM-X448.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYEXCH-X448.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-CMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-DH.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-DHX.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-EC.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ED25519.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ED448.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-HMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ML-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ML-KEM-1024.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ML-KEM-512.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ML-KEM-768.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-ML-KEM.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-Poly1305.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-RSA.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-SLH-DSA.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-SM2.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-Siphash.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-X25519.7ssl.gz",
+            "usr/share/man/man7/EVP_KEYMGMT-X448.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-BLAKE2BMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-BLAKE2SMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-KMAC128.7ssl.gz",
+            "usr/share/man/man7/EVP_MAC-KMAC256.7ssl.gz",
+            "usr/share/man/man7/EVP_MD-KECCAK-KMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-CMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-DHX.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ED25519.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ED448.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-DSA-44.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-DSA-65.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-DSA-87.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-KEM-1024.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-KEM-512.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-ML-KEM-768.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-Poly1305.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-128f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-128s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-192f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-192s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-256f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHA2-256s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-128f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-128s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-192f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-192s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-256f.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-SLH-DSA-SHAKE-256s.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-Siphash.7ssl.gz",
+            "usr/share/man/man7/EVP_PKEY-X448.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-CMAC.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ED448.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ML-DSA-44.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ML-DSA-65.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-ML-DSA-87.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-Poly1305.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-128f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-128s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-192f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-192s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-256f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHA2-256s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-128f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-128s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-192f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-192s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-256f.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-SLH-DSA-SHAKE-256s.7ssl.gz",
+            "usr/share/man/man7/EVP_SIGNATURE-Siphash.7ssl.gz",
+            "usr/share/man/man7/Ed25519.7ssl.gz",
+            "usr/share/man/man7/Ed448.7ssl.gz",
+            "usr/share/man/man7/OPENSSL_API_COMPAT.7ssl.gz",
+            "usr/share/man/man7/OPENSSL_NO_DEPRECATED.7ssl.gz",
+            "usr/share/man/man7/RSA.7ssl.gz",
+            "usr/share/man/man7/SM2.7ssl.gz",
+            "usr/share/man/man7/X448.7ssl.gz",
+            "usr/share/man/man7/crypto.7ssl.gz",
+            "usr/share/man/man7/migration_guide.7ssl.gz",
+            "usr/share/man/man7/ssl.7ssl.gz"
+          ],
+          "memberCount": 400,
+          "fileTriggerMatches": []
+        },
+        "openssl-provider-legacy": {
+          "archiveSha256": "15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda",
+          "archiveSize": 325656,
+          "dataArchiveSha256": "a86500fc6f3c109c89b6426df07036aec32213c87603ce74b20f535b170a29cf",
+          "paths": [
+            ".",
+            "usr",
+            "usr/lib",
+            "usr/lib/x86_64-linux-gnu",
+            "usr/lib/x86_64-linux-gnu/ossl-modules",
+            "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so",
+            "usr/share",
+            "usr/share/doc",
+            "usr/share/doc/openssl-provider-legacy",
+            "usr/share/doc/openssl-provider-legacy/changelog.Debian.gz",
+            "usr/share/doc/openssl-provider-legacy/changelog.gz",
+            "usr/share/doc/openssl-provider-legacy/copyright"
+          ],
+          "memberCount": 12,
+          "fileTriggerMatches": []
+        }
+      },
+      "environmentFiles": {
+        "usr/sbin/policy-rc.d": {
+          "sha256": "21a8dca0d6a52cbac52cb7a86178d973616ffb42ea08747e6ff311659ab095e1",
+          "size": 255,
+          "text": "#!/bin/sh\n\n# For most Docker users, \"apt-get install\" only happens during \"docker build\",\n# where starting services doesn't work and often fails in humorous ways. This\n# prevents those failures by stopping the services from attempting to start.\n\nexit 101\n"
+        },
+        "etc/debconf.conf": {
+          "sha256": "0d0e7109df366b0e963add08e218d62afb516218deeb3b5aa9259b821efb569c",
+          "size": 2967,
+          "text": "# This is the main config file for debconf. It tells debconf where to\n# store data. The format of this file is a set of stanzas. Each stanza\n# except the first sets up a database for debconf to use. For details, see\n# debconf.conf(5) (in the debconf-doc package).\n#\n# So first things first. This first stanza gives the names of two databases.\n\n# Debconf will use this database to store the data you enter into it,\n# and some other dynamic data.\nConfig: configdb\n# Debconf will use this database to store static template data.\nTemplates: templatedb\n\n# World-readable, and accepts everything but passwords.\nName: config\nDriver: File\nMode: 644\nReject-Type: password\nFilename: /var/cache/debconf/config.dat\n\n# Not world readable (the default), and accepts only passwords.\nName: passwords\nDriver: File\nMode: 600\nBackup: false\nRequired: false\nAccept-Type: password\nFilename: /var/cache/debconf/passwords.dat\n\n# Set up the configdb database. By default, it consists of a stack of two\n# databases, one to hold passwords and one for everything else.\nName: configdb\nDriver: Stack\nStack: config, passwords\n\n# Set up the templatedb database, which is a single flat text file\n# by default.\nName: templatedb\nDriver: File\nMode: 644\nFilename: /var/cache/debconf/templates.dat\n\n# Well that was pretty straightforward, and it will be enough for most\n# people's needs, but debconf's database drivers can be used to do much\n# more interesting things. For example, suppose you want to use config\n# data from another host, which is mounted over nfs or perhaps the database\n# is accessed via LDAP. You don't want to write to the remote debconf database,\n# just read from it, so you still need a local database for local changes.\n#\n# A remote NFS mounted database, read-only. It is optional; if debconf\n# fails to use it it will not abort.\n#Name: remotedb\n#Driver: DirTree\n#Directory: /mnt/otherhost/var/cache/debconf/config\n#Readonly: true\n#Required: false\n#\n# A remote LDAP database. It is also read-only. The password is really\n# only necessary if the database is not accessible anonymously.\n# Option KeyByKey instructs the backend to retrieve keys from the LDAP\n# server individually (when they are requested), instead of loading all\n# keys at startup. The default is 0, and should only be enabled if you\n# want to track accesses to individual keys on the LDAP server side.\n#Name: remotedb\n#Driver: LDAP\n#Server: remotehost\n#BaseDN: cn=debconf,dc=domain,dc=com\n#BindDN: uid=admin,dc=domain,dc=com\n#BindPasswd: secret\n#KeyByKey: 0\n#\n# A stack consisting of two databases. Values will be read from\n# the first database in the stack to contain a value. In this example,\n# writes always go to the first database.\n#Name: fulldb\n#Driver: Stack\n#Stack: configdb, remotedb\n#\n# In this example, we'd use Config: fulldb at the top of the file\n# to make it use the combination of the databases.\n#\n# Even more complex and interesting setups are possible, see the\n# debconf.conf(5) page for details.\n"
+        },
+        "usr/share/debconf/confmodule": {
+          "sha256": "5b043ed174b714949cfb2097d303147b9f02c5fb9e531e2dfb562b1476e820af",
+          "size": 3716,
+          "text": "#!/bin/sh\n# This is a shell library to interface to the Debian configuration management\n# system.\n\n###############################################################################\n# Initialization.\n\n_DEBCONF_IMPL=\nif [ \"${DEBCONF_USE_CDEBCONF:-}\" ]; then\n\t# Use cdebconf if explicitly requested.\n\t_DEBCONF_IMPL=cdebconf\nelif [ -x /usr/share/debconf/frontend ] && \\\n     [ ! -h /usr/share/debconf/frontend ]; then\n\t# Fall back to debconf, but only if installed.  (cdebconf currently\n\t# installs /usr/share/debconf/frontend as a symlink to\n\t# /usr/lib/cdebconf/debconf.)\n\t_DEBCONF_IMPL=debconf\nelse\n\t# Last resort: use cdebconf although not explicitly requested.\n\t_DEBCONF_IMPL=cdebconf\nfi\n\n# Check to see if a FrontEnd is running.\nif [ ! \"${DEBIAN_HAS_FRONTEND:-}\" ]; then\n\t# Since there is no FrontEnd, this program execs a FrontEnd.\n\t# It will then run a new copy of $0 that can talk to it.\n\tif [ \"$_DEBCONF_IMPL\" = cdebconf ]; then\n\t\texec /usr/lib/cdebconf/debconf -- $0 \"$@\"\n\telse\n\t\texport PERL_DL_NONLAZY=1\n\t\texec /usr/share/debconf/frontend $0 \"$@\"\n\tfi\nfi\n\n# Only do this once.\nif [ -z \"${DEBCONF_REDIR:-}\" ]; then\n\t# Redirect standard output to standard error. This prevents common\n\t# mistakes by making all the output of the postinst or whatever\n\t# script is using this library not be parsed as confmodule commands.\n\t#\n\t# To actually send something to standard output, send it to fd 3.\n\texec 3>&1\n\tif [ \"$_DEBCONF_IMPL\" = cdebconf ]; then\n\t\texec 1>&5\n\telse\n\t\texec 1>&2\n\tfi\n\tDEBCONF_REDIR=1\n\texport DEBCONF_REDIR\nfi\n\n# In cdebconf, the original stdin/stdout/stderr fds are duplicated onto fds\n# DEBCONF_OLD_FD_BASE to DEBCONF_OLD_FD_BASE + 2. These values are exported\n# so that you can get the original fds back. This is kind of a hack:\n# ideally, we might use something like a socket for the debconf protocol\n# instead of stdio.\nDEBCONF_OLD_FD_BASE='4'\nexport DEBCONF_OLD_FD_BASE\n\n###############################################################################\n# Commands.\n\n_db_cmd () {\n\tlocal _db_internal_IFS=\"$IFS\"\n\tIFS=' '\n\tprintf '%s\\n' \"$*\" >&3\n\t# Set to newline to get whole line.\n\tIFS='\n'\n\tread -r _db_internal_line\n\tIFS=\"$_db_internal_IFS\"\n\n\t# Disgusting, but it's the only good way to split the line,\n\t# preserving all other whitespace.\n\tRET=\"${_db_internal_line#[! \t][ \t]}\"\n\tlocal _db_status=\"${_db_internal_line%%[ \t]*}\"\n\tcase \"$_db_status\" in\n\t\t1)\t# escaped data\n\t\t\tif [ \"$_DEBCONF_IMPL\" = cdebconf ]; then\n\t\t\t\t_DEBCONF_ESCAPE=/usr/lib/cdebconf/debconf-escape\n\t\t\telse\n\t\t\t\t_DEBCONF_ESCAPE=debconf-escape\n\t\t\tfi\n\t\t\tRET=\"$(printf '%s' \"$RET\" | $_DEBCONF_ESCAPE -u)\"\n\t\t\treturn 0\n\t\t\t;;\n\tesac\n\treturn \"$_db_status\"\n}\n\ndb_beginblock ()\t{ _db_cmd \"BEGINBLOCK\" \"$@\"; }\ndb_capb ()\t{ _db_cmd \"CAPB\" \"$@\"; }\ndb_clear ()\t{ _db_cmd \"CLEAR\" \"$@\"; }\ndb_data ()\t{ _db_cmd \"DATA\" \"$@\"; }\ndb_endblock ()\t{ _db_cmd \"ENDBLOCK\" \"$@\"; }\ndb_fget ()\t{ _db_cmd \"FGET\" \"$@\"; }\ndb_fset ()\t{ _db_cmd \"FSET\" \"$@\"; }\ndb_get ()\t{ _db_cmd \"GET\" \"$@\"; }\ndb_go ()\t{ _db_cmd \"GO\" \"$@\"; }\ndb_info ()\t{ _db_cmd \"INFO\" \"$@\"; }\ndb_input ()\t{ _db_cmd \"INPUT\" \"$@\"; }\ndb_metaget ()\t{ _db_cmd \"METAGET\" \"$@\"; }\ndb_progress ()\t{ _db_cmd \"PROGRESS\" \"$@\"; }\ndb_purge ()\t{ _db_cmd \"PURGE\" \"$@\"; }\ndb_register ()\t{ _db_cmd \"REGISTER\" \"$@\"; }\ndb_reset ()\t{ _db_cmd \"RESET\" \"$@\"; }\ndb_set ()\t{ _db_cmd \"SET\" \"$@\"; }\ndb_settitle ()\t{ _db_cmd \"SETTITLE\" \"$@\"; }\ndb_subst ()\t{ _db_cmd \"SUBST\" \"$@\"; }\ndb_title ()\t{ _db_cmd \"TITLE\" \"$@\"; }\ndb_unregister ()\t{ _db_cmd \"UNREGISTER\" \"$@\"; }\ndb_version ()\t{ _db_cmd \"VERSION\" \"$@\"; }\ndb_x_loadtemplatefile ()\t{ _db_cmd \"X_LOADTEMPLATEFILE\" \"$@\"; }\n\n# An old alias for input.\ndb_text () {\n\tdb_input \"$@\"\n}\n\n# Cannot read a return code, since there is none and it would block.\ndb_stop () {\n\techo STOP >&3\n}\n"
+        }
+      },
+      "commandMetadata": {
+        "/bin/sh": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/bin/dash",
+          "links": [
+            {
+              "path": "bin",
+              "target": "usr/bin"
+            },
+            {
+              "path": "usr/bin/sh",
+              "target": "dash"
+            }
+          ],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 129736
+          }
+        },
+        "/usr/bin/perl": {
+          "requestedPath": "/usr/bin/perl",
+          "resolvedPath": "/usr/bin/perl",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 3935376
+          }
+        },
+        "/usr/share/debconf/frontend": {
+          "requestedPath": "/usr/share/debconf/frontend",
+          "resolvedPath": "/usr/share/debconf/frontend",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 2515
+          }
+        },
+        "/usr/bin/debconf-escape": {
+          "requestedPath": "/usr/bin/debconf-escape",
+          "resolvedPath": "/usr/bin/debconf-escape",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 668
+          }
+        },
+        "/usr/bin/dpkg": {
+          "requestedPath": "/usr/bin/dpkg",
+          "resolvedPath": "/usr/bin/dpkg",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 326704
+          }
+        },
+        "/usr/bin/dpkg-query": {
+          "requestedPath": "/usr/bin/dpkg-query",
+          "resolvedPath": "/usr/bin/dpkg-query",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 174864
+          }
+        },
+        "/usr/bin/dpkg-divert": {
+          "requestedPath": "/usr/bin/dpkg-divert",
+          "resolvedPath": "/usr/bin/dpkg-divert",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 162584
+          }
+        },
+        "/usr/bin/dpkg-trigger": {
+          "requestedPath": "/usr/bin/dpkg-trigger",
+          "resolvedPath": "/usr/bin/dpkg-trigger",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 92672
+          }
+        },
+        "/usr/sbin/ldconfig": {
+          "requestedPath": "/usr/sbin/ldconfig",
+          "resolvedPath": "/usr/sbin/ldconfig",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 988168
+          }
+        },
+        "/sbin/ldconfig": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/ldconfig",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 988168
+          }
+        },
+        "/usr/bin/ischroot": {
+          "requestedPath": "/usr/bin/ischroot",
+          "resolvedPath": "/usr/bin/ischroot",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 14752
+          }
+        },
+        "/usr/bin/sed": {
+          "requestedPath": "/usr/bin/sed",
+          "resolvedPath": "/usr/bin/sed",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 130520
+          }
+        },
+        "/usr/bin/grep": {
+          "requestedPath": "/usr/bin/grep",
+          "resolvedPath": "/usr/bin/grep",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 203152
+          }
+        },
+        "/usr/bin/readlink": {
+          "requestedPath": "/usr/bin/readlink",
+          "resolvedPath": "/usr/bin/readlink",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 55720
+          }
+        },
+        "/usr/bin/uname": {
+          "requestedPath": "/usr/bin/uname",
+          "resolvedPath": "/usr/bin/uname",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 43464
+          }
+        },
+        "/usr/bin/md5sum": {
+          "requestedPath": "/usr/bin/md5sum",
+          "resolvedPath": "/usr/bin/md5sum",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 55752
+          }
+        },
+        "/usr/bin/cut": {
+          "requestedPath": "/usr/bin/cut",
+          "resolvedPath": "/usr/bin/cut",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 55752
+          }
+        },
+        "/usr/bin/ln": {
+          "requestedPath": "/usr/bin/ln",
+          "resolvedPath": "/usr/bin/ln",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 76240
+          }
+        },
+        "/usr/bin/mkdir": {
+          "requestedPath": "/usr/bin/mkdir",
+          "resolvedPath": "/usr/bin/mkdir",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 88488
+          }
+        },
+        "/usr/bin/rm": {
+          "requestedPath": "/usr/bin/rm",
+          "resolvedPath": "/usr/bin/rm",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 76232
+          }
+        },
+        "/usr/bin/cp": {
+          "requestedPath": "/usr/bin/cp",
+          "resolvedPath": "/usr/bin/cp",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 149960
+          }
+        },
+        "/usr/bin/cmp": {
+          "requestedPath": "/usr/bin/cmp",
+          "resolvedPath": "/usr/bin/cmp",
+          "links": [],
+          "metadata": {
+            "type": "0",
+            "target": "",
+            "size": 56272
+          }
+        },
+        "/sbin/init": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/init",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": null
+        },
+        "/usr/sbin/init": {
+          "requestedPath": "/usr/sbin/init",
+          "resolvedPath": "/usr/sbin/init",
+          "links": [],
+          "metadata": null
+        },
+        "/sbin/telinit": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/sbin/telinit",
+          "links": [
+            {
+              "path": "sbin",
+              "target": "usr/sbin"
+            }
+          ],
+          "metadata": null
+        },
+        "/usr/sbin/telinit": {
+          "requestedPath": "/usr/sbin/telinit",
+          "resolvedPath": "/usr/sbin/telinit",
+          "links": [],
+          "metadata": null
+        },
+        "/usr/bin/systemd": {
+          "requestedPath": "/usr/bin/systemd",
+          "resolvedPath": "/usr/bin/systemd",
+          "links": [],
+          "metadata": null
+        },
+        "/usr/bin/systemctl": {
+          "requestedPath": "/usr/bin/systemctl",
+          "resolvedPath": "/usr/bin/systemctl",
+          "links": [],
+          "metadata": null
+        },
+        "/run/systemd/system": {
+          "requestedPath": "/run/systemd/system",
+          "resolvedPath": "/run/systemd/system",
+          "links": [],
+          "metadata": null
+        },
+        "/lib": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/lib",
+          "links": [
+            {
+              "path": "lib",
+              "target": "usr/lib"
+            }
+          ],
+          "metadata": {
+            "type": "5",
+            "target": "",
+            "size": 0
+          }
+        },
+        "/lib64": {
+          "requestedPath": null,
+          "resolvedPath": "/usr/lib64",
+          "links": [
+            {
+              "path": "lib64",
+              "target": "usr/lib64"
+            }
+          ],
+          "metadata": {
+            "type": "5",
+            "target": "",
+            "size": 0
+          }
+        }
+      },
+      "absentPaths": [
+        "/sbin/init",
+        "/usr/sbin/init",
+        "/sbin/telinit",
+        "/usr/sbin/telinit",
+        "/usr/bin/systemd",
+        "/usr/bin/systemctl",
+        "/run/systemd/system"
+      ],
+      "reviewedBehavior": [
+        "No upgraded package has an installed prerm. The only installed postrm is libc6; its remove/deconfigure/purge branches do not execute during an ordinary upgrade.",
+        "All retained old preinst/postrm and libc-bin postinst text equals the independently reviewed replacement scripts. Bookworm libc6 postinst differs only in an alpha-only version literal; amd64 does not take that branch.",
+        "All package payload paths were compared with every registered file-trigger prefix. No payload reaches a file trigger.",
+        "The only activated explicit trigger with a registered receiver is ldconfig, handled by libc-bin postinst (identical before and after). Trixie libc-upgrade has no installed receiver; same-major version guards skip libc-major-upgrade.",
+        "Unincorp is empty and retained dpkg status has no pending/awaited trigger fields. Unrelated ca-certificates and debianutils/base-files handlers are not activated by the reviewed payloads.",
+        "Both pinned filesystems lack init, telinit, systemd and systemctl executables and /run/systemd/system. Bookworm's conditional telinit attempt cannot launch init and ignores command failure; policy-rc.d returns101.",
+        "Same-major libc preinst/postinst version checks skip NSS/service scanning and restart branches. Expected remaining effects are local dpkg metadata/diversions, linker cache refresh, existing configuration handling and debconf File/Stack databases.",
+        "Required shell/coreutils/dpkg/Perl/debconf helpers are present as base filesystem metadata. This verifies presence and path resolution, not the runtime integrity or success of their execution.",
+        "No network transfer or application command occurs in the reviewed selected scripts. Future package transaction must be isolated with network disabled, noninteractive environment, all selected packages unpacked before configuration, and no package repair solver."
+      ],
+      "findings": []
+    }
+  },
+  "findings": [],
+  "scope": "Manual static review of exact old maintainer scripts, registered triggers, new payload file-trigger reachability and relevant base filesystem facts. This is not execution or proof of successful package installation; dynamic code behavior and runtime compatibility remain untested.",
+  "method": "Re-fetched exact pinned layers over registry HTTPS, verified compressed SHA-256/size and uncompressed diff IDs, read bounded regular text members and metadata only, honored layer whiteouts. No image member was executed or installed."
+}

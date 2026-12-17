@@ -1,21 +1,33 @@
 {
-  "checkedAt": "2026-12-17T03:29:21.574496+00:00",
-  "status": "static-checks-passed-build-blocked",
+  "checkedAt": "2026-12-17T17:16:27.714240+00:00",
+  "status": "remediation-checks-passed-residual-advisories-blocked",
   "safeToBuildOrRun": false,
-  "reviewedInputsSha256": "d967db4e9d8e41abddd355b79602d8bebf6821ee33db8b443730742d449412d0",
-  "staticPythonSyntaxFiles": 9,
+  "buildExecuted": false,
+  "installerExecuted": false,
+  "applicationCodeExecuted": false,
+  "patchesApplied": false,
+  "runtimeValidated": false,
+  "reviewedInputsSha256": "623ecc5ef71da8b786ba7e88c10956093eed81d179312f372ccce865170c7c5d",
+  "reviewedFiles": 83,
+  "staticPythonSyntaxFiles": 15,
   "syntaxFiles": [
-    "security/tools/test_verify_image_metadata.py",
-    "security/tools/verify_image_metadata.py",
     "backend/main.py",
     "backend/server/__init__.py",
     "backend/tests/test_upload.py",
     "security/preflight.py",
     "security/tools/audit_dependencies.py",
+    "security/tools/convert_frontend_lock.py",
     "security/tools/test_audit_dependencies.py",
-    "security/tools/test_preflight.py"
+    "security/tools/test_convert_frontend_lock.py",
+    "security/tools/test_preflight.py",
+    "security/tools/test_verify_debian_patch_plan.py",
+    "security/tools/test_verify_frontend_lock.py",
+    "security/tools/test_verify_image_metadata.py",
+    "security/tools/verify_debian_patch_plan.py",
+    "security/tools/verify_frontend_lock.py",
+    "security/tools/verify_image_metadata.py"
   ],
-  "helperTestsPassed": 40,
+  "helperTestsPassed": 79,
   "tests": [
     {
       "command": [
@@ -26,7 +38,29 @@
       ],
       "exitCode": 0,
       "testsPassed": 12,
-      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.031s\n\nOK"
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.041s\n\nOK"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "security/tools/test_convert_frontend_lock.py"
+      ],
+      "exitCode": 0,
+      "testsPassed": 7,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "security/tools/test_verify_frontend_lock.py"
+      ],
+      "exitCode": 0,
+      "testsPassed": 12,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK"
     },
     {
       "command": [
@@ -37,7 +71,18 @@
       ],
       "exitCode": 0,
       "testsPassed": 7,
-      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.392s\n\nOK"
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.320s\n\nOK"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "security/tools/test_verify_debian_patch_plan.py"
+      ],
+      "exitCode": 0,
+      "testsPassed": 14,
+      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.401s\n\nOK"
     },
     {
       "command": [
@@ -47,12 +92,45 @@
         "security/tools/test_preflight.py"
       ],
       "exitCode": 0,
-      "testsPassed": 21,
-      "output": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 3.004s\n\nOK"
+      "testsPassed": 27,
+      "output": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 5.335s\n\nOK"
     }
   ],
-  "dependencyManifestsAndLocksChanged": false,
+  "originalDependencyInputsUnchanged": {
+    "frontend/package.json": true,
+    "frontend/package-lock.json": true,
+    "backend/pyproject.toml": true,
+    "backend/uv.lock": true
+  },
   "dependencyAuditStatus": "pass",
+  "frontendGraphVerification": {
+    "schema": 1,
+    "observedAt": "2026-12-17T17:16:25.248493+00:00",
+    "status": "pass",
+    "errors": [],
+    "counts": {
+      "npmLocations": 134,
+      "artifacts": 133,
+      "directDependencies": 14,
+      "resolvedEdges": 213,
+      "absentOptionalEdges": 15
+    },
+    "inputs": {
+      "frontend/package.json": {
+        "normalized_sha256": "d3c7146b75171b0aee811aa6669f89a724d6cb9b16071d3c0142bc9c5d5e2ba1"
+      },
+      "frontend/package-lock.json": {
+        "normalized_sha256": "c251c3c4c94cc4cb121bbced6d8253fb909b596c7f796da7364b7c7e4b06a1dc"
+      },
+      "frontend/pnpm-lock.yaml": {
+        "normalized_sha256": "e416bd01fb57a499ed7a1d69b7f1a3d93e2063db588a1424faf7ff99365aefeb"
+      }
+    },
+    "method": "Independent static comparison of all artifacts, importer specs, platform metadata and resolved dependency/optional/peer edges; no package execution",
+    "installationValidated": false,
+    "buildApproved": false
+  },
+  "patchClosureStatus": "pass",
   "imageMetadataVerification": {
     "status": "pass",
     "errors": [],
@@ -60,39 +138,14 @@
     "imageExecuted": false,
     "scope": "Exact retained index/manifest/config bytes and recorded inventory consistency only"
   },
-  "composeAndDockerfileValidation": "passed; actual preflight blockers exactly match the unresolved image/tool findings",
+  "composeAndDockerfileValidation": "pass; no unexpected preflight blockers",
+  "gitWhitespaceCheck": "pass",
   "preflightExitCode": 1,
-  "expectedBuildBlockers": [
-    "Image/tool review has not approved a build",
-    "node: image approval is unresolved",
-    "node: unresolved package finding: libc6/libc-bin",
-    "node: unresolved package finding: libzstd1",
-    "node: unresolved package finding: npm",
-    "node: unresolved package finding: npm bundled tar",
-    "node: unresolved package finding: npm bundled glob",
-    "node: unresolved package finding: npm bundled minimatch",
-    "python: image approval is unresolved",
-    "python: unresolved package finding: libc6/libc-bin",
-    "python: unresolved package finding: libzstd1",
-    "python: unresolved package finding: libssl3t64/openssl/openssl-provider-legacy",
-    "Unresolved build blocker: node-os-security-lag",
-    "Unresolved build blocker: python-os-security-lag",
-    "Unresolved build blocker: npm-bundled-parser-advisories"
+  "remainingStaticBlockers": [
+    "Unresolved build blocker: CVE-2026-146838",
+    "Unresolved build blocker: CVE-2026-146837",
+    "Unresolved build blocker: CVE-2026-145112"
   ],
-  "workingDiffWhitespaceCheck": "passed",
-  "installedOrBuiltDirectories": {
-    "backend/.venv": false,
-    "frontend/node_modules": false,
-    "frontend/dist": false
-  },
-  "applicationImports": false,
-  "dependencyInstalls": false,
-  "builds": false,
-  "containerStarts": false,
-  "runtimeTests": "not run; not authorized",
-  "limits": [
-    "Static tests prove the exercised rejection paths, not absence of vulnerabilities.",
-    "Registry metadata was re-fetched and verified; prior image-layer and installer-bundle inspections were not repeated.",
-    "OS and bundled npm findings remain unresolved; builds and application execution are not approved."
-  ]
+  "executionAuthorization": "prohibited by user",
+  "scope": "Exact source/artifact/graph/transaction-plan evidence only; original findings addressed in unapplied source recipes; three residual glibc advisories prevent safety clearance"
 }

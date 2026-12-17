@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-17T17:16:25.248493+00:00",
+  "status": "pass",
+  "errors": [],
+  "counts": {
+    "npmLocations": 134,
+    "artifacts": 133,
+    "directDependencies": 14,
+    "resolvedEdges": 213,
+    "absentOptionalEdges": 15
+  },
+  "inputs": {
+    "frontend/package.json": {
+      "normalized_sha256": "d3c7146b75171b0aee811aa6669f89a724d6cb9b16071d3c0142bc9c5d5e2ba1"
+    },
+    "frontend/package-lock.json": {
+      "normalized_sha256": "c251c3c4c94cc4cb121bbced6d8253fb909b596c7f796da7364b7c7e4b06a1dc"
+    },
+    "frontend/pnpm-lock.yaml": {
+      "normalized_sha256": "e416bd01fb57a499ed7a1d69b7f1a3d93e2063db588a1424faf7ff99365aefeb"
+    }
+  },
+  "method": "Independent static comparison of all artifacts, importer specs, platform metadata and resolved dependency/optional/peer edges; no package execution",
+  "installationValidated": false,
+  "buildApproved": false
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-17T17:04:48.292876+00:00",
+  "status": "pass",
+  "imageExecuted": false,
+  "buildExecuted": false,
+  "packageInstalled": false,
+  "method": "Trusted host gpgv verifies retained InRelease against the exact Debian archive keyring read from the SHA-256-verified official base layer. Package index bytes are separately hash/size checked against the signed SHA256 section. No downloaded executable is run.",
+  "suites": {
+    "bookworm": {
+      "image": "node",
+      "baseLayerDigest": "sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+      "keyringArchivePath": "usr/share/keyrings/debian-archive-keyring.gpg",
+      "keyringSha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "keyringBytes": 55918,
+      "inReleaseFile": "bookworm-security-InRelease",
+      "inReleaseSha256": "570cc239579a3ad3f07035828ab38465d207270da423c4f2445ef1f64f96f2de",
+      "packagesSha256": "c3bac242027286215b4219d81b1875b7cb18f37af863b6e87b0d7ec9fdd5f04c",
+      "packagesBytes": 394004,
+      "signedIndexPath": "main/binary-amd64/Packages.xz",
+      "gpgvExitCode": 0,
+      "gpgvStatus": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED AC530D520F2F3269F5E98313A48449044AAD5C5D 0\n[GNUPG:] SIG_ID 9SmswlW/G1r9YUq7izEySvBg+/s 2026-12-15 1797369200\n[GNUPG:] GOODSIG 54404762BBB6E853 Debian Security Archive Automatic Signing Key (11/bullseye) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG ED541312A33F1128F10B1C6C54404762BBB6E853 2026-12-15 1797369200 0 4 0 1 8 01 AC530D520F2F3269F5E98313A48449044AAD5C5D\n[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0 0\n[GNUPG:] SIG_ID udhMNsqafsYHeMH2J8luFaIEe/g 2026-12-15 1797369201\n[GNUPG:] GOODSIG BDE6D2B9216EC7A8 Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8 2026-12-15 1797369201 0 4 0 1 8 01 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0\n",
+      "gpgvDiagnostics": "gpgv: Signature made Tue Dec 15 16:13:20 2026 EST\ngpgv:                using RSA key ED541312A33F1128F10B1C6C54404762BBB6E853\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (11/bullseye) <ftpmaster@debian.org>\"\ngpgv: Signature made Tue Dec 15 16:13:21 2026 EST\ngpgv:                using RSA key B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\n"
+    },
+    "trixie": {
+      "image": "python",
+      "baseLayerDigest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+      "keyringArchivePath": "usr/share/keyrings/debian-archive-keyring.pgp",
+      "keyringSha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "keyringBytes": 55918,
+      "inReleaseFile": "trixie-security-InRelease",
+      "inReleaseSha256": "a0f74f341b307c49ae779332172f74b15669c734d8fd19a8909834b28d30b851",
+      "packagesSha256": "2197ec46290cdc4d5cb8419d0037cb8ca17027a92c0d3e52468b52fcf0a1d758",
+      "packagesBytes": 329280,
+      "signedIndexPath": "main/binary-amd64/Packages.xz",
+      "gpgvExitCode": 0,
+      "gpgvStatus": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0 0\n[GNUPG:] SIG_ID oLlNrpkN9kBlSRuZHSSW6OaUBh8 2026-12-15 1797369201\n[GNUPG:] GOODSIG BDE6D2B9216EC7A8 Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8 2026-12-15 1797369201 0 4 0 1 8 01 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0\n[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 5E04A1E3223A19A20706E20F9904613D4CCE68C6 0\n[GNUPG:] SIG_ID A9uG88N3E6J35k6hhaeAxwQqhG4 2026-12-15 1797369201\n[GNUPG:] GOODSIG 8E9F831205B4BA95 Debian Security Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\n[GNUPG:] VALIDSIG 89C87ACEA5DD6B8E6A7068808E9F831205B4BA95 2026-12-15 1797369201 0 4 0 1 8 01 5E04A1E3223A19A20706E20F9904613D4CCE68C6\n",
+      "gpgvDiagnostics": "gpgv: Signature made Tue Dec 15 16:13:21 2026 EST\ngpgv:                using RSA key B0CAB9266E8C3929798B3EEEBDE6D2B9216EC7A8\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (12/bookworm) <ftpmaster@debian.org>\"\ngpgv: Signature made Tue Dec 15 16:13:21 2026 EST\ngpgv:                using RSA key 89C87ACEA5DD6B8E6A7068808E9F831205B4BA95\ngpgv: Good signature from \"Debian Security Archive Automatic Signing Key (13/trixie) <ftpmaster@debian.org>\"\n"
+    }
+  }
+}

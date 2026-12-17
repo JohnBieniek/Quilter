@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-17T17:16:25.402792+00:00",
+  "status": "pass",
+  "errors": [],
+  "images": {
+    "node": {
+      "status": "pass",
+      "counts": {
+        "dependencyGroups": 218,
+        "negativeRelations": 170,
+        "installedPackages": 88,
+        "replacementPackages": 3,
+        "unpackStates": 3
+      },
+      "replacementOrder": [
+        "libc-bin",
+        "libc6",
+        "libzstd1"
+      ],
+      "plannedVersions": {
+        "libc-bin": "2.36-9+deb12u15",
+        "libc6": "2.36-9+deb12u15",
+        "libzstd1": "1.5.4+dfsg2-5+deb12u1"
+      },
+      "errors": []
+    },
+    "python": {
+      "status": "pass",
+      "counts": {
+        "dependencyGroups": 212,
+        "negativeRelations": 149,
+        "installedPackages": 87,
+        "replacementPackages": 6,
+        "unpackStates": 6
+      },
+      "replacementOrder": [
+        "libc-bin",
+        "libc6",
+        "libzstd1",
+        "libssl3t64",
+        "openssl",
+        "openssl-provider-legacy"
+      ],
+      "plannedVersions": {
+        "libc-bin": "2.41-12+deb13u6",
+        "libc6": "2.41-12+deb13u6",
+        "libzstd1": "1.5.7+dfsg-1+deb13u1",
+        "libssl3t64": "3.5.10-1~deb13u1",
+        "openssl": "3.5.10-1~deb13u1",
+        "openssl-provider-legacy": "3.5.10-1~deb13u1"
+      },
+      "errors": []
+    }
+  },
+  "inputs": {
+    "security/evidence/node-amd64-dpkg-status.txt": {
+      "sha256": "de7de65494bd0092817ef521c31f49e5301ddb01e1c1d948add5d7b703485680"
+    },
+    "security/evidence/node-amd64-verified-inventory.json": {
+      "sha256": "0c48fc68f3fc95d4e6ab61871d300047614e8b9388c4027039fda0c413b6f2ca"
+    },
+    "security/evidence/bookworm-patch-controls.json": {
+      "sha256": "4f1d6c29311cb7632370a757b5513fc8d2a7b5dae6b0a664fae2d7490d954b5a"
+    },
+    "security/evidence/bookworm-security-snapshot-packages.json": {
+      "sha256": "e56755c6b141b9e4b6f0cb153312999e2f1e214dd0590bd9cee3dc6d40048845"
+    },
+    "security/evidence/python-amd64-dpkg-status.txt": {
+      "sha256": "25e701cff40b079f7562f63fe1dadefb40fac361606bf6ae820a4a4878af5dd3"
+    },
+    "security/evidence/python-amd64-verified-inventory.json": {
+      "sha256": "f8f38aba4de188092a507ad8a8313ece8d87b7c1449bb5d6584e5085b6b5597a"
+    },
+    "security/evidence/trixie-patch-controls.json": {
+      "sha256": "dcfd605bd0058e4adf8507c6924168d9b309b4d8173728406255f777abc42f67"
+    },
+    "security/evidence/trixie-security-snapshot-packages.json": {
+      "sha256": "8e6fb32a987f8989aaa98a4908e6adbff12542f6d8b7211ab4d6cf66c713fed7"
+    }
+  },
+  "patchesApplied": false,
+  "runtimeValidated": false,
+  "buildApproved": false,
+  "sources": [
+    "https://www.debian.org/doc/debian-policy/ch-controlfields.html#version",
+    "https://www.debian.org/doc/debian-policy/ch-relationships.html"
+  ],
+  "scope": "Projected dependency and reverse-conflict closure plus unpack metadata constraints only; maintainer scripts, triggers, archive authentication and runtime behavior require separate evidence"
+}

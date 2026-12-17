@@ -5,6 +5,7 @@ import io
 import json
 import datetime as dt
 import hashlib
+import re
 from pathlib import Path
 import runpy
 import tempfile
@@ -17,12 +18,15 @@ def images():
     digest = "sha256:" + "a" * 64
     return {
         "schemaVersion": 1, "reviewedAt": NOW.isoformat(),
-        "buildApproved": True, "gateStatus": "approved", "targetPlatform": "linux/amd64",
+        "buildApproved": False, "gateStatus": "static-remediation-plan-pass", "staticReviewStatus": "pass",
+        "patchesApplied": False, "runtimeValidated": False, "targetPlatform": "linux/amd64",
         "blockers": [],
         "images": {name: {
             "platform": "linux/amd64", "manifestAndConfigInspected": True,
             "layerIntegrityVerified": True, "manifestDigest": digest,
-            "immutableReference": name + "@" + digest, "status": "approved",
+            "immutableReference": name + "@" + digest,
+            "status": {"node": "reviewed-base-with-patch-plan-and-installer-replacement", "python": "reviewed-base-with-patch-plan", "uv": "approved"}[name],
+            "inheritedInstallerApproved": False,
             "evidence": [name + "-amd64-manifest.json"],
         } for name in ("node", "python", "uv")},
     }
@@ -42,7 +46,7 @@ def config(root):
             "init": True, "cap_drop": ["ALL"], "security_opt": ["no-new-privileges:true"],
             "mem_limit": memory, "memswap_limit": memory, "pids_limit": 128, "cpus": 1,
             "networks": {"local": None},
-            "environment": {"BACKEND_URL": "http://backend:8080"} if name == "frontend" else {},
+            "environment": {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", **({"BACKEND_URL": "http://backend:8080"} if name == "frontend" else {})},
             "logging": {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}},
             "tmpfs": ["/tmp:rw,noexec,nosuid,nodev,size=" + size + ",mode=1777"],
             "ports": [{"host_ip": "127.0.0.1", "published": str(port), "target": port, "protocol": "tcp"}],
@@ -59,10 +63,76 @@ class PreflightTests(unittest.TestCase):
     def test_known_good_image_structure(self):
         self.assertEqual(gate["validate_images"](images(), NOW), [])
 
+    def test_static_success_never_grants_execution(self):
+        result = gate["preflight_result"]([])
+        self.assertTrue(result["staticReviewPass"])
+        self.assertEqual(result["status"], "blocked")
+        self.assertFalse(result["buildApprovalGranted"])
+        self.assertFalse(result["buildExecuted"])
+        self.assertEqual(result["blockers"], [gate["EXECUTION_BLOCKER"]])
+        result = gate["preflight_result"](["incomplete proof", "incomplete proof"])
+        self.assertFalse(result["staticReviewPass"])
+        self.assertEqual(result["staticReviewBlockers"], ["incomplete proof"])
+
+    def test_residual_findings_cannot_be_cleared_by_wrapper_flags(self):
+        repository = Path(__file__).resolve().parents[2]
+        original = gate["read_json"](repository / "security/evidence/debian-residual-advisories.json")
+        wrapper = gate["read_json"](repository / "security/evidence/reviewed-images.json")
+        now = dt.datetime.fromisoformat(original["findings"][0]["observedAt"])
+        expected = {"Unresolved build blocker: " + f["id"] for f in original["findings"]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "security/evidence/debian-residual-advisories.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(original))
+            self.assertEqual(set(gate["validate_residual_advisories"](root, wrapper, now)), expected)
+            cleared = copy.deepcopy(wrapper)
+            cleared["blockers"] = []
+            errors = gate["validate_residual_advisories"](root, cleared, now)
+            self.assertTrue(expected.issubset(errors))
+            self.assertTrue(any("omitted" in error for error in errors))
+            for mutate in (lambda r: r["findings"].pop(),
+                           lambda r: r["findings"][0].update(status="addressed-in-source-plan"),
+                           lambda r: r["findings"][0]["releases"]["bookworm (security)"].update(status="fixed")):
+                changed = copy.deepcopy(original)
+                mutate(changed)
+                path.write_text(json.dumps(changed))
+                errors = gate["validate_residual_advisories"](root, wrapper, now)
+                self.assertTrue(expected.issubset(errors))
+                self.assertGreater(len(errors), len(expected))
+
+    def test_installer_exact_identity_and_complete_advisories(self):
+        root = Path(__file__).resolve().parents[2]
+        original = gate["read_json"](root / "security/evidence/reviewed-installer.json")
+        now = dt.datetime.fromisoformat(original["reviewedAt"])
+        self.assertEqual(gate["validate_installer"](original, now), [])
+        for mutate in (
+            lambda r: r["archive"].update(sha256="b" * 64),
+            lambda r: r["archive"].update(findings=["unsafe member"]),
+            lambda r: r["archive"].update(sha512VerifiedBeforeParsing=False),
+            lambda r: r["archive"].update(onlyRegularFilesAndDirectories=False),
+            lambda r: r["components"].pop(),
+            lambda r: r["components"].__setitem__(1, copy.deepcopy(r["components"][0])),
+            lambda r: r["advisories"]["npm"].update(result={"tar": {"severity": "high"}}),
+            lambda r: r["advisories"]["npm"]["query"].pop("tar"),
+            lambda r: r["advisories"]["osv"]["results"].pop(),
+            lambda r: r["advisories"]["osv"]["results"][0].update(result={"next_page_token": "incomplete"}),
+            lambda r: r["advisories"]["osv"]["results"][0].pop("result"),
+            lambda r: r["lockCompatibility"].update(frozenInvocation="pnpm install"),
+            lambda r: r["execution"].update(installerExecuted=True),
+        ):
+            report = copy.deepcopy(original)
+            mutate(report)
+            self.assertTrue(gate["validate_installer"](report, now))
+
     def test_unresolved_images_or_layers_never_approve(self):
         for mutate in (
-            lambda r: r.update(buildApproved=False),
+            lambda r: r.update(buildApproved=True),
             lambda r: r.update(gateStatus="blocked"),
+            lambda r: r.update(staticReviewStatus="blocked"),
+            lambda r: r.update(patchesApplied=True),
+            lambda r: r.update(runtimeValidated=True),
+            lambda r: r["images"]["node"].update(inheritedInstallerApproved=True),
             lambda r: r["images"]["uv"].update(layerIntegrityVerified=False),
             lambda r: r["images"]["node"].update(platform="linux/arm64"),
             lambda r: r["images"]["python"].update(immutableReference="python:latest"),
@@ -108,6 +178,7 @@ class PreflightTests(unittest.TestCase):
             root = Path(directory)
             files = {}
             raw_paths = {"security/evidence/node-dpkg-status.txt", "security/evidence/bookworm-InRelease",
+                         "security/evidence/node-amd64-apk-installed.txt",
                          "security/evidence/node-amd64-manifest.json", "security/evidence/node-amd64-config.json",
                          "security/evidence/node-index.json"}
             for rel in gate["REQUIRED_INPUTS"] | raw_paths:
@@ -266,28 +337,40 @@ class PreflightTests(unittest.TestCase):
     def test_dockerfile_references_and_install_guards(self):
         digest = "sha256:" + "a" * 64
         guard = 'ARG SECURITY_REVIEW\nRUN test "$SECURITY_REVIEW" = "review-cleared"\n'
-        frontend = ("FROM node:reviewed@" + digest + " AS dependencies\n" + guard +
-                    "COPY package.json package-lock.json ./\nUSER 10001:10001\n"
-                    "RUN npm ci --ignore-scripts --no-audit --no-fund\n"
-                    "FROM node:reviewed@" + digest + " AS runtime\n"
-                    "COPY --from=dependencies /app/node_modules ./node_modules\nCOPY src/ ./src/\n")
-        backend = ("FROM ghcr.io/astral-sh/uv:reviewed@" + digest + " AS uv\n"
-                   "FROM python:reviewed@" + digest + " AS dependencies\n" + guard +
-                   "COPY --from=uv /uv /usr/local/bin/uv\nCOPY pyproject.toml uv.lock ./\n"
-                   "USER 10001:10001\nRUN uv sync --locked --no-build --no-dev\n"
-                   "FROM python:reviewed@" + digest + " AS runtime\n"
-                   "COPY --from=dependencies /opt/venv /opt/venv\nCOPY server/ ./server/\n")
+        repository = Path(__file__).resolve().parents[2]
+        def fixture(name):
+            text = (repository / name / "Dockerfile").read_text(encoding="utf-8")
+            return re.sub(r"(?m)^(FROM [^@\n]+)@sha256:[a-f0-9]{64}", lambda match: match[1] + "@" + digest, text)
+        frontend, backend = fixture("frontend"), fixture("backend")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name, content in (("frontend", frontend), ("backend", backend)):
                 (root / name).mkdir()
                 (root / name / "Dockerfile").write_text(content)
+            (root / "security/evidence").mkdir(parents=True)
+            for suite in ("bookworm", "trixie"):
+                rel = "security/evidence/" + suite + "-patch-controls.json"
+                (root / rel).write_bytes((repository / rel).read_bytes())
             self.assertEqual(gate["validate_dockerfiles"](root, images()), [])
             for bad in (
-                frontend.replace("node:reviewed@" + digest, "node:latest"),
-                frontend.replace("node:reviewed@", "evil.example/node:reviewed@"),
+                frontend.replace("node:24.24.0-bookworm-slim@" + digest, "node:latest"),
+                frontend.replace("node:24.24.0-bookworm-slim@", "evil.example/node@"),
+                frontend.replace("FROM os-patched AS runtime", "FROM node:24.24.0-bookworm-slim@" + digest + " AS runtime"),
+                frontend.replace("RUN --network=none export", "RUN export"),
+                frontend.replace("ENV LANG=C.UTF-8 LC_ALL=C.UTF-8", "ENV LANG=C.UTF-8 LC_ALL=unreviewed"),
+                frontend.replace("dpkg --configure --pending", "dpkg --configure --pending || true"),
                 frontend.replace("--from=dependencies", "--from=evil.example/unreviewed:latest"),
                 frontend.replace("--ignore-scripts ", ""),
+                frontend.replace("--ignore-pnpmfile ", ""),
+                frontend.replace("--config.runtime=false ", ""),
+                frontend.replace("--pm-on-fail=ignore ", ""),
+                frontend.replace(gate["PNPM_SHA256"], "b" * 64),
+                frontend.replace(gate["PNPM_ADD"] + "\n", ""),
+                frontend.replace(gate["REMOVE_INHERITED_INSTALLERS"], "RUN echo removed"),
+                frontend.replace("/app/node_modules ./node_modules", "/opt/pnpm /opt/pnpm"),
+                frontend + '\nENTRYPOINT ["sh"]\n',
+                frontend + '\nENV NODE_OPTIONS=--require=unreviewed.js\n',
+                frontend + '\nCMD ["npm", "install"]\n',
                 frontend.replace("COPY src/ ./src/", "COPY . ."),
                 frontend.replace(guard, ""),
                 frontend.replace(guard, "RUN echo premature\n" + guard),
@@ -302,7 +385,7 @@ class PreflightTests(unittest.TestCase):
             self.assertTrue(gate["validate_dockerfiles"](root, images()))
             (root / "backend/Dockerfile").write_text(backend)
             (root / "frontend/Dockerfile").write_text(frontend.replace(" AS runtime\n", " AS runtime\n" + guard + "RUN echo reviewed\n"))
-            self.assertEqual(gate["validate_dockerfiles"](root, images()), [])
+            self.assertTrue(gate["validate_dockerfiles"](root, images()))
 
     def test_snapshot_drift_prevents_compose_rendering(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -313,6 +396,9 @@ class PreflightTests(unittest.TestCase):
                 path.write_text("reviewed")
             (root / "security/evidence/dependency-audit.json").write_text(json.dumps({"schema": 1, "status": "pass"}))
             (root / "security/evidence/reviewed-images.json").write_text(json.dumps(images()))
+            (root / "security/evidence/reviewed-installer.json").write_text("{}")
+            for suite in ("bookworm", "trixie"):
+                (root / "security/evidence" / (suite + "-patch-controls.json")).write_text('{"packages": []}')
             files = {rel: gate["normalized_hash"]((root / rel).read_bytes()) for rel in gate["REQUIRED_INPUTS"]}
             snapshot = {"schema": 1, "reviewedAt": NOW.isoformat(), "files": files}
             (root / "security/evidence/reviewed-inputs.json").write_text(json.dumps(snapshot))
@@ -335,12 +421,68 @@ class PreflightTests(unittest.TestCase):
             rel = "security/tools/verify_image_metadata.py"
             path = root / rel
             path.parent.mkdir(parents=True)
-            path.write_bytes(b"def validate_image_metadata(root, report):\n    return []\n")
+            path.write_bytes(b"def validate_image_metadata(root, report):\n    return []\ndef validate_os_review(root, report):\n    return []\n")
             snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
             self.assertEqual(gate["validate_reviewed_image_metadata"](root, {}, snapshot), [])
             path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
             self.assertEqual(gate["validate_reviewed_image_metadata"](root, {}, snapshot),
                              ["Image metadata verifier differs from its reviewed hash"])
+
+    def test_changed_frontend_helper_is_not_executed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rel = "security/tools/verify_frontend_lock.py"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"def verify(root):\n    return {'status': 'fail', 'errors': ['static mismatch']}\n")
+            snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
+            self.assertIn("static mismatch", gate["validate_reviewed_frontend_lock"](root, snapshot, NOW))
+            path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
+            self.assertEqual(gate["validate_reviewed_frontend_lock"](root, snapshot, NOW),
+                             ["Frontend graph verifier differs from its reviewed hash"])
+
+    def test_changed_patch_helper_is_not_executed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rel = "security/tools/verify_debian_patch_plan.py"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"def verify(root):\n    return {'status': 'blocked', 'errors': ['closure mismatch']}\n")
+            snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
+            self.assertIn("closure mismatch", gate["validate_reviewed_patch_plan"](root, {}, snapshot, NOW))
+            path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
+            self.assertEqual(gate["validate_reviewed_patch_plan"](root, {}, snapshot, NOW),
+                             ["Debian patch verifier differs from its reviewed hash"])
+
+    def test_graph_and_confined_configuration_are_recomputed(self):
+        repository = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = ("security/tools/verify_frontend_lock.py", "frontend/package.json", "frontend/package-lock.json",
+                     "frontend/pnpm-lock.yaml", "frontend/pnpm-workspace.yaml", "security/evidence/frontend-lock-verification.json")
+            for rel in paths:
+                destination = root / rel
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes((repository / rel).read_bytes())
+            helper = paths[0]
+            snapshot = {"files": {helper: gate["reviewed_hash"](helper, (root / helper).read_bytes())}}
+            record = gate["read_json"](root / paths[-1])
+            now = dt.datetime.fromisoformat(record["observedAt"])
+            self.assertEqual(gate["validate_reviewed_frontend_lock"](root, snapshot, now), [])
+            workspace = gate["read_json"](root / "frontend/pnpm-workspace.yaml")
+            workspace["configDependencies"] = {"unreviewed": "latest"}
+            (root / "frontend/pnpm-workspace.yaml").write_text(json.dumps(workspace))
+            self.assertTrue(gate["validate_reviewed_frontend_lock"](root, snapshot, now))
+            (root / "frontend/pnpm-workspace.yaml").write_bytes((repository / "frontend/pnpm-workspace.yaml").read_bytes())
+            record["counts"]["artifacts"] -= 1
+            (root / paths[-1]).write_text(json.dumps(record))
+            self.assertTrue(gate["validate_reviewed_frontend_lock"](root, snapshot, now))
+            (root / paths[-1]).write_bytes((repository / paths[-1]).read_bytes())
+            lock = gate["read_json"](root / "frontend/pnpm-lock.yaml")
+            first = next(iter(lock["packages"].values()))
+            first["resolution"]["integrity"] = "sha512-unreviewed"
+            (root / "frontend/pnpm-lock.yaml").write_text(json.dumps(lock))
+            self.assertTrue(gate["validate_reviewed_frontend_lock"](root, snapshot, now))
 
     def test_referenced_image_proof_must_be_snapshotted(self):
         with tempfile.TemporaryDirectory() as directory:

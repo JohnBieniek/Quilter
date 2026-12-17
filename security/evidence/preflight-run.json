@@ -1,23 +1,18 @@
 {
   "status": "blocked",
+  "staticReviewPass": false,
   "buildExecuted": false,
   "buildApprovalGranted": false,
-  "blockers": [
-    "Image/tool review has not approved a build",
-    "node: image approval is unresolved",
-    "node: unresolved package finding: libc6/libc-bin",
-    "node: unresolved package finding: libzstd1",
-    "node: unresolved package finding: npm",
-    "node: unresolved package finding: npm bundled tar",
-    "node: unresolved package finding: npm bundled glob",
-    "node: unresolved package finding: npm bundled minimatch",
-    "python: image approval is unresolved",
-    "python: unresolved package finding: libc6/libc-bin",
-    "python: unresolved package finding: libzstd1",
-    "python: unresolved package finding: libssl3t64/openssl/openssl-provider-legacy",
-    "Unresolved build blocker: node-os-security-lag",
-    "Unresolved build blocker: python-os-security-lag",
-    "Unresolved build blocker: npm-bundled-parser-advisories"
+  "staticReviewBlockers": [
+    "Unresolved build blocker: CVE-2026-146838",
+    "Unresolved build blocker: CVE-2026-146837",
+    "Unresolved build blocker: CVE-2026-145112"
   ],
-  "note": "This static check never builds, starts containers, or grants approval."
+  "blockers": [
+    "Unresolved build blocker: CVE-2026-146838",
+    "Unresolved build blocker: CVE-2026-146837",
+    "Unresolved build blocker: CVE-2026-145112",
+    "Builds remain prohibited by the current user instruction"
+  ],
+  "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."
 }

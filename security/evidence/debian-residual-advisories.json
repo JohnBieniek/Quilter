@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "blocked",
+  "buildApproved": false,
+  "patchesApplied": false,
+  "runtimeValidated": false,
+  "method": "Exact current official Debian tracker HTML parsed as data; expected selected package versions checked against retained vulnerable table rows.",
+  "findings": [
+    {
+      "id": "CVE-2026-146838",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-146838",
+      "sourceSha256": "049b68c4823c6a3e99e1a0f1982a7cf5abbeccec0dba896882291075f03e00f7",
+      "sourceBytes": 5129,
+      "observedAt": "2026-12-17T17:04:53.511121+00:00",
+      "status": "unresolved",
+      "releases": {
+        "bookworm": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u14",
+          "status": "vulnerable"
+        },
+        "bookworm (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u15",
+          "status": "vulnerable"
+        },
+        "trixie": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u5",
+          "status": "vulnerable"
+        },
+        "trixie (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u6",
+          "status": "vulnerable"
+        }
+      },
+      "notes": "Debian tracks the selected patched stable/security versions as vulnerable. Fixed locale settings are defense in depth only and do not establish complete reachability prevention."
+    },
+    {
+      "id": "CVE-2026-146837",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-146837",
+      "sourceSha256": "2b990d5f42e98a5b86d20f6ef4daf70e878ec268419d39c15c678bb9674ed840",
+      "sourceBytes": 5457,
+      "observedAt": "2026-12-17T17:04:53.609263+00:00",
+      "status": "unresolved",
+      "releases": {
+        "bookworm": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u14",
+          "status": "vulnerable"
+        },
+        "bookworm (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u15",
+          "status": "vulnerable"
+        },
+        "trixie": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u5",
+          "status": "vulnerable"
+        },
+        "trixie (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u6",
+          "status": "vulnerable"
+        }
+      },
+      "notes": "Debian tracks the selected patched stable/security versions as vulnerable. Fixed locale settings are defense in depth only and do not establish complete reachability prevention."
+    },
+    {
+      "id": "CVE-2026-145112",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-145112",
+      "sourceSha256": "46190fc73a8d00c023e9ce89a86846381466ac79c581c5596d1cda2ca22eee4a",
+      "sourceBytes": 4808,
+      "observedAt": "2026-12-17T17:04:53.589764+00:00",
+      "status": "unresolved",
+      "releases": {
+        "bookworm": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u14",
+          "status": "vulnerable"
+        },
+        "bookworm (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.36-9+deb12u15",
+          "status": "vulnerable"
+        },
+        "trixie": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u5",
+          "status": "vulnerable"
+        },
+        "trixie (security)": {
+          "sourcePackage": "glibc",
+          "version": "2.41-12+deb13u6",
+          "status": "vulnerable"
+        }
+      },
+      "notes": "Debian tracks the selected patched stable/security versions as vulnerable. Fixed locale settings are defense in depth only and do not establish complete reachability prevention."
+    }
+  ],
+  "scope": "Targeted applicability check of three residual glibc advisories identified while evaluating replacement images; not an exhaustive clean-OS claim."
+}

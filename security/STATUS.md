@@ -1,65 +1,55 @@
-# Safety status: build blocked
+# Safety status: remediation prepared, execution prohibited
 
-Reviewed December 16, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
+Reviewed December 17, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
 
-Imported commit: `8c4eb3b768138125edbec9b94339a2296cd29353`. Work lives on the separate `safety-hardening` branch. The frontend and backend dependency manifests and lockfiles are unchanged from that commit.
+The original OS and installer findings have source-level remediations. **Three newer glibc findings still block the safety review. No image has been built, no dependency has been installed, and no application code has run.** Build and runtime safety are not claimed. This task explicitly prohibits builds, including after static checks pass.
 
-## Outstanding conditions
+## Remaining blockers
 
-| Area | Verified finding | Required before build |
+Debian currently marks both planned glibc versions vulnerable to [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838), [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837) and [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112). The first concerns charset conversion, the second message-catalog loading through an attacker-controlled LANG value, and the third POSIX regular-expression handling during allocation failure. The supported-suite patches reviewed here do not fix these findings; the catalog issue is also listed as unfixed in unstable.
+
+Build and service settings now fix LANG and LC_ALL to C.UTF-8, restricting the charset/catalog trigger configuration. That is a mitigation, not proof that every affected call path is unreachable. All three findings remain recorded blockers. No risk acceptance or blanket safety clearance has been inferred.
+
+## Changes and evidence
+
+| Finding | Remediation prepared | Evidence |
 | --- | --- | --- |
-| Node base OS | Installed glibc and libzstd lag the published security fixes | Review a patched immutable base, or complete a separately verified exact-package remediation plan |
-| Python base OS | Installed glibc, libzstd, and OpenSSL lag the published fixes | Review a patched immutable base, or complete a separately verified exact-package remediation plan |
-| npm installer | The image's npm and the latest published npm archive still bundle affected tar, glob, and minimatch | Verify a compatible patched installer distribution or thoroughly review an installer replacement |
+| Debian bases lag glibc, zstd and OpenSSL fixes | Add an exact, checksum-pinned OS patch stage inherited by dependency and runtime stages | Signed Debian release/index evidence, all nine patch archive identities, dependency closure, unpack ordering and old/new maintenance-script reviews |
+| npm contains affected tar, glob and minimatch | Remove inherited npm, pnpm, yarn, corepack and node-gyp directories and command links from both frontend stages; use the separately reviewed pnpm archive only in the dependency stage | Exact archive checksum; 430 detected components queried against npm and OSV; no matches returned |
+| Installer change could alter dependencies | Preserve the original npm lock and derive a pnpm lock without resolution or package-manager execution | Independent comparison preserves 133 artifact identities and hashes, 134 npm locations, 14 direct dependencies, 213 resolved edges and 15 absent optional edges |
+| Patch or installer changes could be bypassed | Require the complete reviewed Docker recipe, patch-stage inheritance and per-stage guards | Dockerfile and Compose static checks |
 
-These are actual findings in the selected image contents, not assumptions based on old tags. Manifest, config, and layer hashes were verified without running the images. Alternate official slim bases were checked and retained OS findings. Signed Debian snapshot metadata includes the OS fixes, but patch availability does not demonstrate a safe, dependency-complete upgrade transaction. No transaction has been applied or tested. Replacing npm's internal parser packages across incompatible major versions was not accepted as a fix.
+The selected bases remain the inspected immutable Node 24 Bookworm and Python 3.13 Trixie images. Their recorded installed versions are unchanged; the patch recipe has not run. It downloads only the reviewed Debian snapshot archives with individual SHA-256 checks, unpacks the complete patch set, configures pending packages with networking disabled, requires an empty dpkg audit, and checks every target version. Both dependency installation and runtime stages inherit this patched stage. The [image record](evidence/reviewed-images.json) distinguishes actual base contents from planned remediation.
 
-Exact versions, image digests, primary sources, and evidence paths are in [reviewed-images.json](evidence/reviewed-images.json). `buildApproved` remains false. Image pins in the Dockerfiles identify inspected candidates; they do not mean those images are approved.
+Alternative Alpine and Chainguard images were rejected. In particular, the modern Chainguard advisory feed exposed unfixed core-package findings that its legacy security feed omitted. The [rejection evidence](evidence/rejected-chainguard-candidates.json) records that result; those images are not selected.
 
-## Continued static review
+The frontend recipe pins pnpm by SHA-256 using Docker's checksum-checked remote ADD. It disables installation scripts, pnpmfile hooks, automatic peer installation, runtime installation and package-manager switching. Its isolated project store stays inside the copied node_modules tree. The original manifests, npm lock and uv lock remain unchanged from imported commit `8c4eb3b768138125edbec9b94339a2296cd29353`. The backend retains pinned uv, locked installation, no source builds and disabled automatic Python downloads.
 
-The follow-up review found weaknesses in the checking tools themselves. Rendered Compose options now require explicit allowlists, and dependency evidence must cover the actual lockfile identities, artifact hashes, locations, and advisory queries. Removing inventory rows and adjusting their totals cannot make an incomplete report pass. Wheel inspection requires complete RECORD coverage with verified hashes and sizes, rejects duplicate path aliases, and catches importable startup hooks beyond plain Python source files.
+The retained Node and Python versions satisfy the original dependency declarations and retain their original platform choices. Node also satisfies pnpm's declared engine requirement. The pnpm lock reader and headless graph behavior were inspected statically; actual installer acceptance and the OS package transaction remain untested.
 
-The frontend runtime stage now has its own accident guard before its first instruction that runs a command; build stages can be scheduled independently. This was checked statically, without asking Docker to build anything. A guard still executes inside a base image and is not a hostile-code sandbox.
+## Controls retained
 
-The saved image manifests and configs had been reformatted, so their bytes did not reproduce the registry hashes. They have been fetched again from the official registries at the same immutable digests, verified before saving, and protected against line-ending conversion. The offline metadata verifier checks the index-to-manifest-to-config hash chain, descriptor sizes, platform/version, and recorded layer inventory consistency. It does not re-prove the earlier layer inspection or inspect native binary behavior. The [verification record](VERIFICATION.md) gives the completed checks and remaining limits. Passing helper tests do not clear the OS or npm findings. This task does not authorize any build or application execution.
+- Loopback-only published ports, local trusted hosts, origin checks, explicit Vite proxy target and disabled Vite CORS.
+- Non-root services, read-only root filesystems and precise read-only source mounts.
+- Dropped capabilities, no-new-privileges, memory/CPU/process limits, bounded tmpfs/logs and an internal network.
+- One bounded multipart upload, UTF-8 JSON parsing without executing content or opening supplied paths, text-only rendering and no-store/nosniff responses.
+- Flask debugger disabled; reload retained for local development.
+- Narrow build contexts exclude credentials, personal files, host configuration and sockets.
 
-## Changes prepared
+The browser uploads to the same-origin API; Vite forwards only to the local backend. The app has no external telemetry. Audit queries contact public registries and advisory services. A future authorized build would fetch the pinned image, installer and dependency artifacts without forwarding host credentials.
 
-| Original recommendation | Implementation and verification |
-| --- | --- |
-| Isolate the source and keep secrets away | Separate checkout; narrow build contexts; credential/key exclusions; no home, socket, secret, or SSH mounts; sample JSON provided |
-| Upgrade and pin uv | Selected immutable uv release is outside the reported affected ranges; image hashes verified; available only in the dependency stage |
-| Keep reviewed dependency graphs | Original lockfiles preserved; 133 npm archives and 103 Python artifacts matched hashes before archive inspection; advisory queries recorded |
-| Disable install hooks and source builds | Non-root dependency stages use `npm ci --ignore-scripts --no-audit --no-fund` and `uv sync --locked --no-build --no-dev`; automatic Python downloads disabled |
-| Disable Flask debugger | Explicit no-debugger and debug-off settings; reload retained; single-threaded requests limit concurrent parsing |
-| Keep services local | Fixed loopback publishes, local trusted hosts, browser origin checks, explicit proxy allowlist, disabled Vite CORS |
-| Prevent container changes to source | Non-root services, read-only root filesystems, precise read-only source mounts |
-| Bound resources and privileges | Dropped capabilities, no-new-privileges, memory/CPU/process limits, bounded tmpfs and logs; internal network |
-| Bound uploads and rendering | Existing file limit preserved; one multipart file, limited multipart buffering, custom browser header, no credential forwarding, text-only rendering, no-store/nosniff responses |
-| Review changes before running | Preflight compares reviewed hashes/evidence and rendered Compose settings; stale or missing evidence fails; ordinary startup has an accidental-start guard |
-| Refresh base images and npm | **Unresolved; build remains blocked** |
+Uploads may spool into bounded tmpfs. Browser memory, host swap and crash handling remain outside that promise. Internal Docker networking blocks external routing but is not proof of isolation from every host bridge service. Use sample data for any later authorized validation.
 
-The written configuration has been statically reviewed and Compose rendering has been checked. It has not been validated by running this application. No builds, package installations, application imports, container starts, or runtime tests have occurred.
+## Static checks and execution authorization
 
-## Calls and data handling
+The preflight verifies the reviewed snapshot, dependency artifact/advisory coverage, image metadata and inventory consistency, exact patch targets and dependency closure, retained script-review evidence, installer identity/advisory coverage, the independently reconstructed frontend graph, exact installation recipes and rendered Compose restrictions.
 
-The first-party browser code uploads to the same-origin `/api/upload` endpoint. Vite proxies only to the reviewed local backend. The backend decodes UTF-8 and parses JSON without executing its contents, opening paths from it, or fetching URLs from it. React displays the returned text. Development also uses local module requests and a local HMR websocket.
+It reports `staticReviewPass` independently. The current result remains false because of the residual glibc findings, even when the structural checks pass. It always reports `status: blocked` and `buildApprovalGranted: false` under the current no-build instruction, even after a future technical review clears. It never emits an approval value or invokes a build. Dockerfile guards prevent accidental installation but are not a hostile-code sandbox or an unbypassable authorization system.
 
-A future dependency build would contact the pinned image registries and public npm/PyPI artifact services. No host credentials are forwarded. The static audit separately contacted official package registries, OSV, npm's advisory API, and signed Debian metadata. Those audit calls are not application telemetry.
+Changing a status flag or refreshing hashes cannot substitute for review. Missing, stale, changed or incomplete evidence must fail. The [verification record](VERIFICATION.md) and [machine record](evidence/static-verification.json) state exactly which checks completed.
 
-Larger multipart files may spool into the backend's bounded `/tmp` tmpfs. The application does not persist uploads, but host swap, process memory, the browser, and crash handling remain outside that promise. Only use sample data. The interactive debugger is disabled; ordinary server exceptions may still produce local log tracebacks. Internal Docker networking blocks external routing; it does not prevent access to every service on the host's bridge gateway. Containers are not a complete hostile-code sandbox.
+## Evidence limits
 
-## How this can be cleared
+Digest verification establishes exact downloaded bytes, not absence of malicious or undisclosed behavior. Image signing identities were not independently verified. Advisory coverage is limited to the published databases, the reported findings and detected components; this is not a claim that every OS vulnerability is fixed. Native binaries were not reverse engineered. The recipe's patch installation and removal of inherited tooling have not been observed in a built filesystem.
 
-Resolve the three findings with verifiable artifacts and a reviewed installation plan, update the immutable pins and image evidence, refresh dependency/advisory checks, and review the complete resulting diff. Recreate `evidence/reviewed-inputs.json` from the reviewed files using `reviewed_hash`: exact SHA-256 for registry metadata, signed releases, and OS status inventories; LF-normalized SHA-256 for other text. Do not merely change a status flag or regenerate hashes to conceal an unreviewed change. Evidence must be current, complete, and internally consistent before the preflight can pass.
-
-The preflight has no build option and never emits an approval value. A later build workflow must invoke it successfully before supplying the Compose accident-guard value. Direct Docker commands bypass the review procedure and must not be used as a workaround. Because the current evidence is blocked, no build/run workflow has been enabled.
-
-Any future build requires a separate instruction after the prerequisites clear. The [deferred verification checklist](VERIFICATION.md) describes the runtime evidence still missing; none of it is authorized by this static-only task. Docker runtime support and daemon state must be checked at that later time.
-
-Public deployment requires a separate design with production servers, TLS, access control, request/logging policy, and removal of development source mounts/reload/installers. No public exposure is authorized by this local scaffold setup.
-
-## Limits of the evidence
-
-Static archive inspection and empty advisory results do not prove packages are free of malicious behavior or undisclosed flaws. Native binaries were hash-checked, not reverse engineered. No live traffic, UI, load behavior, HMR, OS transaction, or container escape testing has been claimed. The evidence supports the stated checks and the decision to keep builds blocked.
+No installation, runtime, UI, network-isolation, load, HMR or escape test has run. Those require a separate later instruction and refreshed evidence. Public deployment requires a separate design and authorization.

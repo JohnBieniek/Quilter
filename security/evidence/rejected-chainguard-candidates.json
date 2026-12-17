@@ -1,0 +1,3029 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-17T16:48:31.762541+00:00",
+  "status": "rejected",
+  "selectedForBuild": false,
+  "buildExecuted": false,
+  "imageExecuted": false,
+  "source": {
+    "source": "https://packages.cgr.dev/chainguard/v3/osv/chainguard-osv.tar.gz",
+    "sourceSha256": "bcc1b8437c047a98197324562a8cb48d088b88cb3770f94c7ed4fc3c03f86fbd",
+    "sourceSize": 193343531,
+    "sourceRecordCount": 1471325,
+    "selectedRecordCount": 615
+  },
+  "method": "Entire official v3 OSV archive streamed as data, selecting exact installed APK names and x86_64 purls in Wolfi and Chainguard ecosystems; duplicate ecosystem pairs deduplicated below. Legacy SecDB omits open/unfixed issues and cannot support a clean conclusion.",
+  "images": {
+    "node": {
+      "image": "cgr.dev/chainguard/node@sha256:961366af4b3a1e73dd581950be01c78712a2f34d9d7ada14a9b156ec615b0fb0",
+      "installedPackageCount": 83,
+      "comparisonCount": 1102,
+      "comparisonErrors": [],
+      "distinctPackageAdvisoryMatchCount": 79,
+      "matches": [
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-2wfw-w4p7-55x5",
+          "upstream": [
+            "CVE-2026-91781",
+            "GHSA-x33g-4rqc-v4wq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-59hv-jrxx-977f",
+          "upstream": [
+            "CVE-2026-91782",
+            "GHSA-vqfr-4h6g-3q8x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-59px-82vq-wxf5",
+          "upstream": [
+            "CVE-2026-90829",
+            "GHSA-chxw-w34g-8w5c"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-793r-8w27-7cpx",
+          "upstream": [
+            "CVE-2026-90830",
+            "GHSA-4xpf-8h39-fxrf"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-9gj8-gjxv-82qf",
+          "upstream": [
+            "CVE-2026-6844",
+            "GHSA-p33j-xffm-gxj7"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-9rcc-j9xg-72hj",
+          "upstream": [
+            "CVE-2026-90801",
+            "GHSA-x22q-2wh5-h6hv"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-fw29-622p-rcr2",
+          "upstream": [
+            "CVE-2026-90802",
+            "GHSA-9587-j488-f7h3"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-g89r-r3vh-pg54",
+          "upstream": [
+            "CVE-2026-6845",
+            "GHSA-chmq-57c3-4p7v"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-m742-4p9j-3f58",
+          "upstream": [
+            "CVE-2026-90828",
+            "GHSA-fx9g-rhcq-63jg"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-mxhv-p599-37pj",
+          "upstream": [
+            "CVE-2026-90804",
+            "GHSA-45j6-5xqm-57mq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-qpvq-hw46-jg8f",
+          "upstream": [
+            "CVE-2026-90831",
+            "GHSA-fjw7-r654-jjmq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rcxm-9cq6-m5fx",
+          "upstream": [
+            "CVE-2026-91780",
+            "GHSA-9vhp-r9qm-xf9x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rfj3-3xpp-75fh",
+          "upstream": [
+            "CVE-2026-90803",
+            "GHSA-fw55-q7rw-84f9"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rqgg-6xvr-c6q9",
+          "upstream": [
+            "CVE-2026-91779",
+            "GHSA-9ww6-c2m6-3277"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-jr72-5x3h-q846",
+          "upstream": [
+            "CVE-2026-124744",
+            "GHSA-5jg6-27f2-v2xm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-mmjp-9w98-pvj6",
+          "upstream": [
+            "CVE-2026-108119",
+            "GHSA-v87q-pcjw-34hc"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-r9r9-48pf-q7pm",
+          "upstream": [
+            "CVE-2026-124745",
+            "GHSA-h2jx-m6c2-wg9q"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6295-8mp3-2ph5",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6m5h-m6w6-j24w",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-7pq9-j7m8-x7mp",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-fr9g-54qc-v6cm",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6mm5-3cw2-58mc",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6ppr-h9v5-9w6c",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-h495-vr24-5vc3",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-vc48-j5fj-737p",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-3mq6-g5f6-whmq",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-j53x-9jvq-8454",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-mx57-2j7q-2rhp",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-q5f8-h633-w9r7",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-3ghq-8vq7-fwv6",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-8c6w-8cj9-qfq4",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-j2fc-7pmf-m8vx",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-qr4r-229h-87g5",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-7w7q-xf6q-mjj8",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-p464-p4c3-v3r6",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-qx2m-2r5m-w892",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-wp63-7vp7-jj59",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-63cx-pp5h-g7v3",
+          "upstream": [
+            "CVE-2026-137951",
+            "GHSA-76gj-4ccc-qrh6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-9w7c-fxr5-8gfq",
+          "upstream": [
+            "CVE-2026-141596",
+            "GHSA-x686-hxrw-3g44"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-gprm-jj6v-qrhg",
+          "upstream": [
+            "CVE-2026-139881",
+            "GHSA-92rc-w83g-4896"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-q5jg-3m24-m822",
+          "upstream": [
+            "CVE-2026-141595",
+            "GHSA-j54q-vp49-jm64"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-v8pw-cvpg-43wc",
+          "upstream": [
+            "CVE-2026-137992",
+            "GHSA-3h8c-j6x8-w4cj"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libicu79",
+          "installedVersion": "79.1-r3",
+          "id": "CGA-9fwh-45hr-mrh5",
+          "upstream": [
+            "CVE-2026-137326",
+            "GHSA-jhgr-jqfh-vm4g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-4cjg-6276-qv2j",
+          "upstream": [
+            "CVE-2026-125709",
+            "GHSA-grvf-fp92-82c6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-mxrq-8359-fj56",
+          "upstream": [
+            "CVE-2026-115456",
+            "GHSA-8wqr-r4rr-gg45"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-4mx2-cxx2-pq9p",
+          "upstream": [
+            "CVE-2026-125709",
+            "GHSA-grvf-fp92-82c6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-9mq5-r75x-xrrv",
+          "upstream": [
+            "CVE-2026-115456",
+            "GHSA-8wqr-r4rr-gg45"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-f782-m5pv-6vp6",
+          "upstream": [
+            "CVE-2026-115455",
+            "GHSA-jgwq-jmrj-p95p"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-jpm5-wq8q-46mw",
+          "upstream": [
+            "CVE-2026-114690",
+            "GHSA-36h8-gj54-w3vc"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-rqrp-c3wh-w9j3",
+          "upstream": [
+            "CVE-2026-102010",
+            "GHSA-q3jj-75h6-5xmp"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-xcm9-hp3j-xr8q",
+          "upstream": [
+            "CVE-2026-114691",
+            "GHSA-775q-m9j7-gg3x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "node-gyp",
+          "installedVersion": "13.2.0-r1",
+          "id": "CGA-jpg4-h2cm-p72x",
+          "upstream": [
+            "CVE-2026-112366",
+            "GHSA-fc5q-39xc-vjpf"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-2jj4-ccfg-wcp7",
+          "upstream": [
+            "CVE-2026-140235",
+            "GHSA-rgjp-p5j7-w36x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-2x78-v9g9-972r",
+          "upstream": [
+            "CVE-2026-140249",
+            "GHSA-4pf9-5fpx-xmr6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-4fvp-g929-vrc9",
+          "upstream": [
+            "CVE-2026-140248",
+            "GHSA-6wwr-g865-f46r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-55fp-hw83-f4g9",
+          "upstream": [
+            "CVE-2026-140245",
+            "GHSA-jmj2-9c5q-vw73"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-6cx7-4r9q-38hm",
+          "upstream": [
+            "CVE-2026-140252",
+            "GHSA-25mm-r35j-6hgm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-6pr3-454p-267x",
+          "upstream": [
+            "CVE-2026-140230",
+            "GHSA-xm6h-2993-3ch9"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-78vj-8p2x-p33m",
+          "upstream": [
+            "CVE-2026-140118",
+            "GHSA-343g-5v7x-x325"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-8vf8-84v6-jf89",
+          "upstream": [
+            "CVE-2026-140119",
+            "GHSA-5qxq-cgm8-6j7r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-9hhm-4qm9-hx45",
+          "upstream": [
+            "CVE-2026-140231",
+            "GHSA-9hmx-4f52-v64x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-9xh2-r2m5-m3x4",
+          "upstream": [
+            "CVE-2026-140240",
+            "GHSA-7c32-79xj-j3jp"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-cwv3-ccwf-x23x",
+          "upstream": [
+            "CVE-2026-140247",
+            "GHSA-gvrf-jx37-rjv5"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-frc3-2c67-9797",
+          "upstream": [
+            "CVE-2026-140246",
+            "GHSA-hqgx-p3r3-2cfg"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-fvj5-384g-q673",
+          "upstream": [
+            "CVE-2026-140244",
+            "GHSA-mhqm-9wj8-w7r4"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-g27j-945p-x5hp",
+          "upstream": [
+            "CVE-2026-140236",
+            "GHSA-qv2w-fc3h-pm27"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-h76r-8qxw-2mx4",
+          "upstream": [
+            "CVE-2026-140241",
+            "GHSA-72fp-85cc-g945"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-m3q8-v53j-xjfc",
+          "upstream": [
+            "CVE-2026-140237",
+            "GHSA-p96f-8xj2-g85p"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-mc57-rr7q-q5r7",
+          "upstream": [
+            "CVE-2026-140229",
+            "GHSA-9239-v992-p74f"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-ppgx-8qg5-gp2w",
+          "upstream": [
+            "CVE-2026-140239",
+            "GHSA-ffhw-4r4q-5cwv"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-r9gx-fmgx-fwhm",
+          "upstream": [
+            "CVE-2026-140238",
+            "GHSA-mpg7-vg3p-wc3m"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-v3wh-4rcj-ch3r",
+          "upstream": [
+            "CVE-2026-140234",
+            "GHSA-wpwg-r92p-fjjh"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-whpw-v3gh-v4jj",
+          "upstream": [
+            "CVE-2026-140250",
+            "GHSA-3wwj-8j6r-q339"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "npm-12",
+          "installedVersion": "12.2.3-r5",
+          "id": "CGA-x4p8-h79q-2332",
+          "upstream": [
+            "CVE-2026-140251",
+            "GHSA-98v3-7xjr-fg83"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "pnpm-11.8",
+          "installedVersion": "11.8.0-r6",
+          "id": "CGA-352g-8jhj-8h7v",
+          "upstream": [
+            "CVE-2026-101043",
+            "GHSA-49pq-2gf3-jw76"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "pnpm-11.8",
+          "installedVersion": "11.8.0-r6",
+          "id": "CGA-6p56-8j58-rqch",
+          "upstream": [
+            "CVE-2026-82393",
+            "GHSA-vq4v-j7r6-jq4m"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "pnpm-11.8",
+          "installedVersion": "11.8.0-r6",
+          "id": "CGA-x7f6-qvg6-vp6x",
+          "upstream": [
+            "CVE-2026-82392",
+            "GHSA-c59q-g84q-2gj5"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "yarn",
+          "installedVersion": "1.22.22-r9",
+          "id": "CGA-pv23-3rq2-7hw5",
+          "upstream": [
+            "CVE-2025-8262",
+            "GHSA-9xhp-f235-5v37"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "yarn",
+          "installedVersion": "1.22.22-r9",
+          "id": "CGA-x9xp-rv9r-rj8r",
+          "upstream": [
+            "CVE-2025-9308",
+            "GHSA-pfv3-xh9q-f4rq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        }
+      ]
+    },
+    "python": {
+      "image": "cgr.dev/chainguard/python@sha256:777939e0b02890a4b67c7437c3c107a06bfd6d495401e3353d8913b2577eb936",
+      "installedPackageCount": 85,
+      "comparisonCount": 920,
+      "comparisonErrors": [],
+      "distinctPackageAdvisoryMatchCount": 57,
+      "matches": [
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-2wfw-w4p7-55x5",
+          "upstream": [
+            "CVE-2026-91781",
+            "GHSA-x33g-4rqc-v4wq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-59hv-jrxx-977f",
+          "upstream": [
+            "CVE-2026-91782",
+            "GHSA-vqfr-4h6g-3q8x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-59px-82vq-wxf5",
+          "upstream": [
+            "CVE-2026-90829",
+            "GHSA-chxw-w34g-8w5c"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-793r-8w27-7cpx",
+          "upstream": [
+            "CVE-2026-90830",
+            "GHSA-4xpf-8h39-fxrf"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-9gj8-gjxv-82qf",
+          "upstream": [
+            "CVE-2026-6844",
+            "GHSA-p33j-xffm-gxj7"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-9rcc-j9xg-72hj",
+          "upstream": [
+            "CVE-2026-90801",
+            "GHSA-x22q-2wh5-h6hv"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-fw29-622p-rcr2",
+          "upstream": [
+            "CVE-2026-90802",
+            "GHSA-9587-j488-f7h3"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-g89r-r3vh-pg54",
+          "upstream": [
+            "CVE-2026-6845",
+            "GHSA-chmq-57c3-4p7v"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-m742-4p9j-3f58",
+          "upstream": [
+            "CVE-2026-90828",
+            "GHSA-fx9g-rhcq-63jg"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-mxhv-p599-37pj",
+          "upstream": [
+            "CVE-2026-90804",
+            "GHSA-45j6-5xqm-57mq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-qpvq-hw46-jg8f",
+          "upstream": [
+            "CVE-2026-90831",
+            "GHSA-fjw7-r654-jjmq"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rcxm-9cq6-m5fx",
+          "upstream": [
+            "CVE-2026-91780",
+            "GHSA-9vhp-r9qm-xf9x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rfj3-3xpp-75fh",
+          "upstream": [
+            "CVE-2026-90803",
+            "GHSA-fw55-q7rw-84f9"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "binutils",
+          "installedVersion": "2.47-r4",
+          "id": "CGA-rqgg-6xvr-c6q9",
+          "upstream": [
+            "CVE-2026-91779",
+            "GHSA-9ww6-c2m6-3277"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-jr72-5x3h-q846",
+          "upstream": [
+            "CVE-2026-124744",
+            "GHSA-5jg6-27f2-v2xm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-mmjp-9w98-pvj6",
+          "upstream": [
+            "CVE-2026-108119",
+            "GHSA-v87q-pcjw-34hc"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "busybox",
+          "installedVersion": "1.38.0-r4",
+          "id": "CGA-r9r9-48pf-q7pm",
+          "upstream": [
+            "CVE-2026-124745",
+            "GHSA-h2jx-m6c2-wg9q"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6295-8mp3-2ph5",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6m5h-m6w6-j24w",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-7pq9-j7m8-x7mp",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-dev",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-fr9g-54qc-v6cm",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6mm5-3cw2-58mc",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-6ppr-h9v5-9w6c",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-h495-vr24-5vc3",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-iconv-common",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-vc48-j5fj-737p",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-3mq6-g5f6-whmq",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-j53x-9jvq-8454",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-mx57-2j7q-2rhp",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "glibc-2.44-locale-posix",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-q5f8-h633-w9r7",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-3ghq-8vq7-fwv6",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-8c6w-8cj9-qfq4",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-j2fc-7pmf-m8vx",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "ld-linux-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-qr4r-229h-87g5",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-7w7q-xf6q-mjj8",
+          "upstream": [
+            "CVE-2026-136270",
+            "GHSA-g874-wh2f-r32g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-p464-p4c3-v3r6",
+          "upstream": [
+            "CVE-2026-146837",
+            "GHSA-6x5v-fg4j-mr8r"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-qx2m-2r5m-w892",
+          "upstream": [
+            "CVE-2026-146838",
+            "GHSA-rhjf-8fv9-8x68"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libcrypt1-2.44",
+          "installedVersion": "2.44-r35",
+          "id": "CGA-wp63-7vp7-jj59",
+          "upstream": [
+            "CVE-2026-145112",
+            "GHSA-96c9-9hf6-38qm"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-63cx-pp5h-g7v3",
+          "upstream": [
+            "CVE-2026-137951",
+            "GHSA-76gj-4ccc-qrh6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-9w7c-fxr5-8gfq",
+          "upstream": [
+            "CVE-2026-141596",
+            "GHSA-x686-hxrw-3g44"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-gprm-jj6v-qrhg",
+          "upstream": [
+            "CVE-2026-139881",
+            "GHSA-92rc-w83g-4896"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-q5jg-3m24-m822",
+          "upstream": [
+            "CVE-2026-141595",
+            "GHSA-j54q-vp49-jm64"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libexpat1",
+          "installedVersion": "2.11.0-r0",
+          "id": "CGA-v8pw-cvpg-43wc",
+          "upstream": [
+            "CVE-2026-137992",
+            "GHSA-3h8c-j6x8-w4cj"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-4cjg-6276-qv2j",
+          "upstream": [
+            "CVE-2026-125709",
+            "GHSA-grvf-fp92-82c6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-mxrq-8359-fj56",
+          "upstream": [
+            "CVE-2026-115456",
+            "GHSA-8wqr-r4rr-gg45"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-4mx2-cxx2-pq9p",
+          "upstream": [
+            "CVE-2026-125709",
+            "GHSA-grvf-fp92-82c6"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-9mq5-r75x-xrrv",
+          "upstream": [
+            "CVE-2026-115456",
+            "GHSA-8wqr-r4rr-gg45"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-f782-m5pv-6vp6",
+          "upstream": [
+            "CVE-2026-115455",
+            "GHSA-jgwq-jmrj-p95p"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-jpm5-wq8q-46mw",
+          "upstream": [
+            "CVE-2026-114690",
+            "GHSA-36h8-gj54-w3vc"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-rqrp-c3wh-w9j3",
+          "upstream": [
+            "CVE-2026-102010",
+            "GHSA-q3jj-75h6-5xmp"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "libstdc++-dev",
+          "installedVersion": "16.2.0-r5",
+          "id": "CGA-xcm9-hp3j-xr8q",
+          "upstream": [
+            "CVE-2026-114691",
+            "GHSA-775q-m9j7-gg3x"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "python-3.15",
+          "installedVersion": "3.15.3_git20261211-r0",
+          "id": "CGA-fg25-xqx2-4xhv",
+          "upstream": [
+            "CVE-2026-19552",
+            "GHSA-hrvr-m27m-jc99"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "python-3.15",
+          "installedVersion": "3.15.3_git20261211-r0",
+          "id": "CGA-m8px-jh69-pj3g",
+          "upstream": [
+            "CVE-2026-115559",
+            "GHSA-xmjp-7865-vg6q"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "python-3.15",
+          "installedVersion": "3.15.3_git20261211-r0",
+          "id": "CGA-mj98-xvc8-76m8",
+          "upstream": [
+            "CVE-2026-16052",
+            "GHSA-x8gr-g883-r98g"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "uv",
+          "installedVersion": "0.13.17-r0",
+          "id": "CGA-5j8m-fmrf-g5jw",
+          "upstream": [
+            "CVE-2023-49092",
+            "GHSA-c38w-74pg-36hr"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "uv",
+          "installedVersion": "0.13.17-r0",
+          "id": "CGA-hv3q-j74h-9m29",
+          "upstream": [
+            "CVE-2026-21895",
+            "GHSA-9c48-w39g-hm26"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        },
+        {
+          "package": "uv",
+          "installedVersion": "0.13.17-r0",
+          "id": "CGA-r996-vgh5-8rm8",
+          "upstream": [
+            "CVE-2023-49092",
+            "GHSA-c38w-74pg-36hr"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "pending_upstream_fix"
+          ]
+        },
+        {
+          "package": "uv",
+          "installedVersion": "0.13.17-r0",
+          "id": "CGA-rx72-wfwm-8qwm",
+          "upstream": [
+            "CVE-2026-21895",
+            "GHSA-9c48-w39g-hm26"
+          ],
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                }
+              ]
+            }
+          ],
+          "statuses": [
+            "detection"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Candidate rejection only. Affected ranges have no fixed event unless explicitly recorded. Full archive remains ignored; retained projection is evidence of the blocking matches, not independent proof of complete feed coverage."
+}

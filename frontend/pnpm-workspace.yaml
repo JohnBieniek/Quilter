@@ -1,0 +1,8 @@
+{
+  "autoInstallPeers": false,
+  "ignoreScripts": true,
+  "ignorePnpmfile": true,
+  "shellEmulator": false,
+  "nodeLinker": "isolated",
+  "virtualStoreType": "project"
+}

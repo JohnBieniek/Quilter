@@ -18,17 +18,37 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_EVIDENCE_AGE = dt.timedelta(days=7)
 SENTINEL = "__CONFIG_INSPECTION_ONLY__"
 PLATFORM = "linux/amd64"
+EXECUTION_BLOCKER = "Builds remain prohibited by the current user instruction"
+PNPM_SHA256 = "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf"
+PNPM_URL = "https://registry.npmjs.org/pnpm/-/pnpm-11.29.1.tgz"
+PNPM_INSTALL = "RUN node /opt/pnpm/bin/pnpm.mjs install --frozen-lockfile --ignore-scripts --ignore-pnpmfile --pm-on-fail=ignore --config.runtime=false --config.runtime-on-fail=error --config.update-notifier=false"
+REMOVE_INHERITED_INSTALLERS = "RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/pnpm /usr/local/bin/pnpx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn*"
+PNPM_ADD = "ADD --checksum=sha256:" + PNPM_SHA256 + " " + PNPM_URL + " /tmp/pnpm.tgz"
+PNPM_UNPACK = "RUN mkdir /opt/pnpm && tar -xzf /tmp/pnpm.tgz --strip-components=1 -C /opt/pnpm && rm /tmp/pnpm.tgz"
 IGNORED_APP_DIRS = {"backend/.venv", "frontend/node_modules", "frontend/dist"}
 REQUIRED_INPUTS = {
     "docker-compose.yml", "backend/Dockerfile", "frontend/Dockerfile",
     "backend/.dockerignore", "frontend/.dockerignore", "backend/main.py",
     "backend/server/__init__.py", "backend/pyproject.toml", "backend/uv.lock",
-    "frontend/package.json", "frontend/package-lock.json",
+    "frontend/package.json", "frontend/package-lock.json", "frontend/pnpm-lock.yaml", "frontend/pnpm-workspace.yaml",
     "frontend/vite.config.ts", "security/empty.env", "security/preflight.py",
     "security/tools/audit_dependencies.py", "security/tools/test_preflight.py",
     "security/tools/test_audit_dependencies.py", "security/tools/verify_image_metadata.py",
     "security/tools/test_verify_image_metadata.py",
+    "security/tools/verify_frontend_lock.py", "security/tools/test_verify_frontend_lock.py",
+    "security/tools/convert_frontend_lock.py", "security/tools/test_convert_frontend_lock.py",
     "security/evidence/dependency-audit.json", "security/evidence/reviewed-images.json",
+    "security/evidence/reviewed-installer.json", "security/evidence/frontend-lock-conversion.json",
+    "security/evidence/frontend-lock-verification.json",
+    "security/tools/verify_debian_patch_plan.py", "security/tools/test_verify_debian_patch_plan.py",
+    "security/evidence/debian-patch-plan-verification.json", "security/evidence/debian-maintainer-script-review.json",
+    "security/evidence/debian-new-scripts-review.json",
+    "security/evidence/debian-signature-reverification.json", "security/evidence/debian-residual-advisories.json",
+    "security/evidence/node-amd64-dpkg-status.txt", "security/evidence/python-amd64-dpkg-status.txt",
+    "security/evidence/bookworm-patch-controls.json", "security/evidence/trixie-patch-controls.json",
+    "security/evidence/bookworm-security-snapshot-packages.json", "security/evidence/trixie-security-snapshot-packages.json",
+    "security/evidence/bookworm-security-InRelease", "security/evidence/trixie-security-InRelease",
+    "security/evidence/bookworm-security-signature-verification.txt", "security/evidence/trixie-security-signature-verification.txt",
 }
 REQUIRED_INPUTS |= {
     "security/evidence/" + name + suffix
@@ -44,7 +64,7 @@ def file_hash(path: Path) -> str:
 
 def reviewed_hash(rel, data):
     # Signed metadata and extracted binary-evidence members must keep exact bytes.
-    raw_suffixes = ("-InRelease", "-dpkg-status.txt", "-amd64-manifest.json", "-amd64-config.json", "-index.json")
+    raw_suffixes = ("-InRelease", "-dpkg-status.txt", "-apk-installed.txt", "-amd64-manifest.json", "-amd64-config.json", "-index.json")
     if rel.startswith("security/evidence/") and rel.endswith(raw_suffixes):
         return hashlib.sha256(data).hexdigest()
     return normalized_hash(data)
@@ -294,8 +314,12 @@ def validate_images(report, now):
     if report.get("schemaVersion") != 1:
         errors.append("Image review schema is unsupported")
     errors += fresh(report.get("reviewedAt"), "Image review", now)
-    if report.get("buildApproved") is not True or report.get("gateStatus") != "approved":
-        errors.append("Image/tool review has not approved a build")
+    if report.get("buildApproved") is not False:
+        errors.append("Static image evidence must not grant build authorization")
+    if report.get("staticReviewStatus") != "pass" or report.get("gateStatus") != "static-remediation-plan-pass":
+        errors.append("Image source remediation plan review has not passed")
+    if report.get("patchesApplied") is not False or report.get("runtimeValidated") is not False:
+        errors.append("Image evidence must preserve the unapplied, unexecuted patch-plan boundary")
     if report.get("targetPlatform") != PLATFORM:
         errors.append("Image review platform is not " + PLATFORM)
     images = report.get("images", {})
@@ -311,18 +335,72 @@ def validate_images(report, now):
         digest = image.get("manifestDigest", "")
         if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest) or not image.get("immutableReference", "").endswith("@" + digest):
             errors.append(name + ": image reference is not pinned to its reviewed digest")
-        if image.get("status") not in ("approved", "pass"):
-            errors.append(name + ": image approval is unresolved")
+        allowed_status = {"node": {"reviewed-base-with-patch-plan-and-installer-replacement"},
+                          "python": {"reviewed-base-with-patch-plan"}, "uv": {"approved", "pass"}}
+        if image.get("status") not in allowed_status.get(name, set()):
+            errors.append(name + ": image static review is unresolved")
+        if name == "node" and image.get("inheritedInstallerApproved") is not False:
+            errors.append("node: inherited package managers must remain unapproved")
         for finding in image.get("packageFindings", []):
-            if finding.get("status") != "resolved":
+            if finding.get("status") != "addressed-in-source-plan":
                 errors.append(name + ": unresolved package finding: " + str(finding.get("package")))
     blockers = report.get("blockers")
     if not isinstance(blockers, list):
         errors.append("Image blocker inventory is missing")
     else:
         for blocker in blockers:
-            if blocker.get("status") != "resolved":
+            if blocker.get("status") != "addressed-in-source-plan":
                 errors.append("Unresolved build blocker: " + str(blocker.get("id")))
+    return errors
+
+def validate_installer(report, now):
+    """Check the exact reviewed distribution and complete advisory query identities."""
+    errors = fresh(report.get("reviewedAt"), "Installer review", now)
+    if report.get("schema") != 1 or report.get("name") != "pnpm" or report.get("version") != "11.29.1":
+        errors.append("Installer identity differs from the reviewed upstream distribution")
+    archive = report.get("archive", {})
+    if (archive.get("url") != PNPM_URL or archive.get("sha256") != PNPM_SHA256
+            or archive.get("integrity") != "sha512-wTrf2/a6mt25cUyk3JU4gZ1JwW7T8UL/HVCcJZ34JTePaISqbGc7DGfe1dCOfKXgUjk6TWOPcu85gUcpiYNscw=="
+            or archive.get("bytes") != 5904604 or archive.get("memberCount") != 462
+            or archive.get("rootDirectory") != "package"):
+        errors.append("Installer archive identity or complete member inventory changed")
+    if (archive.get("sha512VerifiedBeforeParsing") is not True or archive.get("findings") != []
+            or archive.get("onlyRegularFilesAndDirectories") is not True or report.get("rootInstallHooks") != {}):
+        errors.append("Installer archive review has unresolved integrity, path, or hook findings")
+    if (report.get("bundleSha256") != "215cbcca634e59b0ffe1bcfb8b66f8c33bbcdc78f1ca3d901264a578f9f7cfc2"
+            or report.get("cliPath") != "/opt/pnpm/bin/pnpm.mjs" or report.get("nodeEngine") != ">=22.13"):
+        errors.append("Installer reviewed entrypoint or bundled source changed")
+    if report.get("lockCompatibility", {}).get("frozenInvocation") != PNPM_INSTALL.removeprefix("RUN "):
+        errors.append("Installer review does not cover the exact confined install invocation")
+    if report.get("execution") != {"installerExecuted": False, "dependenciesInstalled": False, "buildExecuted": False}:
+        errors.append("Installer evidence does not preserve the no-execution boundary")
+    try:
+        components = report["components"]
+        expected = Counter((p["name"], p["version"]) for p in components)
+        if report.get("componentCount") != 430 or len(components) != 430 or len(expected) != 430 or any(not p.get("evidence") for p in components):
+            errors.append("Installer component inventory differs from the reviewed complete inventory")
+        for name, versions in {"tar": ["8.0.2"], "glob": ["14.0.6"], "minimatch": ["11.0.12"], "tar-stream": ["3.2.2"]}.items():
+            if report.get("parserVersions", {}).get(name) != versions or sorted(v for n, v in expected if n == name) != versions:
+                errors.append("Installer parser identity differs from the reviewed fix: " + name)
+        npm = report["advisories"]["npm"]
+        errors += fresh(npm.get("queriedAt"), "Installer npm advisories", now)
+        queries = Counter((name, version) for name, versions in npm["query"].items() for version in versions)
+        if queries != expected or npm.get("result") != {}:
+            errors.append("Installer npm advisory coverage is incomplete or contains findings")
+        osv = report["advisories"]["osv"]
+        errors += fresh(osv.get("observedAt"), "Installer OSV advisories", now)
+        actual = Counter()
+        for record in osv["results"]:
+            query = record["query"]
+            if set(query) != {"package", "version"} or set(query["package"]) != {"name", "ecosystem"} or query["package"]["ecosystem"] != "npm":
+                raise ValueError("Unsupported installer OSV query")
+            actual[(query["package"]["name"], query["version"])] += 1
+            if record.get("result") not in ({}, {"vulns": []}):
+                errors.append("Installer OSV advisory response is incomplete or contains findings")
+        if actual != expected:
+            errors.append("Installer OSV identities differ from the complete component inventory")
+    except (KeyError, TypeError, AttributeError, ValueError) as exc:
+        errors.append("Installer advisory coverage could not be established: " + str(exc))
     return errors
 
 def validate_evidence_references(root, report, snapshot):
@@ -351,6 +429,32 @@ def validate_evidence_references(root, report, snapshot):
     visit(report)
     return errors
 
+def validate_residual_advisories(root, images, now):
+    errors = []
+    expected = {"CVE-2026-146838", "CVE-2026-146837", "CVE-2026-145112"}
+    try:
+        report = read_json(root / "security/evidence/debian-residual-advisories.json")
+        if (report.get("schemaVersion") != 1 or report.get("status") != "blocked"
+                or any(report.get(key) is not False for key in ("buildApproved", "patchesApplied", "runtimeValidated"))):
+            errors.append("Residual advisory evidence must preserve the unresolved safety boundary")
+        findings = report["findings"]
+        if len(findings) != len(expected) or {f["id"] for f in findings} != expected:
+            errors.append("Residual advisory coverage differs from the known unresolved findings")
+        wrapper = {b["id"] for b in images.get("blockers", []) if b.get("status") == "unresolved"}
+        if not expected.issubset(wrapper):
+            errors.append("Known residual advisories were omitted from image blockers")
+        for finding in findings:
+            errors += fresh(finding.get("observedAt"), finding["id"], now)
+            if finding.get("status") != "unresolved" or finding.get("source") != "https://security-tracker.debian.org/tracker/" + finding["id"]:
+                errors.append("Residual advisory resolution or source is unreviewed: " + finding["id"])
+            for release, version in (("bookworm (security)", "2.36-9+deb12u15"), ("trixie (security)", "2.41-12+deb13u6")):
+                if finding["releases"].get(release) != {"sourcePackage": "glibc", "version": version, "status": "vulnerable"}:
+                    errors.append("Residual advisory no longer matches the reviewed planned version: " + finding["id"])
+        errors += ["Unresolved build blocker: " + identifier for identifier in sorted(expected)]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        errors.append("Residual advisory proof could not be established: " + str(exc))
+    return errors
+
 def validate_reviewed_image_metadata(root, report, snapshot):
     """Execute only the exact reviewed helper bytes after snapshot validation."""
     rel = "security/tools/verify_image_metadata.py"
@@ -361,6 +465,55 @@ def validate_reviewed_image_metadata(root, report, snapshot):
     namespace = {"__name__": "_reviewed_image_metadata", "__file__": str(path)}
     exec(compile(data, str(path), "exec"), namespace)
     return namespace["validate_image_metadata"](root, report)
+
+def validate_reviewed_patch_plan(root, images, snapshot, now):
+    rel = "security/tools/verify_debian_patch_plan.py"
+    path = checked_path(root, rel)
+    data = path.read_bytes()
+    if reviewed_hash(rel, data) != snapshot.get("files", {}).get(rel):
+        return ["Debian patch verifier differs from its reviewed hash"]
+    namespace = {"__name__": "_reviewed_debian_patch_plan", "__file__": str(path)}
+    exec(compile(data, str(path), "exec"), namespace)
+    actual = namespace["verify"](root)
+    if actual.get("status") != "pass" or actual.get("errors") != []:
+        return ["Debian patch closure has not passed"] + actual.get("errors", [])
+    recorded = read_json(root / "security/evidence/debian-patch-plan-verification.json")
+    errors = fresh(recorded.get("observedAt"), "Debian patch closure", now)
+    for key in ("schema", "status", "errors", "images", "inputs", "patchesApplied", "runtimeValidated", "buildApproved"):
+        if actual.get(key) != recorded.get(key):
+            errors.append("Retained Debian closure proof differs from independent verification: " + key)
+    if "validate_script_reviews" not in namespace:
+        return errors + ["Debian patch verifier does not implement maintainer-script evidence checks"]
+    errors += namespace["validate_script_reviews"](root, images)
+    errors += namespace["validate_patch_authentication"](root, images)
+    for name in ("debian-maintainer-script-review.json", "debian-new-scripts-review.json", "debian-signature-reverification.json"):
+        review = read_json(root / "security/evidence" / name)
+        errors += fresh(review.get("observedAt", review.get("reviewedAt")), name, now)
+    return errors
+
+def validate_reviewed_frontend_lock(root, snapshot, now):
+    """Recompute graph equivalence using only the snapshotted authored verifier."""
+    rel = "security/tools/verify_frontend_lock.py"
+    path = checked_path(root, rel)
+    data = path.read_bytes()
+    if reviewed_hash(rel, data) != snapshot.get("files", {}).get(rel):
+        return ["Frontend graph verifier differs from its reviewed hash"]
+    namespace = {"__name__": "_reviewed_frontend_lock", "__file__": str(path)}
+    exec(compile(data, str(path), "exec"), namespace)
+    actual = namespace["verify"](root)
+    if actual.get("status") != "pass" or actual.get("errors") != []:
+        return ["Frontend lock graph equivalence has not passed"] + actual.get("errors", [])
+    recorded = read_json(root / "security/evidence/frontend-lock-verification.json")
+    errors = fresh(recorded.get("observedAt"), "Frontend graph proof", now)
+    if recorded.get("schema") != 1 or recorded.get("installationValidated") is not False or recorded.get("buildApproved") is not False:
+        errors.append("Frontend graph proof must remain static and must not authorize execution")
+    if any(recorded.get(key) != actual.get(key) for key in ("status", "errors", "counts", "inputs")):
+        errors.append("Retained frontend graph proof disagrees with independent verification")
+    configuration = read_json(root / "frontend/pnpm-workspace.yaml")
+    if configuration != {"autoInstallPeers": False, "ignoreScripts": True, "ignorePnpmfile": True,
+                          "shellEmulator": False, "nodeLinker": "isolated", "virtualStoreType": "project"}:
+        errors.append("Frontend package-manager configuration differs from the confined reviewed settings")
+    return errors
 
 def positive_integer(value):
     if type(value) is int and value > 0:
@@ -389,17 +542,58 @@ def validate_dockerfiles(root, report):
                 return key
         return None
     expected_stages = {
-        "frontend": [("node", "dependencies"), ("node", "runtime")],
-        "backend": [("uv", "uv"), ("python", "dependencies"), ("python", "runtime")],
+        "frontend": [("node", "os-patched"), ("os-patched", "dependencies"), ("os-patched", "runtime")],
+        "backend": [("uv", "uv"), ("python", "os-patched"), ("os-patched", "dependencies"), ("os-patched", "runtime")],
     }
     local_sources = {
-        "frontend": {"package.json", "package-lock.json", "tsconfig.json", "index.html", "vite.config.ts", "src"},
+        "frontend": {"package.json", "package-lock.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json", "index.html", "vite.config.ts", "src"},
         "backend": {"pyproject.toml", "uv.lock", "main.py", "server", "tests"},
     }
     installs = {
-        "frontend": "RUN npm ci --ignore-scripts --no-audit --no-fund",
+        "frontend": PNPM_INSTALL,
         "backend": "RUN uv sync --locked --no-build --no-dev",
     }
+    guard = 'RUN test "$SECURITY_REVIEW" = "review-cleared"'
+    approval = ["ARG SECURITY_REVIEW", guard]
+    patch_commands = {}
+    patch_downloads = {}
+    for name, suite in (("frontend", "bookworm"), ("backend", "trixie")):
+        plan = read_json(root / "security/evidence" / (suite + "-patch-controls.json"))
+        packages = plan["packages"]
+        patch_downloads[name] = ["ADD --checksum=sha256:" + p["index"]["SHA256"] + " " + p["url"] + " /tmp/os-patches/" + p["control"]["Package"] + ".deb" for p in packages]
+        transaction = "RUN --network=none export DEBIAN_FRONTEND=noninteractive && dpkg --unpack "
+        transaction += " ".join("/tmp/os-patches/" + p["control"]["Package"] + ".deb" for p in packages)
+        transaction += ' && dpkg --configure --pending && test -z "$(dpkg --audit)"'
+        for package in packages:
+            transaction += ' && test "$(dpkg-query -W -f=\'${Version}\' ' + package["control"]["Package"] + ')" = \'' + package["control"]["Version"] + "'"
+        patch_commands[name] = transaction + " && rm -rf /tmp/os-patches"
+    expected_recipe = {
+        "frontend": {
+            "dependencies": approval + [REMOVE_INHERITED_INSTALLERS, PNPM_ADD, PNPM_UNPACK,
+                "ENV HOME=/tmp XDG_CACHE_HOME=/tmp/cache XDG_DATA_HOME=/tmp/data", "WORKDIR /app",
+                "RUN chown 10001:10001 /app",
+                "COPY --chown=10001:10001 package.json pnpm-lock.yaml pnpm-workspace.yaml ./",
+                "USER 10001:10001", PNPM_INSTALL],
+            "runtime": approval + [REMOVE_INHERITED_INSTALLERS, "ENV HOME=/tmp", "WORKDIR /app",
+                "COPY --from=dependencies /app/node_modules ./node_modules",
+                "COPY package.json package-lock.json tsconfig.json index.html vite.config.ts ./", "COPY src/ ./src/",
+                "USER 10001:10001", "EXPOSE 5173", 'ENTRYPOINT ["node"]',
+                'CMD ["node_modules/vite/bin/vite.js", "--host", "0.0.0.0", "--configLoader", "native"]'],
+        },
+        "backend": {
+            "uv": [],
+            "dependencies": approval + ["COPY --from=uv /uv /usr/local/bin/uv",
+                "ENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_CACHE_DIR=/tmp/uv-cache UV_PYTHON_DOWNLOADS=never PYTHONDONTWRITEBYTECODE=1 HOME=/tmp",
+                "WORKDIR /app", "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv",
+                "COPY --chown=10001:10001 pyproject.toml uv.lock ./", "USER 10001:10001", installs["backend"]],
+            "runtime": ["ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 FLASK_DEBUG=0 HOME=/tmp", "WORKDIR /app",
+                "COPY --from=dependencies /opt/venv /opt/venv", "COPY main.py ./", "COPY server/ ./server/", "COPY tests/ ./tests/",
+                "USER 10001:10001", "EXPOSE 8080",
+                'CMD ["/opt/venv/bin/flask", "--app", "main", "run", "--reload", "--no-debugger", "--without-threads", "--host", "0.0.0.0", "--port", "8080"]'],
+        },
+    }
+    for name in ("frontend", "backend"):
+        expected_recipe[name]["os-patched"] = ["ENV LANG=C.UTF-8 LC_ALL=C.UTF-8"] + approval + patch_downloads[name] + [patch_commands[name]]
     for name in ("frontend", "backend"):
         text = (root / name / "Dockerfile").read_text(encoding="utf-8-sig")
         text = text.replace("\\\n", " ")
@@ -413,7 +607,7 @@ def validate_dockerfiles(root, report):
                 if not match:
                     errors.append(name + ": unreviewed FROM syntax")
                     continue
-                image = identify(match.group(1))
+                image = match.group(1) if match.group(1) in aliases else identify(match.group(1))
                 stage = match.group(2)
                 if image is None:
                     errors.append(name + ": unpinned, unreviewed, or wrong-repository FROM")
@@ -427,7 +621,8 @@ def validate_dockerfiles(root, report):
                 errors.append(name + ": unexpected instruction before reviewed FROM")
                 continue
             stage_lines[stage].append(line)
-            if instruction in {"ADD", "SHELL", "ONBUILD"}:
+            allowed_add = (name == "frontend" and stage == "dependencies" and line == PNPM_ADD) or (stage == "os-patched" and line in patch_downloads[name])
+            if instruction in {"SHELL", "ONBUILD"} or (instruction == "ADD" and not allowed_add):
                 errors.append(name + ": unreviewed Dockerfile instruction: " + instruction)
             if instruction == "COPY":
                 parts = shlex.split(line)
@@ -447,10 +642,26 @@ def validate_dockerfiles(root, report):
                         errors.append(name + ": broad or unreviewed local COPY source")
         if stages != expected_stages[name]:
             errors.append(name + ": build stages differ from reviewed images")
+        # Exact logical instructions reject later overrides, extra environment,
+        # hidden installation commands and COPY expansion. Whitespace inside
+        # quoted values remains significant; only ENV continuation indentation
+        # is normalized for the reviewed unquoted environment assignments.
+        canonical = {alias: [" ".join(line.split()) if line.startswith(("ENV ", "RUN --network=none ")) else line for line in instructions]
+                     for alias, instructions in stage_lines.items()}
+        if canonical != expected_recipe[name]:
+            errors.append(name + ": Dockerfile instructions differ from the complete reviewed recipe")
         dependency_lines = stage_lines.get("dependencies", [])
-        guard = 'RUN test "$SECURITY_REVIEW" = "review-cleared"'
+        expected_runs = {
+            "frontend": {"dependencies": [guard, REMOVE_INHERITED_INSTALLERS, PNPM_UNPACK, "RUN chown 10001:10001 /app", PNPM_INSTALL],
+                         "runtime": [guard, REMOVE_INHERITED_INSTALLERS]},
+            "backend": {"uv": [], "dependencies": [guard, "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv", installs["backend"]], "runtime": []},
+        }
+        expected_runs[name]["os-patched"] = [guard, patch_commands[name]]
         for alias, instructions in stage_lines.items():
             runs = [line for line in instructions if line.split(None, 1)[0].upper() == "RUN"]
+            normalized_runs = [" ".join(line.split()) if line.startswith("RUN --network=none ") else line for line in runs]
+            if normalized_runs != expected_runs[name].get(alias):
+                errors.append(name + ": executable instructions differ from the reviewed recipe in stage " + alias)
             if not runs:
                 continue
             if runs[0] != guard:
@@ -459,8 +670,18 @@ def validate_dockerfiles(root, report):
                 errors.append(name + ": approval argument is missing or occurs after the guard in stage " + alias)
         if dependency_lines.count(installs[name]) != 1:
             errors.append(name + ": exact scripts-disabled/locked-wheel install command is required")
+        if name == "frontend":
+            if dependency_lines.count(PNPM_ADD) != 1 or (PNPM_ADD in dependency_lines and PNPM_UNPACK in dependency_lines and dependency_lines.index(PNPM_ADD) > dependency_lines.index(PNPM_UNPACK)):
+                errors.append("frontend: exact checksum-pinned installer download must precede extraction")
+            if "COPY --chown=10001:10001 package.json pnpm-lock.yaml pnpm-workspace.yaml ./" not in dependency_lines:
+                errors.append("frontend: exact reviewed pnpm inputs must be copied")
+            runtime = stage_lines.get("runtime", [])
+            if any(line.startswith("COPY --from=") and line != "COPY --from=dependencies /app/node_modules ./node_modules" for line in runtime):
+                errors.append("frontend: runtime may only inherit the application node_modules from the dependency stage")
+            if 'ENTRYPOINT ["node"]' not in runtime:
+                errors.append("frontend: direct Node entrypoint is required")
         for line in lines:
-            if re.search(r"\bnpm\s+(?:ci|install)\b|\buv\s+(?:sync|pip)\b", line) and line != installs[name]:
+            if re.search(r"\bnpm\s+(?:ci|install)\b|\buv\s+(?:sync|pip)\b|\bpnpm(?:\.mjs)?\s+(?:install|add)\b", line) and line != installs[name]:
                 errors.append(name + ": unreviewed dependency installation command")
         if installs[name] in dependency_lines:
             prior = dependency_lines[:dependency_lines.index(installs[name])]
@@ -530,7 +751,9 @@ def validate_compose(config, root):
             errors.append(name + ": invalid CPU limit")
         if s.get("networks", {}) != {"local": None}:
             errors.append(name + ": unexpected network attachment")
-        expected_env = {"BACKEND_URL": "http://backend:8080"} if name == "frontend" else {}
+        expected_env = {"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
+        if name == "frontend":
+            expected_env["BACKEND_URL"] = "http://backend:8080"
         if s.get("environment", {}) != expected_env:
             errors.append(name + ": unexpected runtime environment")
         if s.get("logging") != {"driver": "json-file", "options": {"max-size": "5m", "max-file": "2"}}:
@@ -604,12 +827,23 @@ def evaluate(root, snapshot, dependencies, images, config, now=None):
     errors = validate_snapshot(root, snapshot, now)
     if not errors:
         errors += validate_reviewed_image_metadata(root, images, snapshot)
+        errors += validate_reviewed_frontend_lock(root, snapshot, now)
+        errors += validate_reviewed_patch_plan(root, images, snapshot, now)
     errors += validate_dependencies(root, dependencies, now)
     errors += validate_images(images, now)
+    errors += validate_residual_advisories(root, images, now)
+    errors += validate_installer(read_json(root / "security/evidence/reviewed-installer.json"), now)
     errors += validate_evidence_references(root, images, snapshot)
     errors += validate_dockerfiles(root, images)
     errors += validate_compose(config, root)
     return errors
+
+def preflight_result(errors):
+    errors = list(dict.fromkeys(errors))
+    return {"status": "blocked", "staticReviewPass": not errors, "buildExecuted": False,
+            "buildApprovalGranted": False, "staticReviewBlockers": errors,
+            "blockers": errors + [EXECUTION_BLOCKER],
+            "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."}
 
 def main():
     errors = []
@@ -617,11 +851,14 @@ def main():
         snapshot = read_json(ROOT / "security/evidence/reviewed-inputs.json")
         dependencies = read_json(ROOT / "security/evidence/dependency-audit.json")
         images = read_json(ROOT / "security/evidence/reviewed-images.json")
+        installer = read_json(ROOT / "security/evidence/reviewed-installer.json")
         now = dt.datetime.now(dt.timezone.utc)
         snapshot_errors = validate_snapshot(ROOT, snapshot, now)
         errors += snapshot_errors
         errors += validate_dependencies(ROOT, dependencies, now)
         errors += validate_images(images, now)
+        errors += validate_residual_advisories(ROOT, images, now)
+        errors += validate_installer(installer, now)
         errors += validate_evidence_references(ROOT, images, snapshot)
         errors += validate_dockerfiles(ROOT, images)
         # Never render changed Compose: include/extends/env_file can read outside it.
@@ -629,17 +866,16 @@ def main():
             errors.append("Compose rendering skipped because reviewed input hashes failed")
         else:
             errors += validate_reviewed_image_metadata(ROOT, images, snapshot)
+            errors += validate_reviewed_frontend_lock(ROOT, snapshot, now)
+            errors += validate_reviewed_patch_plan(ROOT, images, snapshot, now)
             # Blocked image approval does not prevent reading the unchanged reviewed config.
             errors += validate_compose(compose_config(ROOT), ROOT)
         # Detect input changes that occurred during config inspection.
         errors += validate_snapshot(ROOT, snapshot, now)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError, subprocess.SubprocessError) as exc:
         errors.append("Preflight could not establish safety: " + str(exc))
-    errors = list(dict.fromkeys(errors))
-    print(json.dumps({"status": "blocked" if errors else "pass", "buildExecuted": False,
-                      "buildApprovalGranted": False, "blockers": errors,
-                      "note": "This static check never builds, starts containers, or grants approval."}, indent=2))
-    return 1 if errors else 0
+    print(json.dumps(preflight_result(errors), indent=2))
+    return 1
 
 if __name__ == "__main__":
     sys.exit(main())
