@@ -13,14 +13,14 @@ The audited application inputs remain identical to commit `8c4eb3b768138125edbec
 | Downloaded bytes | 218,611,296 |
 | Additional npm versions identified in bundled manifests/source labels | 105 |
 | OSV and npm advisory responses | No matches for the queried application and detected embedded versions |
-| Unsafe archive members or duplicate member paths | None found |
+| Unsafe archive members or duplicate member paths, including normalized aliases | None found |
 | npm installation hooks or implicit root binding.gyp installers | None found |
-| Python automatic startup hooks | No .pth, sitecustomize.py or usercustomize.py found |
-| Wheel RECORD checks | Referenced paths, available content hashes and sizes passed |
+| Python automatic startup hooks | No .pth or sitecustomize/usercustomize source, bytecode, native-module or package hooks found |
+| Wheel RECORD checks | Exactly one complete RECORD per wheel; payload hashes, sizes, member coverage and narrowly scoped signature exceptions passed |
 | Input changes during this check | None |
-| Audit-boundary regression tests | Five passed |
+| Audit-boundary regression tests | 12 passed |
 
-The downloads were made by a local standard-library Python checker. Each complete raw archive was checked against the reviewed lock before any tar or ZIP parsing. Archive contents were inspected in memory; they were never extracted, imported, installed or executed. The test suite uses synthetic inert archives to check unsafe paths, links, duplicate names, startup hooks, unapproved origins and checksum rejection.
+The downloads were made by a local standard-library Python checker. The follow-up audit rechecked all cached archive bytes under the stricter checker and refreshed registry metadata and advisory queries. Each complete raw archive was checked against the reviewed lock before any tar or ZIP parsing. Archive contents were inspected in memory; they were never extracted, imported, installed or executed. The test suite uses synthetic inert archives to check unsafe paths, links, duplicate path aliases, incomplete wheel records, startup hooks, unapproved origins and checksum rejection. The preflight separately compares report identities and artifact coverage against the actual lockfiles and rejects missing or substituted advisory queries.
 
 Flask's declared `flask = flask.cli:main` console command and Jinja's `babel.extractors` registration were manually reviewed and explicitly allowed. They are entry points invoked by their consumers, not automatic Python startup hooks. DefinitelyTyped packages use their own top-level archive directory names, which the checker accepts only when the root package manifest has the exact locked identity. The optional macOS fsevents package has no installation script in the actual checked archive despite its lock metadata flag.
 

@@ -13,6 +13,9 @@ USER 10001:10001
 RUN npm ci --ignore-scripts --no-audit --no-fund
 
 FROM node:24.24.0-bookworm-slim@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96 AS runtime
+# This stage can be scheduled independently of the dependency stage.
+ARG SECURITY_REVIEW
+RUN test "$SECURITY_REVIEW" = "review-cleared"
 # The running dev server does not need package managers.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 ENV HOME=/tmp

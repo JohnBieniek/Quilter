@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections import Counter
 import hashlib
 import json
 import os
@@ -25,7 +26,14 @@ REQUIRED_INPUTS = {
     "frontend/package.json", "frontend/package-lock.json",
     "frontend/vite.config.ts", "security/empty.env", "security/preflight.py",
     "security/tools/audit_dependencies.py", "security/tools/test_preflight.py",
+    "security/tools/test_audit_dependencies.py", "security/tools/verify_image_metadata.py",
+    "security/tools/test_verify_image_metadata.py",
     "security/evidence/dependency-audit.json", "security/evidence/reviewed-images.json",
+}
+REQUIRED_INPUTS |= {
+    "security/evidence/" + name + suffix
+    for name in ("node", "python", "uv")
+    for suffix in ("-index.json", "-amd64-manifest.json", "-amd64-config.json", "-amd64-verified-inventory.json")
 }
 
 def normalized_hash(data: bytes) -> str:
@@ -33,6 +41,13 @@ def normalized_hash(data: bytes) -> str:
 
 def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def reviewed_hash(rel, data):
+    # Signed metadata and extracted binary-evidence members must keep exact bytes.
+    raw_suffixes = ("-InRelease", "-dpkg-status.txt", "-amd64-manifest.json", "-amd64-config.json", "-index.json")
+    if rel.startswith("security/evidence/") and rel.endswith(raw_suffixes):
+        return hashlib.sha256(data).hexdigest()
+    return normalized_hash(data)
 
 def read_json(path: Path):
     # Strict duplicate-key rejection avoids a reviewer/parser disagreement.
@@ -95,7 +110,7 @@ def validate_snapshot(root, snapshot, now):
                 errors.append("Invalid reviewed hash: " + rel)
             elif not path.is_file():
                 errors.append("Reviewed input is missing: " + rel)
-            elif normalized_hash(path.read_bytes()) != expected:
+            elif reviewed_hash(rel, path.read_bytes()) != expected:
                 errors.append("Reviewed input changed: " + rel)
         except (OSError, ValueError) as exc:
             errors.append(str(exc))
@@ -175,6 +190,103 @@ def validate_dependencies(root, report, now):
     }
     if summary != actual:
         errors.append("Dependency report counts disagree with its inventory")
+    errors += validate_dependency_coverage(root, report)
+    return errors
+
+def validate_dependency_coverage(root, report):
+    """Compare every recorded identity, artifact and advisory query to its source."""
+    errors = []
+    try:
+        lock = read_json(root / "frontend/package-lock.json")
+        if lock.get("lockfileVersion") != 3 or not isinstance(lock.get("packages"), dict):
+            raise ValueError("Unsupported npm lock inventory")
+        expected_npm = {}
+        for location, package in lock["packages"].items():
+            if not location:
+                continue
+            if "node_modules/" not in location or package.get("link"):
+                raise ValueError("Unreviewed npm lock location")
+            name, version = location.rsplit("node_modules/", 1)[-1], package["version"]
+            identity = (name, version)
+            details = (package["resolved"], package["integrity"], package.get("hasInstallScript", False))
+            if not details[0].startswith("https://registry.npmjs.org/") or not details[1].startswith("sha512-"):
+                raise ValueError("Unreviewed npm artifact source or integrity")
+            if identity in expected_npm:
+                if expected_npm[identity]["details"] != details:
+                    raise ValueError("Inconsistent duplicate npm lock identity")
+                expected_npm[identity]["locations"].append(location)
+            else:
+                expected_npm[identity] = {"details": details, "locations": [location]}
+        expected_npm_records = Counter(
+            (name, version, *record["details"], tuple(sorted(record["locations"])))
+            for (name, version), record in expected_npm.items())
+        actual_npm_records = Counter(
+            (p["name"], p["version"], p["url"], p["integrity"], p["lock_has_install_script"],
+             tuple(sorted(p["lock_locations"]))) for p in report["npm"])
+        if not expected_npm_records or actual_npm_records != expected_npm_records:
+            errors.append("npm audit coverage differs from the complete lock inventory")
+
+        # This is intentionally a restricted parser for the reviewed lock format.
+        # Unsupported syntax blocks the gate instead of installing a TOML parser.
+        expected_python = Counter()
+        text = (root / "backend/uv.lock").read_text(encoding="utf-8-sig")
+        for block in text.split("[[package]]")[1:]:
+            fields = {}
+            for field in ("name", "version", "source"):
+                matches = re.findall(r"^" + field + r" = (.+)$", block, re.M)
+                if len(matches) != 1:
+                    raise ValueError("Unsupported Python lock identity")
+                fields[field] = matches[0]
+            name, version = json.loads(fields["name"]), json.loads(fields["version"])
+            if fields["source"] == '{ virtual = "." }':
+                continue
+            if fields["source"] != '{ registry = "https://pypi.org/simple" }':
+                raise ValueError("Unreviewed Python package source")
+            pattern = r'\{ url = "([^"]+)", hash = "sha256:([a-f0-9]{64})", size = ([1-9][0-9]*), upload-time = "[^"]+" \}'
+            artifacts = [(url, checksum, int(size)) for url, checksum, size in re.findall(pattern, block)]
+            if not artifacts or len(artifacts) != block.count("{ url ="):
+                raise ValueError("Incomplete or unsupported Python artifact inventory")
+            if any(not url.startswith("https://files.pythonhosted.org/") for url, _, _ in artifacts):
+                raise ValueError("Unreviewed Python artifact host")
+            expected_python[(name, version, tuple(sorted(artifacts)))] += 1
+        actual_python = Counter(
+            (p["name"], p["version"], tuple(sorted((a["url"], a["sha256"], a["size"])
+                                                for a in p["artifacts"])))
+            for p in report["python"])
+        if not expected_python or actual_python != expected_python:
+            errors.append("Python audit coverage differs from the complete lock artifact inventory")
+
+        known = set(expected_npm)
+        embedded = {}
+        for package in report["npm"]:
+            archive = package["archive"]
+            for component in archive.get("embedded_manifests", []) + archive.get("embedded_source_labels", []):
+                identity = (component["name"], component["version"])
+                if identity not in known:
+                    embedded.setdefault(identity, []).append((package["name"], component.get("source", component.get("path"))))
+        expected_embedded = Counter((name, version, tuple(sorted(evidence)))
+                                    for (name, version), evidence in embedded.items())
+        actual_embedded = Counter(
+            (p["name"], p["version"], tuple(sorted((e["container_package"], e["path"]) for e in p["evidence"])))
+            for p in report.get("embedded_npm_components", []))
+        if actual_embedded != expected_embedded:
+            errors.append("Embedded npm advisory inventory differs from archive inspection")
+
+        expected_queries = Counter(("npm", name, version) for name, version in expected_npm)
+        expected_queries.update(("npm", name, version) for name, version in embedded)
+        expected_queries.update(("PyPI", name, version) for name, version, _ in expected_python)
+        actual_queries = Counter()
+        for record in report["advisories"]["osv"]:
+            query = record["query"]
+            if set(query) != {"package", "version"} or set(query["package"]) != {"name", "ecosystem"}:
+                raise ValueError("Unsupported OSV query identity")
+            actual_queries[(query["package"]["ecosystem"], query["package"]["name"], query["version"])] += 1
+            if record.get("result") not in ({}, {"vulns": []}):
+                errors.append("OSV response is missing, incomplete, or contains findings")
+        if actual_queries != expected_queries:
+            errors.append("OSV query identities differ from the full dependency inventory")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        errors.append("Dependency coverage could not be established: " + str(exc))
     return errors
 
 def validate_images(report, now):
@@ -194,6 +306,8 @@ def validate_images(report, now):
             errors.append(name + ": wrong image platform")
         if image.get("manifestAndConfigInspected") is not True or image.get("layerIntegrityVerified") is not True:
             errors.append(name + ": manifest/config/layers have not all been verified")
+        if not isinstance(image.get("evidence"), list) or not image["evidence"]:
+            errors.append(name + ": image evidence inventory is missing")
         digest = image.get("manifestDigest", "")
         if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest) or not image.get("immutableReference", "").endswith("@" + digest):
             errors.append(name + ": image reference is not pinned to its reviewed digest")
@@ -236,6 +350,17 @@ def validate_evidence_references(root, report, snapshot):
                 visit(child)
     visit(report)
     return errors
+
+def validate_reviewed_image_metadata(root, report, snapshot):
+    """Execute only the exact reviewed helper bytes after snapshot validation."""
+    rel = "security/tools/verify_image_metadata.py"
+    path = checked_path(root, rel)
+    data = path.read_bytes()
+    if reviewed_hash(rel, data) != snapshot.get("files", {}).get(rel):
+        return ["Image metadata verifier differs from its reviewed hash"]
+    namespace = {"__name__": "_reviewed_image_metadata", "__file__": str(path)}
+    exec(compile(data, str(path), "exec"), namespace)
+    return namespace["validate_image_metadata"](root, report)
 
 def positive_integer(value):
     if type(value) is int and value > 0:
@@ -302,8 +427,8 @@ def validate_dockerfiles(root, report):
                 errors.append(name + ": unexpected instruction before reviewed FROM")
                 continue
             stage_lines[stage].append(line)
-            if instruction == "ADD":
-                errors.append(name + ": ADD is not permitted")
+            if instruction in {"ADD", "SHELL", "ONBUILD"}:
+                errors.append(name + ": unreviewed Dockerfile instruction: " + instruction)
             if instruction == "COPY":
                 parts = shlex.split(line)
                 source_stage = None
@@ -323,12 +448,15 @@ def validate_dockerfiles(root, report):
         if stages != expected_stages[name]:
             errors.append(name + ": build stages differ from reviewed images")
         dependency_lines = stage_lines.get("dependencies", [])
-        run_lines = [line for line in dependency_lines if line.startswith("RUN ")]
         guard = 'RUN test "$SECURITY_REVIEW" = "review-cleared"'
-        if not run_lines or run_lines[0] != guard:
-            errors.append(name + ": approval guard must precede every dependency-stage RUN")
-        if "ARG SECURITY_REVIEW" not in dependency_lines or (guard in dependency_lines and dependency_lines.index("ARG SECURITY_REVIEW") > dependency_lines.index(guard)):
-            errors.append(name + ": approval argument is missing or occurs after the guard")
+        for alias, instructions in stage_lines.items():
+            runs = [line for line in instructions if line.split(None, 1)[0].upper() == "RUN"]
+            if not runs:
+                continue
+            if runs[0] != guard:
+                errors.append(name + ": approval guard must precede every RUN in stage " + alias)
+            if "ARG SECURITY_REVIEW" not in instructions or (guard in instructions and instructions.index("ARG SECURITY_REVIEW") > instructions.index(guard)):
+                errors.append(name + ": approval argument is missing or occurs after the guard in stage " + alias)
         if dependency_lines.count(installs[name]) != 1:
             errors.append(name + ": exact scripts-disabled/locked-wheel install command is required")
         for line in lines:
@@ -349,6 +477,10 @@ def same_path(actual, expected):
 
 def validate_compose(config, root):
     errors = []
+    if set(config) - {"name", "services", "networks", "x-local-service", "x-reviewed-build"}:
+        errors.append("Unreviewed top-level Compose option")
+    if config.get("name", "quilter-local") != "quilter-local":
+        errors.append("Compose project identity changed")
     services = config.get("services", {})
     if set(services) != {"backend", "frontend"}:
         errors.append("Compose must contain only backend and frontend")
@@ -360,22 +492,28 @@ def validate_compose(config, root):
         errors.append("Compose network must be exclusively internal")
     if networks.get("local", {}).get("external") or networks.get("local", {}).get("driver_opts"):
         errors.append("External or customized network access is forbidden")
-    forbidden = (
-        "privileged", "cap_add", "devices", "device_cgroup_rules", "device_requests",
-        "volumes_from", "network_mode", "pid", "ipc", "uts", "userns_mode",
-        "extra_hosts", "group_add", "external_links", "links", "secrets", "configs",
-        "credential_spec", "develop", "use_api_socket", "post_start", "pre_stop",
-        "command", "entrypoint", "env_file", "image", "sysctls",
-    )
+    network = networks.get("local", {})
+    if set(network) - {"name", "internal", "ipam"} or network.get("ipam", {}) != {} or network.get("name", "quilter-local_local") != "quilter-local_local":
+        errors.append("Unreviewed local network configuration")
+    allowed_service = {
+        "build", "cap_drop", "cpus", "command", "depends_on", "entrypoint", "environment",
+        "init", "logging", "mem_limit", "memswap_limit", "networks", "pids_limit", "platform",
+        "ports", "read_only", "security_opt", "tmpfs", "user", "volumes",
+    }
     mounts = {
         "backend": {"backend/main.py": "/app/main.py", "backend/server": "/app/server"},
         "frontend": {"frontend/src": "/app/src", "frontend/index.html": "/app/index.html", "frontend/vite.config.ts": "/app/vite.config.ts"},
     }
     for name in ("backend", "frontend"):
         s = services.get(name, {})
-        for field in forbidden:
-            if s.get(field):
+        for field in sorted(set(s) - allowed_service):
+            errors.append(name + ": unreviewed Compose option: " + field)
+        for field in ("command", "entrypoint"):
+            if s.get(field) is not None:
                 errors.append(name + ": forbidden Compose override: " + field)
+        expected_dependencies = {"backend": {"condition": "service_started", "required": True}} if name == "frontend" else {}
+        if s.get("depends_on", {}) != expected_dependencies:
+            errors.append(name + ": unexpected service dependency configuration")
         if s.get("platform") != PLATFORM or str(s.get("user")) != "10001:10001":
             errors.append(name + ": must use the reviewed platform and non-root user")
         if s.get("read_only") is not True or s.get("init") is not True or set(s.get("cap_drop", [])) != {"ALL"}:
@@ -390,7 +528,7 @@ def validate_compose(config, root):
                 errors.append(name + ": CPU limit changed")
         except (ValueError, TypeError):
             errors.append(name + ": invalid CPU limit")
-        if set(s.get("networks", {})) != {"local"}:
+        if s.get("networks", {}) != {"local": None}:
             errors.append(name + ": unexpected network attachment")
         expected_env = {"BACKEND_URL": "http://backend:8080"} if name == "frontend" else {}
         if s.get("environment", {}) != expected_env:
@@ -405,6 +543,8 @@ def validate_compose(config, root):
         ports = s.get("ports", [])
         if len(ports) != 1 or ports[0].get("host_ip") != "127.0.0.1" or str(ports[0].get("published")) != str(port) or ports[0].get("target") != port or ports[0].get("protocol") != "tcp":
             errors.append(name + ": only the expected loopback port may be published")
+        if any(set(p) - {"host_ip", "published", "target", "protocol", "mode"} or p.get("mode", "ingress") != "ingress" for p in ports):
+            errors.append(name + ": unreviewed published-port option")
         build = s.get("build", {})
         if set(build) - {"context", "dockerfile", "args", "platforms"}:
             errors.append(name + ": unreviewed build option")
@@ -462,6 +602,8 @@ def compose_config(root):
 def evaluate(root, snapshot, dependencies, images, config, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     errors = validate_snapshot(root, snapshot, now)
+    if not errors:
+        errors += validate_reviewed_image_metadata(root, images, snapshot)
     errors += validate_dependencies(root, dependencies, now)
     errors += validate_images(images, now)
     errors += validate_evidence_references(root, images, snapshot)
@@ -486,6 +628,7 @@ def main():
         if snapshot_errors:
             errors.append("Compose rendering skipped because reviewed input hashes failed")
         else:
+            errors += validate_reviewed_image_metadata(ROOT, images, snapshot)
             # Blocked image approval does not prevent reading the unchanged reviewed config.
             errors += validate_compose(compose_config(ROOT), ROOT)
         # Detect input changes that occurred during config inspection.

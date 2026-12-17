@@ -109,9 +109,10 @@ def inspect_tar(raw, npm=False):
             total += entry.size
             if count > MAX_MEMBERS or total > MAX_EXPANDED:
                 raise ValueError("Archive exceeds review limits")
-            if entry.name in seen_paths:
+            canonical_path = str(PurePosixPath(entry.name))
+            if canonical_path in seen_paths:
                 findings.append("Duplicate archive member: " + entry.name)
-            seen_paths.add(entry.name)
+            seen_paths.add(canonical_path)
             if not safe_path(entry.name):
                 findings.append("Unsafe member path: " + entry.name)
             if not (entry.isfile() or entry.isdir()):
@@ -146,45 +147,102 @@ def inspect_wheel(raw, expected):
     findings = []
     entries = []
     metadata = []
+    records = []
     record_count = 0
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos = archive.infolist()
         if len(infos) > MAX_MEMBERS or sum(i.file_size for i in infos) > MAX_EXPANDED:
             raise ValueError("Wheel exceeds review limits")
-        names = set()
+        members = {}
         for info in infos:
             name = info.filename
-            if name in names:
+            canonical_path = str(PurePosixPath(name))
+            if canonical_path in members:
                 findings.append("Duplicate wheel path: " + name)
-            names.add(name)
+            members[canonical_path] = info
             if not safe_path(name):
                 findings.append("Unsafe wheel path: " + name)
-            if stat.S_ISLNK(info.external_attr >> 16):
-                findings.append("Wheel symlink: " + name)
-            if name.endswith(".pth") or PurePosixPath(name).name in ("sitecustomize.py", "usercustomize.py"):
+            file_type = stat.S_IFMT(info.external_attr >> 16)
+            if file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+                findings.append("Wheel non-file/directory member: " + name)
+            # Check target-platform suffixes, not only this audit host's suffixes.
+            # Sourceless bytecode and native extensions are importable too.
+            basename = PurePosixPath(name).name
+            startup_module = re.fullmatch(
+                r"(?:sitecustomize|usercustomize)(?:\.[^.]+)*\.(?:py|pyc|pyo|so|pyd)", basename
+            )
+            startup_package = (
+                any(part in ("sitecustomize", "usercustomize") for part in PurePosixPath(name).parts[:-1])
+                and re.fullmatch(r"__init__(?:\.[^.]+)*\.(?:py|pyc|pyo|so|pyd)", basename)
+            )
+            if name.endswith(".pth") or startup_module or startup_package:
                 findings.append("Python startup hook: " + name)
+            if info.is_dir():
+                continue
             if name.endswith(".dist-info/entry_points.txt"):
-                entries.append({"path": name, "text": archive.read(name).decode("utf-8")})
+                entries.append({"path": name, "text": archive.read(info).decode("utf-8")})
             if name.endswith(".dist-info/METADATA"):
-                msg = email.message_from_bytes(archive.read(name))
+                msg = email.message_from_bytes(archive.read(info))
                 metadata.append({"name": msg.get("Name"), "version": msg.get("Version")})
             if name.endswith(".dist-info/RECORD"):
-                for path, hash_value, size in csv.reader(io.StringIO(archive.read(name).decode("utf-8"))):
+                records.append(info)
+        if len(records) != 1:
+            findings.append("Wheel must contain exactly one RECORD")
+        else:
+            record = records[0]
+            record_path = str(PurePosixPath(record.filename))
+            signatures = {record_path + ".jws", record_path + ".p7s"}
+            recorded = set()
+            for row in csv.reader(io.StringIO(archive.read(record).decode("utf-8"))):
+                if len(row) != 3:
+                    findings.append("Malformed RECORD row")
+                    continue
+                path, hash_value, size = row
+                canonical_path = str(PurePosixPath(path))
+                if canonical_path in recorded:
+                    findings.append("Duplicate RECORD path: " + path)
+                recorded.add(canonical_path)
+                if not safe_path(path):
+                    findings.append("Unsafe RECORD path: " + path)
+                    continue
+                if canonical_path not in members:
+                    findings.append("RECORD references absent member: " + path)
+                    continue
+                info = members[canonical_path]
+                if info.is_dir():
+                    findings.append("RECORD references directory: " + path)
+                    continue
+                if canonical_path in signatures:
+                    findings.append("Signature file must not appear in RECORD: " + path)
+                    continue
+                if canonical_path == record_path:
+                    if hash_value or size:
+                        findings.append("RECORD self-entry must omit hash and size")
+                    else:
+                        record_count += 1
+                    continue
+                if not hash_value or not size:
+                    findings.append("RECORD missing hash or size: " + path)
+                    continue
+                if "=" not in hash_value:
+                    findings.append("Malformed RECORD hash: " + path)
+                    continue
+                alg, value = hash_value.split("=", 1)
+                if alg not in ("sha256", "sha384", "sha512"):
+                    findings.append("Unexpected RECORD hash: " + alg)
+                    continue
+                if not re.fullmatch(r"[0-9]+", size) or len(size) > 20:
+                    findings.append("Invalid RECORD size: " + path)
+                    continue
+                data = archive.read(info)
+                computed = base64.urlsafe_b64encode(hashlib.new(alg, data).digest()).decode().rstrip("=")
+                if computed != value or int(size) != len(data):
+                    findings.append("RECORD integrity mismatch: " + path)
+                else:
                     record_count += 1
-                    if not safe_path(path):
-                        findings.append("Unsafe RECORD path: " + path)
-                    if path not in names and path not in archive.namelist():
-                        findings.append("RECORD references absent member: " + path)
-                        continue
-                    if hash_value:
-                        alg, value = hash_value.split("=", 1)
-                        if alg not in ("sha256", "sha384", "sha512"):
-                            findings.append("Unexpected RECORD hash: " + alg)
-                            continue
-                        data = archive.read(path)
-                        computed = base64.urlsafe_b64encode(hashlib.new(alg, data).digest()).decode().rstrip("=")
-                        if computed != value.rstrip("=") or (size and int(size) != len(data)):
-                            findings.append("RECORD integrity mismatch: " + path)
+            for path, info in members.items():
+                if not info.is_dir() and path not in signatures and path not in recorded:
+                    findings.append("Wheel member absent from RECORD: " + info.filename)
         canonical = lambda s: re.sub(r"[-_.]+", "-", s).lower()
         if len(metadata) != 1 or canonical(metadata[0]["name"]) != canonical(expected["name"]) or metadata[0]["version"] != expected["version"]:
             findings.append("Wheel package identity mismatch")

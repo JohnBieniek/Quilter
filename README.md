@@ -14,6 +14,8 @@ python -I -B security/preflight.py
 
 This only checks local evidence, file hashes, and rendered Docker Compose configuration. It never installs, imports the application, builds, starts containers, or grants build approval. A blocked result and non-success exit are expected until the documented findings are resolved.
 
+The current task authorizes static verification and a local commit only. **Do not build or run the application, even if a future static check passes.** The [verification record](security/VERIFICATION.md) separates passing checks from the unresolved safety decision.
+
 The dependency audit tool in `security/tools/` downloads package archives into ignored quarantine, verifies their hashes before inspecting archive metadata, and queries advisory services. It does not install or run those packages. See [dependency evidence and limitations](security/DEPENDENCY-AUDIT.md).
 
 ## Intended local workflow after the gate clears

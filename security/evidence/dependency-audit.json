@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_utc": "2026-12-16T23:57:19.631417+00:00",
+  "generated_utc": "2026-12-17T03:21:21.027982+00:00",
   "audited_commit": "8c4eb3b768138125edbec9b94339a2296cd29353",
   "method": "standard-library static review; hashes verified before archive parsing; no extraction, install, build, or package execution",
   "inputs": {
@@ -11935,8 +11935,8 @@
     "status": "pass"
   },
   "input_drift": [],
-  "completed_utc": "2026-12-16T23:57:29.265105+00:00",
-  "audit_tool_sha256": "4674da3bef976a03993d5fc8de401c413eab3589835f5b4cdde7331ff4d19ffd",
+  "completed_utc": "2026-12-17T03:21:32.416432+00:00",
+  "audit_tool_sha256": "735640ca6c1458c51dc59d32c5d1e8f0dd2f561284dcfadd755c7bc7cb917328",
   "status": "pass",
   "summary": {
     "npm_lock_locations": 134,

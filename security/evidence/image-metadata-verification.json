@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-17T03:24:17.610235+00:00",
+  "status": "pass",
+  "method": "Re-fetched the pinned manifests and their config blobs from official registry HTTPS APIs, verified SHA-256 and descriptor sizes before saving exact response bytes, then ran the offline metadata verifier. Existing index digests and platform selections were independently checked.",
+  "images": {
+    "node": {
+      "indexSha256": "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8",
+      "manifestSha256": "sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96",
+      "manifestSize": 1929,
+      "configSha256": "sha256:171871cd5a058e209fa2aa446dd48b41e2eeb0f86e81b9f5b2b1d22c65192670",
+      "configSize": 6715,
+      "layerDescriptorCount": 5,
+      "metadataSource": "https://registry-1.docker.io/v2/library/node"
+    },
+    "python": {
+      "indexSha256": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+      "manifestSha256": "sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+      "manifestSize": 1746,
+      "configSha256": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
+      "configSize": 5664,
+      "layerDescriptorCount": 4,
+      "metadataSource": "https://registry-1.docker.io/v2/library/python"
+    },
+    "uv": {
+      "indexSha256": "sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9",
+      "manifestSha256": "sha256:8a8ced7a249d54afdfd379333702f195b60da67fed5c8889770fb02202ac6919",
+      "manifestSize": 669,
+      "configSha256": "sha256:f48a08eab350095380b0ed69241186000004432c8f11b1c8b72f0032e68533a8",
+      "configSize": 1297,
+      "layerDescriptorCount": 2,
+      "metadataSource": "https://ghcr.io/v2/astral-sh/uv"
+    }
+  },
+  "offlineVerifier": "security/tools/verify_image_metadata.py",
+  "mutationTests": {
+    "file": "security/tools/test_verify_image_metadata.py",
+    "passed": 7
+  },
+  "buildExecuted": false,
+  "imageExecuted": false,
+  "layerDownloadPerformed": false,
+  "buildApproved": false,
+  "limitations": [
+    "This record verifies retained image metadata bytes and consistency with earlier layer inventories; layers and native binaries were not downloaded or re-audited in this verification.",
+    "The selected Node/Python OS and npm installer findings remain unresolved. Metadata integrity does not establish that the images are safe to execute or authorize a build."
+  ],
+  "onBuildInstructionsAbsent": true
+}

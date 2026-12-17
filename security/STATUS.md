@@ -16,6 +16,14 @@ These are actual findings in the selected image contents, not assumptions based 
 
 Exact versions, image digests, primary sources, and evidence paths are in [reviewed-images.json](evidence/reviewed-images.json). `buildApproved` remains false. Image pins in the Dockerfiles identify inspected candidates; they do not mean those images are approved.
 
+## Continued static review
+
+The follow-up review found weaknesses in the checking tools themselves. Rendered Compose options now require explicit allowlists, and dependency evidence must cover the actual lockfile identities, artifact hashes, locations, and advisory queries. Removing inventory rows and adjusting their totals cannot make an incomplete report pass. Wheel inspection requires complete RECORD coverage with verified hashes and sizes, rejects duplicate path aliases, and catches importable startup hooks beyond plain Python source files.
+
+The frontend runtime stage now has its own accident guard before its first instruction that runs a command; build stages can be scheduled independently. This was checked statically, without asking Docker to build anything. A guard still executes inside a base image and is not a hostile-code sandbox.
+
+The saved image manifests and configs had been reformatted, so their bytes did not reproduce the registry hashes. They have been fetched again from the official registries at the same immutable digests, verified before saving, and protected against line-ending conversion. The offline metadata verifier checks the index-to-manifest-to-config hash chain, descriptor sizes, platform/version, and recorded layer inventory consistency. It does not re-prove the earlier layer inspection or inspect native binary behavior. The [verification record](VERIFICATION.md) gives the completed checks and remaining limits. Passing helper tests do not clear the OS or npm findings. This task does not authorize any build or application execution.
+
 ## Changes prepared
 
 | Original recommendation | Implementation and verification |
@@ -44,11 +52,11 @@ Larger multipart files may spool into the backend's bounded `/tmp` tmpfs. The ap
 
 ## How this can be cleared
 
-Resolve the three findings with verifiable artifacts and a reviewed installation plan, update the immutable pins and image evidence, refresh dependency/advisory checks, and review the complete resulting diff. Recreate `evidence/reviewed-inputs.json` from the reviewed files, with LF-normalized SHA-256 hashes; do not merely change a status flag or regenerate hashes to conceal an unreviewed change. Evidence must be current, complete, and internally consistent before the preflight can pass.
+Resolve the three findings with verifiable artifacts and a reviewed installation plan, update the immutable pins and image evidence, refresh dependency/advisory checks, and review the complete resulting diff. Recreate `evidence/reviewed-inputs.json` from the reviewed files using `reviewed_hash`: exact SHA-256 for registry metadata, signed releases, and OS status inventories; LF-normalized SHA-256 for other text. Do not merely change a status flag or regenerate hashes to conceal an unreviewed change. Evidence must be current, complete, and internally consistent before the preflight can pass.
 
 The preflight has no build option and never emits an approval value. A later build workflow must invoke it successfully before supplying the Compose accident-guard value. Direct Docker commands bypass the review procedure and must not be used as a workaround. Because the current evidence is blocked, no build/run workflow has been enabled.
 
-After prerequisites clear, perform a contained build without credentials, then run the [deferred verification checklist](VERIFICATION.md). The current Docker client is present, but its daemon was stopped during this review; runtime support still needs checking at that time.
+Any future build requires a separate instruction after the prerequisites clear. The [deferred verification checklist](VERIFICATION.md) describes the runtime evidence still missing; none of it is authorized by this static-only task. Docker runtime support and daemon state must be checked at that later time.
 
 Public deployment requires a separate design with production servers, TLS, access control, request/logging policy, and removal of development source mounts/reload/installers. No public exposure is authorized by this local scaffold setup.
 

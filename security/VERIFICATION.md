@@ -1,15 +1,31 @@
 # Verification record and deferred checks
 
+**Conclusion: the scaffold is still blocked from building or running.** Passing static checks establish the recorded controls and evidence integrity, not overall application safety. The current instruction permits verification and a local commit only; it does not authorize a build even after a future passing preflight.
+
 ## Completed without running project code
 
 - Source and dependency manifests compared with the imported upstream commit.
-- Locked dependency archive integrity, paths, install/startup hooks, wheel records, and advisory results inspected; see [the audit](DEPENDENCY-AUDIT.md).
-- Selected image manifests, configs, layers, OS inventories, and installer bundle versions inspected; see [image evidence](evidence/reviewed-images.json).
+- All 133 locked npm archives and 103 Python artifacts rechecked with the strengthened archive inspector; registry/advisory queries refreshed; no queried application dependency advisory matches. See [the audit](DEPENDENCY-AUDIT.md).
+- Re-fetched the six pinned image manifests/configs as exact registry response bytes and verified their digests and sizes before saving. The offline verifier checks index, manifest, config, platform/version, absence of inherited ONBUILD commands, and recorded layer-inventory consistency. See [metadata verification](evidence/image-metadata-verification.json).
+- Earlier layer, OS inventory, and npm bundle findings remain recorded in [image evidence](evidence/reviewed-images.json). Layers, signed package indexes/keyring, and npm installer archives were not downloaded or independently re-inspected in this follow-up. Their earlier inspection cannot be fully replayed from the retained files alone.
 - Python source parsed for syntax without importing it; source diff checked for whitespace errors.
 - Docker Compose configuration rendered without a daemon or build; configuration inspected for mounts, published ports, privileges, limits, and network settings.
-- All 15 preflight tests and five audit-tool tests passed. They exercise only our standard-library review helpers with test data. They do not import application packages.
+- All 40 helper tests passed: 21 preflight, 12 archive-boundary, and seven metadata-integrity tests. These include deliberately incomplete reports, unreviewed Compose options, unguarded Docker stages, changed verifier source, reformatted metadata, incomplete wheel records, and startup hooks. They exercise only standard-library review helpers and inert test data; no application packages are imported.
+- The actual preflight refuses approval for the existing OS/npm findings. The [static verification output](evidence/static-verification.json) and [preflight result](evidence/preflight-run.json) record the exact outcome and reviewed snapshot hash.
 
-## Run only after the prebuild gate clears
+Reproduce the offline checks from the repository root with an existing trusted Python installation:
+
+```powershell
+python -I -B security/tools/test_audit_dependencies.py
+python -I -B security/tools/test_verify_image_metadata.py
+python -I -B security/tools/test_preflight.py
+python -I -B security/tools/verify_image_metadata.py
+python -I -B security/preflight.py
+```
+
+The last command is expected to exit with status 1 and `status: blocked`. It does not build or start anything. These checks have no build or approval option. Missing, modified, stale, or inconsistent evidence must not be relabeled as passing.
+
+## Deferred: requires a later instruction and cleared prerequisites
 
 - Confirm the actual Docker Engine version supports loopback isolation and the reviewed Linux/amd64 configuration; use a currently patched release.
 - Build with no host credentials, SSH forwarding, home/socket mounts, or unreviewed build context. Keep logs and image inventory. Confirm installed OS and installer versions match the approved remediation.

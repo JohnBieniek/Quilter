@@ -10,3 +10,7 @@ Dockerfile text eol=lf
 # Preserve downloaded OS inventories and signed metadata byte-for-byte.
 security/evidence/*-dpkg-status.txt -text -diff
 security/evidence/*-InRelease -text
+# Registry digests cover exact response bytes, including JSON whitespace.
+security/evidence/*-index.json -text
+security/evidence/*-amd64-manifest.json -text
+security/evidence/*-amd64-config.json -text

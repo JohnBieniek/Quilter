@@ -23,6 +23,7 @@ def images():
             "platform": "linux/amd64", "manifestAndConfigInspected": True,
             "layerIntegrityVerified": True, "manifestDigest": digest,
             "immutableReference": name + "@" + digest, "status": "approved",
+            "evidence": [name + "-amd64-manifest.json"],
         } for name in ("node", "python", "uv")},
     }
 
@@ -50,6 +51,8 @@ def config(root):
                          "read_only": True, "bind": {"create_host_path": False}}
                         for rel, target in mounts[name].items()],
         }
+        if name == "frontend":
+            result["services"][name]["depends_on"] = {"backend": {"condition": "service_started", "required": True}}
     return result
 
 class PreflightTests(unittest.TestCase):
@@ -65,6 +68,7 @@ class PreflightTests(unittest.TestCase):
             lambda r: r["images"]["python"].update(immutableReference="python:latest"),
             lambda r: r["blockers"].append({"id": "npm-parser", "status": "unresolved"}),
             lambda r: r["images"]["node"].update(packageFindings=[{"package": "tar"}]),
+            lambda r: r["images"]["node"].update(evidence=[]),
         ):
             candidate = images()
             mutate(candidate)
@@ -99,6 +103,28 @@ class PreflightTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gate["checked_path"](Path(directory), "C:/outside")
 
+    def test_snapshot_preserves_raw_evidence_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files = {}
+            raw_paths = {"security/evidence/node-dpkg-status.txt", "security/evidence/bookworm-InRelease",
+                         "security/evidence/node-amd64-manifest.json", "security/evidence/node-amd64-config.json",
+                         "security/evidence/node-index.json"}
+            for rel in gate["REQUIRED_INPUTS"] | raw_paths:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"reviewed\n")
+                files[rel] = gate["reviewed_hash"](rel, path.read_bytes())
+            snapshot = {"schema": 1, "reviewedAt": NOW.isoformat(), "files": files}
+            self.assertEqual(gate["validate_snapshot"](root, snapshot, NOW), [])
+            for rel in raw_paths:
+                (root / rel).write_bytes(b"reviewed\r\n")
+                self.assertTrue(any("Reviewed input changed: " + rel == error
+                                    for error in gate["validate_snapshot"](root, snapshot, NOW)))
+                (root / rel).write_bytes(b"reviewed\n")
+            (root / "backend/main.py").write_bytes(b"reviewed\r\n")
+            self.assertEqual(gate["validate_snapshot"](root, snapshot, NOW), [])
+
     def test_good_rendered_compose(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -129,6 +155,69 @@ class PreflightTests(unittest.TestCase):
     def test_dependency_report_without_proof_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             self.assertTrue(gate["validate_dependencies"](Path(directory), {"schema": 1, "status": "pass"}, NOW))
+
+    def test_dependency_coverage_matches_checked_in_locks(self):
+        root = Path(__file__).resolve().parents[2]
+        report = gate["read_json"](root / "security/evidence/dependency-audit.json")
+        self.assertEqual(gate["validate_dependency_coverage"](root, report), [])
+
+    def test_dependency_identity_and_query_omissions_are_rejected(self):
+        root = Path(__file__).resolve().parents[2]
+        original = gate["read_json"](root / "security/evidence/dependency-audit.json")
+        mutations = (
+            lambda r: r["npm"].pop(),
+            lambda r: r["npm"].append(copy.deepcopy(r["npm"][0])),
+            lambda r: r["npm"][0].update(lock_locations=[]),
+            lambda r: r["npm"][0].update(version="unreviewed"),
+            lambda r: r["python"].pop(),
+            lambda r: r["python"][0]["artifacts"].pop(),
+            lambda r: r["python"][0]["artifacts"][0].update(sha256="f" * 64),
+            lambda r: r["python"][0]["artifacts"][0].update(size=1),
+            lambda r: r.update(embedded_npm_components=[]),
+            lambda r: r["advisories"]["osv"].__setitem__(1, copy.deepcopy(r["advisories"]["osv"][0])),
+            lambda r: r["advisories"]["osv"][0].pop("result"),
+            lambda r: r["advisories"]["osv"][0].update(result={"next_page_token": "unread"}),
+        )
+        for mutate in mutations:
+            candidate = copy.deepcopy(original)
+            mutate(candidate)
+            self.assertTrue(gate["validate_dependency_coverage"](root, candidate))
+
+    def test_self_consistent_truncated_report_is_rejected(self):
+        root = Path(__file__).resolve().parents[2]
+        report = gate["read_json"](root / "security/evidence/dependency-audit.json")
+        report["npm"], report["python"], report["embedded_npm_components"] = report["npm"][:1], report["python"][:1], []
+        report["advisories"]["osv"] = report["advisories"]["osv"][:2]
+        report["summary"] = {
+            "npm_lock_locations": sum(len(p["lock_locations"]) for p in report["npm"]),
+            "npm_distinct_archives": len(report["npm"]), "python_packages": len(report["python"]),
+            "python_artifacts": sum(len(p["artifacts"]) for p in report["python"]),
+            "additional_embedded_npm_versions": len(report["embedded_npm_components"]),
+        }
+        self.assertTrue(gate["validate_dependency_coverage"](root, report))
+
+    def test_compose_unknown_and_nested_options_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            mutations = (
+                lambda c: c.update(include=[]),
+                lambda c: c["services"]["backend"].update(gpus="all"),
+                lambda c: c["services"]["backend"].update(runtime="unreviewed"),
+                lambda c: c["services"]["backend"].update(healthcheck={"test": ["CMD", "unreviewed"]}),
+                lambda c: c["services"]["backend"].update(deploy={"resources": {"reservations": {"devices": [{"capabilities": ["gpu"]}]}}}),
+                lambda c: c["services"]["backend"].update(command=[]),
+                lambda c: c["services"]["backend"].update(entrypoint=""),
+                lambda c: c["services"]["backend"]["networks"].update(local={"aliases": ["unreviewed"]}),
+                lambda c: c["services"]["backend"]["ports"][0].update(mode="host"),
+                lambda c: c["services"]["backend"]["ports"][0].update(unreviewed=True),
+                lambda c: c["networks"]["local"].update(driver="host"),
+                lambda c: c["networks"]["local"].update(ipam={"config": [{"subnet": "unreviewed"}]}),
+                lambda c: c["services"]["frontend"]["depends_on"]["backend"].update(required=False),
+            )
+            for mutate in mutations:
+                candidate = config(root)
+                mutate(candidate)
+                self.assertTrue(gate["validate_compose"](candidate, root))
 
     def test_json_duplicate_keys_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -202,12 +291,18 @@ class PreflightTests(unittest.TestCase):
                 frontend.replace("COPY src/ ./src/", "COPY . ."),
                 frontend.replace(guard, ""),
                 frontend.replace(guard, "RUN echo premature\n" + guard),
+                frontend.replace(" AS runtime\n", " AS runtime\nRUN echo premature\n"),
+                frontend.replace(" AS runtime\n", " AS runtime\nrun echo premature\n"),
+                frontend.replace(guard, 'SHELL ["/bin/sh", "-c", "unreviewed"]\n' + guard),
             ):
                 (root / "frontend/Dockerfile").write_text(bad)
                 self.assertTrue(gate["validate_dockerfiles"](root, images()))
             (root / "frontend/Dockerfile").write_text(frontend)
             (root / "backend/Dockerfile").write_text(backend.replace("--no-build ", ""))
             self.assertTrue(gate["validate_dockerfiles"](root, images()))
+            (root / "backend/Dockerfile").write_text(backend)
+            (root / "frontend/Dockerfile").write_text(frontend.replace(" AS runtime\n", " AS runtime\n" + guard + "RUN echo reviewed\n"))
+            self.assertEqual(gate["validate_dockerfiles"](root, images()), [])
 
     def test_snapshot_drift_prevents_compose_rendering(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -234,11 +329,25 @@ class PreflightTests(unittest.TestCase):
             finally:
                 globals_["ROOT"], globals_["compose_config"] = old_root, old_compose
 
+    def test_changed_metadata_helper_is_not_executed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rel = "security/tools/verify_image_metadata.py"
+            path = root / rel
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"def validate_image_metadata(root, report):\n    return []\n")
+            snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
+            self.assertEqual(gate["validate_reviewed_image_metadata"](root, {}, snapshot), [])
+            path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
+            self.assertEqual(gate["validate_reviewed_image_metadata"](root, {}, snapshot),
+                             ["Image metadata verifier differs from its reviewed hash"])
+
     def test_referenced_image_proof_must_be_snapshotted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             report = images()
-            report["images"]["node"]["evidence"] = ["layers.json"]
+            for image in report["images"].values():
+                image["evidence"] = ["layers.json"]
             self.assertTrue(gate["validate_evidence_references"](root, report, {"files": {}}))
             path = root / "security/evidence/layers.json"
             path.parent.mkdir(parents=True)
