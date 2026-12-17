@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "errors": [],
+  "images": {
+    "node": {
+      "manifestDigest": "sha256:315dfd2667ee8871f17e3ff68ceb3712a85c42f50356853103d1d341e7b5fb70",
+      "runtimeVersion": "24.24.0",
+      "muslVersion": "1.2.6-r7",
+      "installedPackages": 19,
+      "filesystemPaths": 3505,
+      "elfFiles": 21,
+      "glibcPresent": false
+    },
+    "python": {
+      "manifestDigest": "sha256:8f4d8ec8d5b2dfa4e337d6d8daf296a1f71203635ba2a1986873e3f617ec8391",
+      "runtimeVersion": "3.13.18",
+      "muslVersion": "1.2.6-r7",
+      "installedPackages": 29,
+      "filesystemPaths": 3355,
+      "elfFiles": 111,
+      "glibcPresent": false
+    }
+  },
+  "inputs": {
+    "security/evidence/alpine-base-review.json": {
+      "sha256": "f04fc479da730e6a1fee31323faa5759b6543a75ab746fb40948ca38024c35cb",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/node-index.json": {
+      "sha256": "deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+      "hashMode": "raw"
+    },
+    "security/evidence/node-amd64-manifest.json": {
+      "sha256": "315dfd2667ee8871f17e3ff68ceb3712a85c42f50356853103d1d341e7b5fb70",
+      "hashMode": "raw"
+    },
+    "security/evidence/node-amd64-config.json": {
+      "sha256": "a014356ac290deb1b3b77b4fc574dee9fe24f6dda5edca85aaf6dbaf19d3d5d8",
+      "hashMode": "raw"
+    },
+    "security/evidence/node-amd64-verified-inventory.json": {
+      "sha256": "417cb2097af288ea9f30b62ffd9053b685fbdd32cc5eebf3d76386a1a52345d8",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/node-amd64-apk-installed.txt": {
+      "sha256": "b9bcfe62df67e8127996b3c7e02aef45abf3c0438bc603e50ca02386a56d09a9",
+      "hashMode": "raw"
+    },
+    "security/evidence/python-index.json": {
+      "sha256": "8451adc2cf05f2fb0c76ef80e3a9f9b6866b1d20137f6d39e9dc955c41cb7f56",
+      "hashMode": "raw"
+    },
+    "security/evidence/python-amd64-manifest.json": {
+      "sha256": "8f4d8ec8d5b2dfa4e337d6d8daf296a1f71203635ba2a1986873e3f617ec8391",
+      "hashMode": "raw"
+    },
+    "security/evidence/python-amd64-config.json": {
+      "sha256": "1acc583eae14dc672aeab2274861c1283ed5a631556b4417169588d4328a7f7a",
+      "hashMode": "raw"
+    },
+    "security/evidence/python-amd64-verified-inventory.json": {
+      "sha256": "9be7b3f535fb0ce4412045bb03fc3e0bdf2b141cbc95b4d8cc169b80c0545add",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/python-amd64-apk-installed.txt": {
+      "sha256": "0b73f105bf4e6303dc4d686bf3faf763214ecc9730c7cb38992d9f5c205f3cb7",
+      "hashMode": "raw"
+    },
+    "security/evidence/alpine-runtime-compatibility.json": {
+      "sha256": "f1252ffbeb96984854e07668ef999ea632424b67399413db382ec96d6752e5c7",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/dependency-audit.json": {
+      "sha256": "678b9c947fc389cb4b7163f1cae713afcdcb9a5ee2ff4995d9676fa3941246b8",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "frontend/package-lock.json": {
+      "sha256": "c251c3c4c94cc4cb121bbced6d8253fb909b596c7f796da7364b7c7e4b06a1dc",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "backend/install_wheels.py": {
+      "sha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "backend/pyproject.toml": {
+      "sha256": "3ea20213e5ee8814a8bc4bdec39b8e4f56ddfac63c3d746fe21b48b26d1cdc51",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "backend/uv.lock": {
+      "sha256": "9f665093209b563c563786cefdd46e3713fc5bc1b2191009106057f9242dddd3",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "backend/wheel-install-plan.json": {
+      "sha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "frontend/package.json": {
+      "sha256": "d3c7146b75171b0aee811aa6669f89a724d6cb9b16071d3c0142bc9c5d5e2ba1",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "frontend/pnpm-lock.yaml": {
+      "sha256": "e416bd01fb57a499ed7a1d69b7f1a3d93e2063db588a1424faf7ff99365aefeb",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "frontend/pnpm-workspace.yaml": {
+      "sha256": "b0efbac4d62306cdee07749b096e559c2f774bea9a88d0336d3abd976757a46f",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/frontend-lock-verification.json": {
+      "sha256": "a72df09a9e7809d757528f752db0e656ccbcc135c6756537dea54b4cfcf1a22e",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/reviewed-installer.json": {
+      "sha256": "0fb5f9512e5f29368f35c4d4a1b44b7c39a9bf234aa50d5c0a60a380b3c01ed9",
+      "hashMode": "normalize-crlf-to-lf"
+    },
+    "security/evidence/debian-residual-advisories.json": {
+      "sha256": "4b190882164e62924b525646229f36034a198de97ea461f2ff114c3994160bee",
+      "hashMode": "normalize-crlf-to-lf"
+    }
+  },
+  "findings": [
+    {
+      "id": "CVE-2026-146838",
+      "component": "glibc",
+      "status": "removed-vulnerable-component",
+      "images": [
+        "node",
+        "python"
+      ],
+      "historicalEvidence": "debian-residual-advisories.json",
+      "resolution": "Both selected immutable Alpine bases contain musl and exclude glibc; the reviewed native dependencies use musl or pure Python. Debian remains vulnerable. This records a source-plan change, not a built-image result."
+    },
+    {
+      "id": "CVE-2026-146837",
+      "component": "glibc",
+      "status": "removed-vulnerable-component",
+      "images": [
+        "node",
+        "python"
+      ],
+      "historicalEvidence": "debian-residual-advisories.json",
+      "resolution": "Both selected immutable Alpine bases contain musl and exclude glibc; the reviewed native dependencies use musl or pure Python. Debian remains vulnerable. This records a source-plan change, not a built-image result."
+    },
+    {
+      "id": "CVE-2026-145112",
+      "component": "glibc",
+      "status": "removed-vulnerable-component",
+      "images": [
+        "node",
+        "python"
+      ],
+      "historicalEvidence": "debian-residual-advisories.json",
+      "resolution": "Both selected immutable Alpine bases contain musl and exclude glibc; the reviewed native dependencies use musl or pure Python. Debian remains vulnerable. This records a source-plan change, not a built-image result."
+    }
+  ],
+  "buildExecuted": false,
+  "packagesInstalled": false,
+  "runtimeValidated": false,
+  "buildApproved": false,
+  "scope": "Static proof that the selected Alpine base and reviewed native dependency plan exclude glibc; no resulting application image was built or validated.",
+  "limits": [
+    "Layer inspection was captured from hash-verified archives; replay checks retained raw metadata/database and pinned complete path/ELF coverage, not uncommitted layer bytes.",
+    "Removing glibc addresses only the three mapped glibc findings; other component, source, patch-plan and installer reviews are separate gates."
+  ],
+  "nativeCompatibility": {
+    "npmNativeArchives": 2,
+    "pythonWheels": 7
+  },
+  "observedAt": "2026-12-17T20:34:08.769226+00:00"
+}

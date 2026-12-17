@@ -28,7 +28,7 @@ def images():
             "status": {"node": "reviewed-base-with-patch-plan-and-installer-replacement", "python": "reviewed-base-with-patch-plan", "uv": "approved"}[name],
             "inheritedInstallerApproved": False,
             "evidence": [name + "-amd64-manifest.json"],
-        } for name in ("node", "python", "uv")},
+        } for name in ("node", "python")},
     }
 
 def config(root):
@@ -74,32 +74,18 @@ class PreflightTests(unittest.TestCase):
         self.assertFalse(result["staticReviewPass"])
         self.assertEqual(result["staticReviewBlockers"], ["incomplete proof"])
 
-    def test_residual_findings_cannot_be_cleared_by_wrapper_flags(self):
-        repository = Path(__file__).resolve().parents[2]
-        original = gate["read_json"](repository / "security/evidence/debian-residual-advisories.json")
-        wrapper = gate["read_json"](repository / "security/evidence/reviewed-images.json")
-        now = dt.datetime.fromisoformat(original["findings"][0]["observedAt"])
-        expected = {"Unresolved build blocker: " + f["id"] for f in original["findings"]}
+    def test_changed_component_removal_helper_is_not_executed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path = root / "security/evidence/debian-residual-advisories.json"
+            rel = "security/tools/verify_musl_removal.py"
+            path = root / rel
             path.parent.mkdir(parents=True)
-            path.write_text(json.dumps(original))
-            self.assertEqual(set(gate["validate_residual_advisories"](root, wrapper, now)), expected)
-            cleared = copy.deepcopy(wrapper)
-            cleared["blockers"] = []
-            errors = gate["validate_residual_advisories"](root, cleared, now)
-            self.assertTrue(expected.issubset(errors))
-            self.assertTrue(any("omitted" in error for error in errors))
-            for mutate in (lambda r: r["findings"].pop(),
-                           lambda r: r["findings"][0].update(status="addressed-in-source-plan"),
-                           lambda r: r["findings"][0]["releases"]["bookworm (security)"].update(status="fixed")):
-                changed = copy.deepcopy(original)
-                mutate(changed)
-                path.write_text(json.dumps(changed))
-                errors = gate["validate_residual_advisories"](root, wrapper, now)
-                self.assertTrue(expected.issubset(errors))
-                self.assertGreater(len(errors), len(expected))
+            path.write_bytes(b"def verify(root, images):\n    return {'status': 'fail', 'errors': ['glibc present']}\n")
+            snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
+            self.assertIn("glibc present", gate["validate_residual_advisories"](root, {}, snapshot, NOW))
+            path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
+            self.assertEqual(gate["validate_residual_advisories"](root, {}, snapshot, NOW),
+                             ["Component-removal verifier differs from its reviewed hash"])
 
     def test_installer_exact_identity_and_complete_advisories(self):
         root = Path(__file__).resolve().parents[2]
@@ -133,7 +119,7 @@ class PreflightTests(unittest.TestCase):
             lambda r: r.update(patchesApplied=True),
             lambda r: r.update(runtimeValidated=True),
             lambda r: r["images"]["node"].update(inheritedInstallerApproved=True),
-            lambda r: r["images"]["uv"].update(layerIntegrityVerified=False),
+            lambda r: r["images"]["node"].update(layerIntegrityVerified=False),
             lambda r: r["images"]["node"].update(platform="linux/arm64"),
             lambda r: r["images"]["python"].update(immutableReference="python:latest"),
             lambda r: r["blockers"].append({"id": "npm-parser", "status": "unresolved"}),
@@ -348,17 +334,20 @@ class PreflightTests(unittest.TestCase):
                 (root / name).mkdir()
                 (root / name / "Dockerfile").write_text(content)
             (root / "security/evidence").mkdir(parents=True)
-            for suite in ("bookworm", "trixie"):
-                rel = "security/evidence/" + suite + "-patch-controls.json"
-                (root / rel).write_bytes((repository / rel).read_bytes())
+            rel = "security/evidence/alpine-patch-plan.json"
+            (root / rel).write_bytes((repository / rel).read_bytes())
+            rel = "backend/wheel-install-plan.json"
+            (root / rel).write_bytes((repository / rel).read_bytes())
             self.assertEqual(gate["validate_dockerfiles"](root, images()), [])
             for bad in (
-                frontend.replace("node:24.24.0-bookworm-slim@" + digest, "node:latest"),
-                frontend.replace("node:24.24.0-bookworm-slim@", "evil.example/node@"),
-                frontend.replace("FROM os-patched AS runtime", "FROM node:24.24.0-bookworm-slim@" + digest + " AS runtime"),
-                frontend.replace("RUN --network=none export", "RUN export"),
+                frontend.replace("node:24.24.0-alpine3.25@" + digest, "node:latest"),
+                frontend.replace("node:24.24.0-alpine3.25@", "evil.example/node@"),
+                frontend.replace("FROM os-patched AS runtime", "FROM node:24.24.0-alpine3.25@" + digest + " AS runtime"),
+                frontend.replace("RUN --network=none apk", "RUN apk"),
                 frontend.replace("ENV LANG=C.UTF-8 LC_ALL=C.UTF-8", "ENV LANG=C.UTF-8 LC_ALL=unreviewed"),
-                frontend.replace("dpkg --configure --pending", "dpkg --configure --pending || true"),
+                frontend.replace("apk add --no-network", "apk add --allow-untrusted --no-network"),
+                frontend.replace("--repositories-file /dev/null ", ""),
+                frontend.replace("apk info --installed 'busybox=1.38.0-r13'", "true"),
                 frontend.replace("--from=dependencies", "--from=evil.example/unreviewed:latest"),
                 frontend.replace("--ignore-scripts ", ""),
                 frontend.replace("--ignore-pnpmfile ", ""),
@@ -381,8 +370,15 @@ class PreflightTests(unittest.TestCase):
                 (root / "frontend/Dockerfile").write_text(bad)
                 self.assertTrue(gate["validate_dockerfiles"](root, images()))
             (root / "frontend/Dockerfile").write_text(frontend)
-            (root / "backend/Dockerfile").write_text(backend.replace("--no-build ", ""))
-            self.assertTrue(gate["validate_dockerfiles"](root, images()))
+            for bad in (
+                backend.replace("--without-pip ", ""),
+                backend.replace("--chmod=444 ", ""),
+                backend.replace("RUN --network=none python", "RUN python"),
+                backend.replace(gate["REMOVE_INHERITED_PIP"] + " ", ""),
+                backend.replace('"-m", "flask"', '"-m", "pip"'),
+            ):
+                (root / "backend/Dockerfile").write_text(bad)
+                self.assertTrue(gate["validate_dockerfiles"](root, images()))
             (root / "backend/Dockerfile").write_text(backend)
             (root / "frontend/Dockerfile").write_text(frontend.replace(" AS runtime\n", " AS runtime\n" + guard + "RUN echo reviewed\n"))
             self.assertTrue(gate["validate_dockerfiles"](root, images()))
@@ -397,8 +393,9 @@ class PreflightTests(unittest.TestCase):
             (root / "security/evidence/dependency-audit.json").write_text(json.dumps({"schema": 1, "status": "pass"}))
             (root / "security/evidence/reviewed-images.json").write_text(json.dumps(images()))
             (root / "security/evidence/reviewed-installer.json").write_text("{}")
-            for suite in ("bookworm", "trixie"):
-                (root / "security/evidence" / (suite + "-patch-controls.json")).write_text('{"packages": []}')
+            (root / "security/evidence/alpine-patch-plan.json").write_text(json.dumps({
+                "packages": {}, "images": {name: {"packageNames": []} for name in ("node", "python")}}))
+            (root / "backend/wheel-install-plan.json").write_text('{"packages": []}')
             files = {rel: gate["normalized_hash"]((root / rel).read_bytes()) for rel in gate["REQUIRED_INPUTS"]}
             snapshot = {"schema": 1, "reviewedAt": NOW.isoformat(), "files": files}
             (root / "security/evidence/reviewed-inputs.json").write_text(json.dumps(snapshot))
@@ -444,15 +441,15 @@ class PreflightTests(unittest.TestCase):
     def test_changed_patch_helper_is_not_executed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            rel = "security/tools/verify_debian_patch_plan.py"
+            rel = "security/tools/verify_alpine_patch_plan.py"
             path = root / rel
             path.parent.mkdir(parents=True)
-            path.write_bytes(b"def verify(root):\n    return {'status': 'blocked', 'errors': ['closure mismatch']}\n")
+            path.write_bytes(b"def verify(root, images):\n    return {'status': 'blocked', 'errors': ['closure mismatch']}\n")
             snapshot = {"files": {rel: gate["reviewed_hash"](rel, path.read_bytes())}}
             self.assertIn("closure mismatch", gate["validate_reviewed_patch_plan"](root, {}, snapshot, NOW))
             path.write_bytes(b"raise RuntimeError('Unreviewed helper executed')\n")
             self.assertEqual(gate["validate_reviewed_patch_plan"](root, {}, snapshot, NOW),
-                             ["Debian patch verifier differs from its reviewed hash"])
+                             ["Alpine patch verifier differs from its reviewed hash"])
 
     def test_graph_and_confined_configuration_are_recomputed(self):
         repository = Path(__file__).resolve().parents[2]
@@ -496,6 +493,136 @@ class PreflightTests(unittest.TestCase):
             path.write_text("{}")
             snapshot = {"files": {"security/evidence/layers.json": gate["normalized_hash"](path.read_bytes())}}
             self.assertEqual(gate["validate_evidence_references"](root, report, snapshot), [])
+
+    @contextlib.contextmanager
+    def wheel_plan_fixture(self):
+        repository = Path(__file__).resolve().parents[2]
+        proof_rel = "security/evidence/python-wheel-install-plan.json"
+        proof = gate["read_json"](repository / proof_rel)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for rel in (*proof["inputs"], proof_rel):
+                destination = root / rel
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes((repository / rel).read_bytes())
+            dependencies = gate["read_json"](root / "security/evidence/dependency-audit.json")
+            now = dt.datetime.fromisoformat(proof["parserOnlyAcceptance"]["observedAt"])
+            self.assertEqual(gate["validate_python_wheel_plan"](root, dependencies, now), [])
+            yield root, dependencies, proof, now
+
+    def write_wheel_proof(self, root, proof):
+        (root / "security/evidence/python-wheel-install-plan.json").write_text(json.dumps(proof), encoding="utf-8")
+
+    def bind_changed_wheel_plan(self, root, proof, plan):
+        """Reseal test metadata so mutations exercise semantic checks, not drift."""
+        plan_path = root / "backend/wheel-install-plan.json"
+        plan_path.write_text(json.dumps(plan), encoding="utf-8")
+        plan_hash = gate["normalized_hash"](plan_path.read_bytes())
+        source_path = root / "backend/install_wheels.py"
+        source = re.sub(r'PLAN_SHA256 = "[a-f0-9]{64}"', 'PLAN_SHA256 = "' + plan_hash + '"', source_path.read_text())
+        source_path.write_text(source, encoding="utf-8")
+        proof["plan"] = copy.deepcopy(plan)
+        for rel in ("backend/install_wheels.py", "backend/wheel-install-plan.json"):
+            proof["inputs"][rel]["normalizedSha256"] = gate["normalized_hash"]((root / rel).read_bytes())
+        proof["parserOnlyAcceptance"]["installerNormalizedSha256"] = proof["inputs"]["backend/install_wheels.py"]["normalizedSha256"]
+        proof["parserOnlyAcceptance"]["planSha256"] = plan_hash
+        self.write_wheel_proof(root, proof)
+
+    def test_wheel_plan_accepts_exact_retained_static_proof(self):
+        with self.wheel_plan_fixture() as (root, dependencies, proof, now):
+            self.assertEqual(len(proof["plan"]["packages"]), 7)
+            self.assertEqual(proof["parserOnlyAcceptance"]["regularFileCount"], 179)
+            self.assertEqual(gate["validate_python_wheel_plan"](root, dependencies, now), [])
+
+    def test_wheel_plan_rejects_changed_artifacts_even_with_refreshed_plan_pin(self):
+        cases = (
+            ("sha256", "f" * 64, "exact passed artifact audit"),
+            ("version", "99.9.9", "complete locked package inventory"),
+            ("size", 1, "exact passed artifact audit"),
+            ("tags", ["py2-none-any"], "tags are incompatible"),
+            ("memberCount", 1, "archive bounds differ"),
+        )
+        for field, value, diagnostic in cases:
+            with self.subTest(field=field), self.wheel_plan_fixture() as (root, dependencies, proof, now):
+                plan = copy.deepcopy(proof["plan"])
+                plan["packages"][0][field] = value
+                self.bind_changed_wheel_plan(root, proof, plan)
+                errors = gate["validate_python_wheel_plan"](root, dependencies, now)
+                self.assertTrue(any(diagnostic in error for error in errors), errors)
+
+    def test_wheel_plan_rejects_omitted_extra_and_duplicate_packages(self):
+        for mutation in ("omitted", "extra", "duplicate", "duplicate-audit"):
+            with self.subTest(mutation=mutation), self.wheel_plan_fixture() as (root, dependencies, proof, now):
+                plan = copy.deepcopy(proof["plan"])
+                if mutation == "omitted":
+                    plan["packages"].pop()
+                elif mutation == "extra":
+                    extra = copy.deepcopy(plan["packages"][0])
+                    extra["name"] = "unreviewed"
+                    plan["packages"].append(extra)
+                elif mutation == "duplicate":
+                    plan["packages"].append(copy.deepcopy(plan["packages"][0]))
+                else:
+                    dependencies["python"].append(copy.deepcopy(dependencies["python"][0]))
+                self.bind_changed_wheel_plan(root, proof, plan)
+                errors = gate["validate_python_wheel_plan"](root, dependencies, now)
+                self.assertTrue(any("complete locked package inventory" in error for error in errors), errors)
+
+    def test_wheel_plan_rejects_stale_source_and_plan_pins(self):
+        for mutation in ("source", "plan-pin", "parser-source", "parser-plan"):
+            with self.subTest(mutation=mutation), self.wheel_plan_fixture() as (root, dependencies, proof, now):
+                source_path = root / "backend/install_wheels.py"
+                if mutation == "source":
+                    source_path.write_text(source_path.read_text() + "\n# unreviewed change\n", encoding="utf-8")
+                    diagnostic = "proof input changed"
+                elif mutation == "plan-pin":
+                    source_path.write_text(re.sub(r'PLAN_SHA256 = "[a-f0-9]{64}"', 'PLAN_SHA256 = "' + "f" * 64 + '"', source_path.read_text()), encoding="utf-8")
+                    proof["inputs"]["backend/install_wheels.py"]["normalizedSha256"] = gate["normalized_hash"](source_path.read_bytes())
+                    self.write_wheel_proof(root, proof)
+                    diagnostic = "does not bind the exact reviewed plan"
+                else:
+                    field = "installerNormalizedSha256" if mutation == "parser-source" else "planSha256"
+                    proof["parserOnlyAcceptance"][field] = "f" * 64
+                    self.write_wheel_proof(root, proof)
+                    diagnostic = "different source or plan bytes"
+                errors = gate["validate_python_wheel_plan"](root, dependencies, now)
+                self.assertTrue(any(diagnostic in error for error in errors), errors)
+
+    def test_wheel_plan_rejects_execution_claims_and_missing_flags(self):
+        for section, fields in ((None, ("buildExecuted", "packagesInstalled", "runtimeValidated")),
+                                ("parserOnlyAcceptance", ("buildExecuted", "packagesInstalled", "packageCodeExecuted", "runtimeValidated"))):
+            for field in fields:
+                for value in (True, None):
+                    with self.subTest(section=section, field=field, value=value), self.wheel_plan_fixture() as (root, dependencies, proof, now):
+                        target = proof if section is None else proof[section]
+                        if value is None:
+                            target.pop(field)
+                        else:
+                            target[field] = value
+                        self.write_wheel_proof(root, proof)
+                        errors = gate["validate_python_wheel_plan"](root, dependencies, now)
+                        self.assertTrue(any("execution" in error for error in errors), errors)
+
+    def test_wheel_plan_rejects_incomplete_parser_and_dependency_closure_records(self):
+        for mutation in ("parser-omitted", "parser-hash", "parser-count", "parser-bytes", "closure-omitted", "closure-duplicate"):
+            with self.subTest(mutation=mutation), self.wheel_plan_fixture() as (root, dependencies, proof, now):
+                acceptance = proof["parserOnlyAcceptance"]
+                if mutation == "parser-omitted":
+                    acceptance["results"].pop()
+                elif mutation == "parser-hash":
+                    acceptance["results"][0]["archiveSha256"] = "f" * 64
+                elif mutation == "parser-count":
+                    acceptance["regularFileCount"] -= 1
+                elif mutation == "parser-bytes":
+                    acceptance["regularFileBytes"] -= 1
+                elif mutation == "closure-omitted":
+                    proof["dependencyClosure"]["reachablePackages"].pop()
+                else:
+                    proof["dependencyClosure"]["reachablePackages"].append("flask")
+                self.write_wheel_proof(root, proof)
+                errors = gate["validate_python_wheel_plan"](root, dependencies, now)
+                diagnostic = "parser acceptance coverage" if mutation.startswith("parser-") else "dependency closure is incomplete"
+                self.assertTrue(any(diagnostic in error for error in errors), errors)
 
     def test_walk_error_blocks_snapshot(self):
         with tempfile.TemporaryDirectory() as directory:

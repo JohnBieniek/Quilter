@@ -37,7 +37,8 @@ class MetadataTests(unittest.TestCase):
             index_bytes = json.dumps(index).encode()
             (self.evidence / (name + "-index.json")).write_bytes(index_bytes)
             self.write(name, "verified-inventory", {"image": repo + "@" + digest(manifest_bytes),
-                       "layers": [{**layer, "sha256Verified": True}]})
+                       "layers": [{**layer, "sha256Verified": True,
+                                   "diffId": digest(b"uncompressed"), "diffIdVerified": True}]})
             self.report["images"][name] = {"manifestDigest": digest(manifest_bytes), "indexDigest": digest(index_bytes),
                                             "version": "1", "platform": "linux/amd64"}
 
@@ -64,15 +65,19 @@ class MetadataTests(unittest.TestCase):
     def test_inventory_identity_size_and_verification_drift_are_rejected(self):
         path = self.evidence / "node-amd64-verified-inventory.json"
         original = json.loads(path.read_bytes())
-        for field in ("identity", "size", "verified"):
+        for field in ("identity", "size", "verified", "diffId", "diffIdVerified"):
             with self.subTest(field=field):
                 value = copy.deepcopy(original)
                 if field == "identity":
                     value["image"] = "unreviewed@" + digest(b"other")
                 elif field == "size":
                     value["layers"][0]["size"] += 1
-                else:
+                elif field == "verified":
                     value["layers"][0]["sha256Verified"] = False
+                elif field == "diffId":
+                    value["layers"][0]["diffId"] = digest(b"wrong-uncompressed")
+                else:
+                    value["layers"][0]["diffIdVerified"] = False
                 path.write_text(json.dumps(value))
                 self.assertTrue(self.errors())
 

@@ -16,7 +16,6 @@ import sys
 IMAGE_REPOSITORIES = {
     "node": "library/node",
     "python": "library/python",
-    "uv": "ghcr.io/astral-sh/uv",
 }
 MAX_METADATA_BYTES = 4 * 1024 * 1024
 DIGEST = re.compile(r"sha256:[a-f0-9]{64}")
@@ -59,12 +58,12 @@ def _check_bytes(raw, descriptor, label, errors):
 
 
 def validate_image_metadata(root, report):
-    """Return errors for the three pinned image metadata chains; perform no writes."""
+    """Return errors for the two pinned image metadata chains; perform no writes."""
     root = Path(root).resolve()
     errors = []
     images = report.get("images") if isinstance(report, dict) else None
     if not isinstance(images, dict) or set(images) != set(IMAGE_REPOSITORIES):
-        return ["Image metadata: expected exactly node, python, and uv records"]
+        return ["Image metadata: expected exactly node and python records"]
     for name, repository in IMAGE_REPOSITORIES.items():
         label = "Image metadata " + name
         try:
@@ -114,6 +113,10 @@ def validate_image_metadata(root, report):
             diff_ids = config.get("rootfs", {}).get("diff_ids", [])
             if len(diff_ids) != len(layers) or any(not DIGEST.fullmatch(value) for value in diff_ids):
                 errors.append(label + ": config layer identities/count are invalid")
+            if name in ("node", "python") and (
+                    [layer.get("diffId") for layer in recorded] != diff_ids
+                    or any(layer.get("diffIdVerified") is not True for layer in recorded)):
+                errors.append(label + ": uncompressed layer verification differs from the config")
             env = config.get("config", {}).get("Env", [])
             if name in ("node", "python"):
                 key = "NODE_VERSION=" if name == "node" else "PYTHON_VERSION="

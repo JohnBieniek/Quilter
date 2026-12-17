@@ -1,0 +1,520 @@
+{
+  "buildExecuted": false,
+  "dependencyClosure": {
+    "assessment": "Exact seven-package reachable closure matches unchanged uv.lock and all active wheel metadata constraints.",
+    "lockPackages": {
+      "blinker": {
+        "dependencies": [],
+        "version": "1.9.0"
+      },
+      "click": {
+        "dependencies": [],
+        "version": "8.5.1"
+      },
+      "flask": {
+        "dependencies": [
+          "blinker",
+          "click",
+          "itsdangerous",
+          "jinja2",
+          "markupsafe",
+          "werkzeug"
+        ],
+        "version": "3.1.3"
+      },
+      "itsdangerous": {
+        "dependencies": [],
+        "version": "2.2.0"
+      },
+      "jinja2": {
+        "dependencies": [
+          "markupsafe"
+        ],
+        "version": "3.1.6"
+      },
+      "markupsafe": {
+        "dependencies": [],
+        "version": "3.0.4"
+      },
+      "quilter-collaborative-scaffold-backend": {
+        "dependencies": [
+          "flask"
+        ],
+        "version": "0.1.0"
+      },
+      "werkzeug": {
+        "dependencies": [
+          "markupsafe"
+        ],
+        "version": "3.1.9"
+      }
+    },
+    "reachablePackages": [
+      "blinker",
+      "click",
+      "flask",
+      "itsdangerous",
+      "jinja2",
+      "markupsafe",
+      "werkzeug"
+    ],
+    "result": "pass",
+    "rootRequirement": "flask>=3.1,<4",
+    "rootSelectedVersion": "3.1.3",
+    "target": {
+      "architecture": "x86_64",
+      "extras": [],
+      "python": "3.13.18",
+      "sys_platform": "linux"
+    },
+    "wheelMetadata": [
+      {
+        "activeDependencies": [],
+        "inactiveDependencies": [],
+        "metadataPath": "blinker-1.9.0.dist-info/METADATA",
+        "metadataSha256": "b8846233cc238db1e40ad6c2c93bdcb54dfb200664d2411ee64c4095dd5dbf30",
+        "name": "blinker",
+        "requiresDist": [],
+        "requiresPython": ">=3.9",
+        "version": "1.9.0"
+      },
+      {
+        "activeDependencies": [],
+        "inactiveDependencies": [],
+        "metadataPath": "click-8.5.1.dist-info/METADATA",
+        "metadataSha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+        "name": "click",
+        "requiresDist": [],
+        "requiresPython": ">=3.10",
+        "version": "8.5.1"
+      },
+      {
+        "activeDependencies": [
+          {
+            "constraint": ">=1.9.0",
+            "name": "blinker",
+            "selectedVersion": "1.9.0"
+          },
+          {
+            "constraint": ">=8.1.3",
+            "name": "click",
+            "selectedVersion": "8.5.1"
+          },
+          {
+            "constraint": ">=2.2.0",
+            "name": "itsdangerous",
+            "selectedVersion": "2.2.0"
+          },
+          {
+            "constraint": ">=3.1.2",
+            "name": "jinja2",
+            "selectedVersion": "3.1.6"
+          },
+          {
+            "constraint": ">=2.1.1",
+            "name": "markupsafe",
+            "selectedVersion": "3.0.4"
+          },
+          {
+            "constraint": ">=3.1.0",
+            "name": "werkzeug",
+            "selectedVersion": "3.1.9"
+          }
+        ],
+        "inactiveDependencies": [
+          {
+            "reason": "False for target CPython3.13.",
+            "requirement": "importlib-metadata>=3.6.0; python_version < '3.10'"
+          },
+          {
+            "reason": "No optional extras requested by project or lock.",
+            "requirement": "asgiref>=3.2 ; extra == \"async\""
+          },
+          {
+            "reason": "No optional extras requested by project or lock.",
+            "requirement": "python-dotenv ; extra == \"dotenv\""
+          }
+        ],
+        "metadataPath": "flask-3.1.3.dist-info/METADATA",
+        "metadataSha256": "aa6760ed6f545704474d70733e4a63a7f1481e376973edc896a13d02a7224c7c",
+        "name": "flask",
+        "requiresDist": [
+          "blinker>=1.9.0",
+          "click>=8.1.3",
+          "importlib-metadata>=3.6.0; python_version < '3.10'",
+          "itsdangerous>=2.2.0",
+          "jinja2>=3.1.2",
+          "markupsafe>=2.1.1",
+          "werkzeug>=3.1.0",
+          "asgiref>=3.2 ; extra == \"async\"",
+          "python-dotenv ; extra == \"dotenv\""
+        ],
+        "requiresPython": ">=3.9",
+        "version": "3.1.3"
+      },
+      {
+        "activeDependencies": [],
+        "inactiveDependencies": [],
+        "metadataPath": "itsdangerous-2.2.0.dist-info/METADATA",
+        "metadataSha256": "d2b934fb56708a1b94e439f0255c0f5a8108e3258ec827b18a1dc9c991db9611",
+        "name": "itsdangerous",
+        "requiresDist": [],
+        "requiresPython": ">=3.8",
+        "version": "2.2.0"
+      },
+      {
+        "activeDependencies": [
+          {
+            "constraint": ">=2.0",
+            "name": "markupsafe",
+            "selectedVersion": "3.0.4"
+          }
+        ],
+        "inactiveDependencies": [
+          {
+            "reason": "No optional extras requested by project or lock.",
+            "requirement": "Babel>=2.7 ; extra == \"i18n\""
+          }
+        ],
+        "metadataPath": "jinja2-3.1.6.dist-info/METADATA",
+        "metadataSha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+        "name": "jinja2",
+        "requiresDist": [
+          "MarkupSafe>=2.0",
+          "Babel>=2.7 ; extra == \"i18n\""
+        ],
+        "requiresPython": ">=3.7",
+        "version": "3.1.6"
+      },
+      {
+        "activeDependencies": [],
+        "inactiveDependencies": [],
+        "metadataPath": "markupsafe-3.0.4.dist-info/METADATA",
+        "metadataSha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+        "name": "markupsafe",
+        "requiresDist": [],
+        "requiresPython": ">=3.9",
+        "version": "3.0.4"
+      },
+      {
+        "activeDependencies": [
+          {
+            "constraint": ">=2.1.1",
+            "name": "markupsafe",
+            "selectedVersion": "3.0.4"
+          }
+        ],
+        "inactiveDependencies": [
+          {
+            "reason": "No optional extras requested by project or lock.",
+            "requirement": "watchdog>=2.3 ; extra == \"watchdog\""
+          }
+        ],
+        "metadataPath": "werkzeug-3.1.9.dist-info/METADATA",
+        "metadataSha256": "9f04352e946ecb0883fbf379994c1cacf6720a124acdd7fd59029a889f4eebba",
+        "name": "werkzeug",
+        "requiresDist": [
+          "markupsafe>=2.1.1",
+          "watchdog>=2.3 ; extra == \"watchdog\""
+        ],
+        "requiresPython": ">=3.9",
+        "version": "3.1.9"
+      }
+    ]
+  },
+  "inputs": {
+    "backend/install_wheels.py": {
+      "normalizedSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+      "sha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e"
+    },
+    "backend/pyproject.toml": {
+      "normalizedSha256": "3ea20213e5ee8814a8bc4bdec39b8e4f56ddfac63c3d746fe21b48b26d1cdc51",
+      "sha256": "3ea20213e5ee8814a8bc4bdec39b8e4f56ddfac63c3d746fe21b48b26d1cdc51"
+    },
+    "backend/uv.lock": {
+      "normalizedSha256": "9f665093209b563c563786cefdd46e3713fc5bc1b2191009106057f9242dddd3",
+      "sha256": "9f665093209b563c563786cefdd46e3713fc5bc1b2191009106057f9242dddd3"
+    },
+    "backend/wheel-install-plan.json": {
+      "normalizedSha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5",
+      "sha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5"
+    },
+    "security/evidence/dependency-audit.json": {
+      "normalizedSha256": "678b9c947fc389cb4b7163f1cae713afcdcb9a5ee2ff4995d9676fa3941246b8",
+      "sha256": "f6b5daa2dd7b57cab068130aa54a898f62a12ad14733cfc29c7b5f239d6e8cd5"
+    },
+    "security/tools/test_install_wheels.py": {
+      "normalizedSha256": "145fbfd38a3a5252efe013fc5fc509106ec55d85cfa8004782f8a96d81d30609",
+      "sha256": "145fbfd38a3a5252efe013fc5fc509106ec55d85cfa8004782f8a96d81d30609"
+    }
+  },
+  "limitation": "The future recipe and package loading have not been executed. This proves bounded source-plan behavior and synthetic rejection checks, not a running environment.",
+  "packagesInstalled": false,
+  "parserOnlyAcceptance": {
+    "artifactCount": 7,
+    "buildExecuted": false,
+    "installerNormalizedSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+    "installerSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+    "method": "Loaded authored helper definitions with runpy; called inspect_wheel on exact quarantined archives. Never called main or write_files; no package imports, files installed, venv creation or subprocess.",
+    "observedAt": "2026-12-17T20:18:54.743051+00:00",
+    "packageCodeExecuted": false,
+    "packagesInstalled": false,
+    "planSha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5",
+    "regularFileBytes": 2198261,
+    "regularFileCount": 179,
+    "results": [
+      {
+        "archiveBytes": 8458,
+        "archiveSha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+        "filename": "blinker-1.9.0-py3-none-any.whl",
+        "name": "blinker",
+        "regularFileBytes": 24487,
+        "regularFileCount": 8,
+        "result": "accepted",
+        "version": "1.9.0"
+      },
+      {
+        "archiveBytes": 126163,
+        "archiveSha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "name": "click",
+        "regularFileBytes": 449840,
+        "regularFileCount": 22,
+        "result": "accepted",
+        "version": "8.5.1"
+      },
+      {
+        "archiveBytes": 103424,
+        "archiveSha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
+        "filename": "flask-3.1.3-py3-none-any.whl",
+        "name": "flask",
+        "regularFileBytes": 344768,
+        "regularFileCount": 31,
+        "result": "accepted",
+        "version": "3.1.3"
+      },
+      {
+        "archiveBytes": 16234,
+        "archiveSha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+        "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+        "name": "itsdangerous",
+        "regularFileBytes": 46856,
+        "regularFileCount": 13,
+        "result": "accepted",
+        "version": "2.2.0"
+      },
+      {
+        "archiveBytes": 134899,
+        "archiveSha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "name": "jinja2",
+        "regularFileBytes": 496892,
+        "regularFileCount": 31,
+        "result": "accepted",
+        "version": "3.1.6"
+      },
+      {
+        "archiveBytes": 23076,
+        "archiveSha256": "2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17",
+        "filename": "markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "name": "markupsafe",
+        "regularFileBytes": 61329,
+        "regularFileCount": 11,
+        "result": "accepted",
+        "version": "3.0.4"
+      },
+      {
+        "archiveBytes": 228700,
+        "archiveSha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab",
+        "filename": "werkzeug-3.1.9-py3-none-any.whl",
+        "name": "werkzeug",
+        "regularFileBytes": 774089,
+        "regularFileCount": 63,
+        "result": "accepted",
+        "version": "3.1.9"
+      }
+    ],
+    "runtimeValidated": false
+  },
+  "plan": {
+    "libc": "musl",
+    "packages": [
+      {
+        "distInfo": "blinker-1.9.0.dist-info",
+        "expandedBytes": 24487,
+        "filename": "blinker-1.9.0-py3-none-any.whl",
+        "memberCount": 8,
+        "name": "blinker",
+        "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+        "size": 8458,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "blinker",
+          "blinker-1.9.0.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl",
+        "version": "1.9.0"
+      },
+      {
+        "distInfo": "click-8.5.1.dist-info",
+        "expandedBytes": 449840,
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "memberCount": 22,
+        "name": "click",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "size": 126163,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "click",
+          "click-8.5.1.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+        "version": "8.5.1"
+      },
+      {
+        "distInfo": "flask-3.1.3.dist-info",
+        "expandedBytes": 344768,
+        "filename": "flask-3.1.3-py3-none-any.whl",
+        "memberCount": 31,
+        "name": "flask",
+        "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
+        "size": 103424,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "flask",
+          "flask-3.1.3.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl",
+        "version": "3.1.3"
+      },
+      {
+        "distInfo": "itsdangerous-2.2.0.dist-info",
+        "expandedBytes": 46856,
+        "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+        "memberCount": 13,
+        "name": "itsdangerous",
+        "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+        "size": 16234,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "itsdangerous",
+          "itsdangerous-2.2.0.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl",
+        "version": "2.2.0"
+      },
+      {
+        "distInfo": "jinja2-3.1.6.dist-info",
+        "expandedBytes": 496892,
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "memberCount": 31,
+        "name": "jinja2",
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "size": 134899,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "jinja2",
+          "jinja2-3.1.6.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+        "version": "3.1.6"
+      },
+      {
+        "distInfo": "markupsafe-3.0.4.dist-info",
+        "expandedBytes": 61329,
+        "filename": "markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "memberCount": 14,
+        "name": "markupsafe",
+        "sha256": "2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17",
+        "size": 23076,
+        "tags": [
+          "cp313-cp313-musllinux_1_2_x86_64"
+        ],
+        "topLevelPaths": [
+          "markupsafe",
+          "markupsafe-3.0.4.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/ab/5f/801ce02a02e7aee0f784b1ec7843026178f6adeb9c93ac67eb1992a9a84d/markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "version": "3.0.4"
+      },
+      {
+        "distInfo": "werkzeug-3.1.9.dist-info",
+        "expandedBytes": 774089,
+        "filename": "werkzeug-3.1.9-py3-none-any.whl",
+        "memberCount": 63,
+        "name": "werkzeug",
+        "sha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab",
+        "size": 228700,
+        "tags": [
+          "py3-none-any"
+        ],
+        "topLevelPaths": [
+          "werkzeug",
+          "werkzeug-3.1.9.dist-info"
+        ],
+        "url": "https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl",
+        "version": "3.1.9"
+      }
+    ],
+    "platform": "linux/amd64",
+    "pythonVersion": "3.13",
+    "schemaVersion": 1,
+    "sitePackages": "/opt/venv/lib/python3.13/site-packages",
+    "wheelDirectory": "/tmp/python-wheels"
+  },
+  "productionInvocation": {
+    "copies": {
+      "backend/install_wheels.py": "/opt/install_wheels.py",
+      "backend/wheel-install-plan.json": "/opt/wheel-install-plan.json"
+    },
+    "createEnvironment": [
+      "python",
+      "-I",
+      "-S",
+      "-m",
+      "venv",
+      "--without-pip",
+      "/opt/venv"
+    ],
+    "installFiles": [
+      "python",
+      "-I",
+      "-S",
+      "/opt/install_wheels.py"
+    ],
+    "network": "none",
+    "runtimeEntry": [
+      "/opt/venv/bin/python",
+      "-m",
+      "flask"
+    ]
+  },
+  "reviewedAt": "2026-12-17T20:16:52.469260+00:00",
+  "runtimeValidated": false,
+  "schemaVersion": 1,
+  "status": "static-plan-pass",
+  "tests": {
+    "command": "python -I -B -m unittest discover -s security/tools -p test_install_wheels.py -v",
+    "fixtures": "Synthetic inert ZIP wheels and temporary directories only; no venv and no real wheel installation.",
+    "result": "passed",
+    "testCount": 14
+  },
+  "validation": [
+    "Exact archive SHA256 and length checked before ZIP parsing.",
+    "Bounded members and expanded sizes; regular files only; canonical paths with no symlinks, aliases, startup hooks or .data relocation.",
+    "Exact METADATA identity and wheel tags; complete RECORD strong hashes and sizes for every regular file except RECORD itself.",
+    "All seven wheels verified before writes; cross-wheel collisions rejected; target must be empty and outside symlink paths.",
+    "No resolver, network, subprocess, third-party imports, package hooks, bytecode compilation or generated command wrappers.",
+    "Plan input is a regular non-symlink file capped at64KiB; precompiled .pyc/.pyo members are rejected."
+  ]
+}

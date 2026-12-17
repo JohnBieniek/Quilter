@@ -1,0 +1,2834 @@
+{
+  "advisoryScope": {
+    "sqlite": {
+      "classification": "sqlite3 shell .recover command injection, not core SQLite library",
+      "id": "CVE-2026-119586",
+      "nodeBuildInputs": [
+        "sqlite3.c"
+      ],
+      "nodeBuildSource": "https://raw.githubusercontent.com/nodejs/node/v24.24.0/deps/sqlite/sqlite.gyp",
+      "nodeCoreVersion": "3.54.1",
+      "scopeEvidence": "Node sqlite.gyp lists only sqlite3.c for static library; complete base filesystem metadata contains no sqlite3 executable. Python SQLite extension links system libsqlite3. Parent plan patches sqlite-libs regardless of shell-only applicability.",
+      "shellExecutablePresentInOriginalBases": false,
+      "source": "https://sqlite.org/cves.html"
+    }
+  },
+  "buildExecuted": false,
+  "execution": {
+    "binary": false,
+    "build": false,
+    "image": false,
+    "install": false
+  },
+  "externalSources": [
+    {
+      "cachedPath": "security/quarantine/candidates/alpine-upstream/node-sqlite-gyp.txt",
+      "sha256": "66d47d8ed22d8828d372f7b611cdd05d4636a1c644d26d4be72f7f1faddcd665",
+      "size": 968,
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.24.0/deps/sqlite/sqlite.gyp"
+    },
+    {
+      "cachedPath": "security/quarantine/candidates/alpine-upstream/node-sqlite-header.txt",
+      "sha256": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+      "size": 695729,
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.24.0/deps/sqlite/sqlite3.h"
+    },
+    {
+      "cachedPath": "security/quarantine/candidates/alpine-upstream/sqlite-cves.txt",
+      "sha256": "984b20d0b60d8816610e505712e5d1dd4621154c331ccde1dc08012ae63a6621",
+      "size": 48283,
+      "url": "https://sqlite.org/cves.html"
+    },
+    {
+      "cachedPath": "security/quarantine/candidates/alpine-upstream/musl-dynlink.txt",
+      "sha256": "a12efe3464982f83fab5da801b61d4124f0f6c836db8eae90862914aa22b5b38",
+      "size": 67732,
+      "url": "https://git.musl-libc.org/cgit/musl/plain/ldso/dynlink.c?h=v1.2.6"
+    },
+    {
+      "url": "https://peps.python.org/pep-0656/",
+      "use": "musllinux_1_2 accepts musl1.2 or later for dynamically linked CPython of matching architecture."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nodejs/docker-node/main/README.md",
+      "use": "Alpine amd64 musl Node is upstream Experimental support; no runtime compatibility claim."
+    }
+  ],
+  "frontendPlatformReview": {
+    "esbuild": {
+      "installed": false,
+      "viteOptionalPeer": {
+        "optional": true
+      }
+    },
+    "layout": "The project virtual store is inside /app/node_modules; copying that whole directory preserves relative package links. Frozen installation was not executed.",
+    "libcAlias": "Rolldown DT_NEEDED libc.so is handled as the musl dynamic loader itself by load_library reserved libc-name handling; it does not require glibc or a compatibility shim.",
+    "nativeLoading": "Rolldown selects musl from /usr/bin/ldd contents; detect-libc2.1.2 used by Lightning CSS reads ELF interpreter first. The pinned Node interpreter is /lib/ld-musl-x86_64.so.1.",
+    "nodeEngine": "Pinned Node24.24.0 satisfies pnpm>=22.13.0 and Vite/Rolldown>=22.12.0.",
+    "reader": "pnpm11.29.1 dist/pnpm.mjs checkPlatform uses current Linux/x64/musl; optional incompatible snapshots are skipped. Lock retains exact platform fields and optional dependency edges.",
+    "selectedIdentities": [
+      "@rolldown/binding-linux-x64-musl@1.5.1",
+      "lightningcss-linux-x64-musl@1.33.0"
+    ],
+    "settings": {
+      "autoInstallPeers": false,
+      "ignorePnpmfile": true,
+      "ignoreScripts": true,
+      "nodeLinker": "isolated",
+      "shellEmulator": false,
+      "virtualStoreType": "project"
+    },
+    "sourceMembers": [
+      {
+        "package": "detect-libc",
+        "path": "package/lib/detect-libc.js",
+        "sha256": "5de6a1c1abec8bba5ea1261cf819d83a73c92ebe72b879ae48c59ca12320a462",
+        "size": 7503
+      },
+      {
+        "package": "lightningcss",
+        "path": "package/node/index.js",
+        "sha256": "8b7f10ff14d65a382bd7041a747df4a0d4b7c4e22b2842bcaca2588cd86bb045",
+        "size": 1665
+      },
+      {
+        "package": "rolldown",
+        "path": "package/dist/shared/binding-CxpXjeYW.mjs",
+        "sha256": "ba147092ed76f7699463678bd3d0358cabc0c5efe472a2b880c54799b4cb203c",
+        "size": 37645
+      }
+    ]
+  },
+  "images": {
+    "node": {
+      "allELF": [
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "bin/busybox",
+          "sha256": "3ea1250fe9c1b8f11a9e5ca133d0c1b7820d0247566787d6c91ec02a8c19c21b",
+          "size": 812800
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": "libc.musl-x86_64.so.1",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "lib/ld-musl-x86_64.so.1",
+          "sha256": "cc3e02006173e4d7c11c5d37deded8749cfe7786f71a70a5c87fa6f509714647",
+          "size": 670312
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libapk.so.3.0.0",
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "sbin/apk",
+          "sha256": "5f2a69b1d2c5cce60246b32208ed7c4dec23225a140a2739a6b2b72bdf0b9504",
+          "size": 115096
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/getconf",
+          "sha256": "791a3ce37940d766b4242a006a2978210decc40e035bb385c643553fc278ead0",
+          "size": 22344
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/getent",
+          "sha256": "ef03f27b18f4dfef6ccc92553d5c7cce06cd9003b3a56fd8b72572873509c3f9",
+          "size": 18496
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/iconv",
+          "sha256": "7a7306c6836018449ed373f110b25dd2eb7cc263e5fe9259f9964a280630c567",
+          "size": 14152
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/scanelf",
+          "sha256": "b5c10c4d9c1fcfe8982a654332346a40c023f70813a2eb364d87b5ea5211862a",
+          "size": 67504
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libssl.so.3",
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/ssl_client",
+          "sha256": "8b23a9dbfea3da8c6da65b93c0fc6d979a82245c17c40d8fbf94d531263b98b4",
+          "size": 14384
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/afalg.so",
+          "sha256": "9d2752401e24426ab1a384b9237a46f7aa726b79b07fd59cc7f00512353bbdb3",
+          "size": 18504
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/capi.so",
+          "sha256": "9221e162b02cc1cce59a9feda12be249490b02591b6efeaf99b8334f9236ca41",
+          "size": 13864
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/loader_attic.so",
+          "sha256": "9c6ab9de723617599c6d3e65d482e2861bade4753d4ee31ab18ea2779933f9ad",
+          "size": 47608
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/padlock.so",
+          "sha256": "9cd97e275867e24c3141add07db8aec400c952cc517111a7673b14364c1bc710",
+          "size": 22360
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libssl.so.3",
+              "libcrypto.so.3",
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libapk.so.3.0.0",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libapk.so.3.0.0",
+          "sha256": "9a5c15f4ba95b34990a6477ce431d62fd5fcd4dfbd3c079cf0d121aaf686106a",
+          "size": 293704
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libcrypto.so.3",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libcrypto.so.3",
+          "sha256": "562391bace1db9f892b4c99fbba2d682b0035eb0374fe7e90e073c7189297c19",
+          "size": 4997904
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libssl.so.3",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libssl.so.3",
+          "sha256": "8209a47c8a56c45ff5499e34b4e4a583520eb920ed3da76650bd3185ffe1b31c",
+          "size": 851832
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libz.so.1",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libz.so.1.4",
+          "sha256": "9995c2fe07ba436423709dd8ce6a186c2c6b3db7ac7719496a55554c4a95274e",
+          "size": 108376
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/ossl-modules/legacy.so",
+          "sha256": "8e3fbf4a434bfe2ead627e5bcbc080fa3923b39ca36a250d64255352512bd4c6",
+          "size": 100184
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libatomic.so.1",
+            "type": 3
+          },
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/lib/libatomic.so.1.2.0",
+          "sha256": "b4704c7357b74b1772ebabd793e587ccc9ac0cee8f5916a7530b233be8fbbb7a",
+          "size": 30320
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libgcc_s.so.1",
+            "type": 3
+          },
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/lib/libgcc_s.so.1",
+          "sha256": "5ea51dd885b6fc691eccc569d0bda739204204f6161e97075b26dc9c050d1ca1",
+          "size": 173920
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1",
+              "libgcc_s.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libstdc++.so.6",
+            "type": 3
+          },
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/lib/libstdc++.so.6.0.34",
+          "sha256": "7b0bcdd718be1b74e7fe64873eb46798a0020cac52f216e9be95a0aea4d47145",
+          "size": 2804104
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libstdc++.so.6",
+              "libgcc_s.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/bin/node",
+          "sha256": "4b59b8e3f3fc8e01b0ae306bc62a5e1ab33f5dd3b37e48de6af0da6a75b7d5aa",
+          "size": 132542344
+        }
+      ],
+      "baseReviewInput": {
+        "normalizedSha256": "5fe1c2eedd656cf8b46b485c12c8156c946751a614ee6c8fb3b5446b2d840a79",
+        "path": "security/quarantine/candidates/node-24-alpine/base-review-inputs.json",
+        "sha256": "5fe1c2eedd656cf8b46b485c12c8156c946751a614ee6c8fb3b5446b2d840a79"
+      },
+      "configSha256": "a014356ac290deb1b3b77b4fc574dee9fe24f6dda5edca85aaf6dbaf19d3d5d8",
+      "manifestSha256": "315dfd2667ee8871f17e3ff68ceb3712a85c42f50356853103d1d341e7b5fb70",
+      "runtimeMetadata": [
+        {
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/ldd",
+          "selectedDeclarations": [],
+          "sha256": "9a49c2541a439be89f1ef1496604ef3b607f460d589877c60775acf74cdb5dfb",
+          "size": 52
+        },
+        {
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/include/node/node_version.h",
+          "selectedDeclarations": [
+            "#define NODE_MAJOR_VERSION 24",
+            "#define NODE_MINOR_VERSION 24",
+            "#define NODE_PATCH_VERSION 0",
+            "|| ((major) == NODE_MAJOR_VERSION && (minor) < NODE_MINOR_VERSION) \\",
+            "|| ((major) == NODE_MAJOR_VERSION && \\",
+            "(minor) == NODE_MINOR_VERSION && (patch) <= NODE_PATCH_VERSION))"
+          ],
+          "sha256": "c1b7a12a9de0bf771724054c6f2399215ca4066a12c5acb4fb41f9a242a1613d",
+          "size": 4247
+        },
+        {
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/include/node/openssl/archs/linux-x86_64/asm/include/openssl/opensslv.h",
+          "selectedDeclarations": [
+            "# define OPENSSL_VERSION_TEXT \"OpenSSL 3.5.10 1 Dec 2026\""
+          ],
+          "sha256": "d63e0e328616e5c799426073a7ff1bba3bd4d8bf26066760e50caf1f05af9802",
+          "size": 3451
+        },
+        {
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/include/node/openssl/archs/linux-x86_64/no-asm/include/openssl/opensslv.h",
+          "selectedDeclarations": [
+            "# define OPENSSL_VERSION_TEXT \"OpenSSL 3.5.10 1 Dec 2026\""
+          ],
+          "sha256": "d63e0e328616e5c799426073a7ff1bba3bd4d8bf26066760e50caf1f05af9802",
+          "size": 3451
+        },
+        {
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/include/node/uv/version.h",
+          "selectedDeclarations": [
+            "* whenever you bump UV_VERSION_MAJOR or UV_VERSION_MINOR (but",
+            "#define UV_VERSION_MAJOR 1",
+            "#define UV_VERSION_MINOR 52",
+            "#define UV_VERSION_PATCH 1",
+            "#define UV_VERSION_HEX  ((UV_VERSION_MAJOR << 16) | \\",
+            "(UV_VERSION_MINOR <<  8) | \\"
+          ],
+          "sha256": "a859f2c21f7887d45b0372109ebc91759a6f8c408c7cbf2a12f9bbe579be403b",
+          "size": 1831
+        },
+        {
+          "layer": "sha256:bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+          "path": "usr/local/include/node/v8-version.h",
+          "selectedDeclarations": [
+            "#define V8_MAJOR_VERSION 13",
+            "#define V8_MINOR_VERSION 6",
+            "#define V8_BUILD_NUMBER 233",
+            "#define V8_PATCH_LEVEL 17"
+          ],
+          "sha256": "7a945b923eec649417fc366a50b1439af006869ca764f37d1d07be15eed47802",
+          "size": 773
+        }
+      ]
+    },
+    "python": {
+      "allELF": [
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "bin/busybox",
+          "sha256": "3ea1250fe9c1b8f11a9e5ca133d0c1b7820d0247566787d6c91ec02a8c19c21b",
+          "size": 812800
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": "libc.musl-x86_64.so.1",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "lib/ld-musl-x86_64.so.1",
+          "sha256": "cc3e02006173e4d7c11c5d37deded8749cfe7786f71a70a5c87fa6f509714647",
+          "size": 670312
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libapk.so.3.0.0",
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "sbin/apk",
+          "sha256": "5f2a69b1d2c5cce60246b32208ed7c4dec23225a140a2739a6b2b72bdf0b9504",
+          "size": 115096
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/getconf",
+          "sha256": "791a3ce37940d766b4242a006a2978210decc40e035bb385c643553fc278ead0",
+          "size": 22344
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/getent",
+          "sha256": "ef03f27b18f4dfef6ccc92553d5c7cce06cd9003b3a56fd8b72572873509c3f9",
+          "size": 18496
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/iconv",
+          "sha256": "7a7306c6836018449ed373f110b25dd2eb7cc263e5fe9259f9964a280630c567",
+          "size": 14152
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/scanelf",
+          "sha256": "b5c10c4d9c1fcfe8982a654332346a40c023f70813a2eb364d87b5ea5211862a",
+          "size": 67504
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libssl.so.3",
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/ssl_client",
+          "sha256": "8b23a9dbfea3da8c6da65b93c0fc6d979a82245c17c40d8fbf94d531263b98b4",
+          "size": 14384
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/afalg.so",
+          "sha256": "9d2752401e24426ab1a384b9237a46f7aa726b79b07fd59cc7f00512353bbdb3",
+          "size": 18504
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/capi.so",
+          "sha256": "9221e162b02cc1cce59a9feda12be249490b02591b6efeaf99b8334f9236ca41",
+          "size": 13864
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/loader_attic.so",
+          "sha256": "9c6ab9de723617599c6d3e65d482e2861bade4753d4ee31ab18ea2779933f9ad",
+          "size": 47608
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/engines-3/padlock.so",
+          "sha256": "9cd97e275867e24c3141add07db8aec400c952cc517111a7673b14364c1bc710",
+          "size": 22360
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libssl.so.3",
+              "libcrypto.so.3",
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libapk.so.3.0.0",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libapk.so.3.0.0",
+          "sha256": "9a5c15f4ba95b34990a6477ce431d62fd5fcd4dfbd3c079cf0d121aaf686106a",
+          "size": 293704
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libcrypto.so.3",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libcrypto.so.3",
+          "sha256": "562391bace1db9f892b4c99fbba2d682b0035eb0374fe7e90e073c7189297c19",
+          "size": 4997904
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libssl.so.3",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libssl.so.3",
+          "sha256": "8209a47c8a56c45ff5499e34b4e4a583520eb920ed3da76650bd3185ffe1b31c",
+          "size": 851832
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libz.so.1",
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/libz.so.1.4",
+          "sha256": "9995c2fe07ba436423709dd8ce6a186c2c6b3db7ac7719496a55554c4a95274e",
+          "size": 108376
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/lib/ossl-modules/legacy.so",
+          "sha256": "8e3fbf4a434bfe2ead627e5bcbc080fa3923b39ca36a250d64255352512bd4c6",
+          "size": 100184
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba",
+          "path": "usr/bin/c_rehash",
+          "sha256": "f082c7171e61a8a29addf72b0f0b112be5e5e5ec24320cec9df677557987964d",
+          "size": 14392
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba",
+          "path": "usr/sbin/update-ca-certificates",
+          "sha256": "3d3cc3278ce442623c2689ca577afda14f284d43a1a43a88c33fb41cd5cf8849",
+          "size": 14224
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libbz2.so.1",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libbz2.so.1.0.8",
+          "sha256": "790364d377669c0f29b6a39776d0bc1c65a3618eaba151cb7ca1d01f4514cdc8",
+          "size": 78480
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libffi.so.8",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libffi.so.8.5.3",
+          "sha256": "14f6479ed6cba0dc1f1902f3876cd0380e5ece5c121cb919667b073f90e54eac",
+          "size": 43056
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libgdbm.so.6",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libgdbm.so.6.0.0",
+          "sha256": "dbd15aaf4ac28ec0f4a400eeb18e79c05ca2729cb42037c1bca79b6aa70c48bd",
+          "size": 59264
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libgdbm.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libgdbm_compat.so.4",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libgdbm_compat.so.4.0.0",
+          "sha256": "eeac1a6d1fdc728de829f2348e87942e00152098430be76f9bf78c0e13b51336",
+          "size": 13936
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "liblzma.so.5",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/liblzma.so.5.8.5",
+          "sha256": "48c8d516e692719e715211538ace89908cbb537915be129af5041c5e1479b846",
+          "size": 235384
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libncursesw.so.6",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libncursesw.so.6.6",
+          "sha256": "d346fb4781cad0772284a37f8e72ce29dedf9e9ac00a0b3cc5c0b3a40fa4808c",
+          "size": 346984
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libncursesw.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libpanelw.so.6",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libpanelw.so.6.6",
+          "sha256": "49bafca53f70623128accffce5ab086a573792803f149501924189597aaa6ab6",
+          "size": 17960
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libncursesw.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libreadline.so.8",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libreadline.so.8.3",
+          "sha256": "5918562179c8158f1d3c7feebf56c78f706e43ac9b594866f93837066677dae1",
+          "size": 297728
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [
+              "/usr/lib"
+            ],
+            "soname": "libsqlite3.so.0",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libsqlite3.so.3.54.1",
+          "sha256": "2a0a9f55c43f4f1d1f6021a951ca02653690264352e7a0ff4d80fbe85da3ecca",
+          "size": 1664912
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libuuid.so.1",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/lib/libuuid.so.1.3.0",
+          "sha256": "69f5feff165ce0adf2f9db2d9e745338bdcbf43e1c965a49b01e8f485328dea4",
+          "size": 30624
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": "/lib/ld-musl-x86_64.so.1",
+            "machine": 62,
+            "needed": [
+              "libpython3.13.so.1.0",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [
+              "$ORIGIN/../lib"
+            ],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/bin/python3.13",
+          "sha256": "c5d7edc40ae7e9b8142b97856c6ea56f8ab7f97677cf9f90d68dda0dba266f68",
+          "size": 14000
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libpython3.13.so.1.0",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/libpython3.13.so.1.0",
+          "sha256": "b6c9d826e871ea016d1316eee05666873c334de1c17d589a017ed6943118ba3a",
+          "size": 5894656
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libpython3.13.so.1.0",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": "libpython3.so",
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/libpython3.so",
+          "sha256": "bdf78016fb53a54de7f37ac34cf691814c2644fc92152b06dcdb725cc50dc6e0",
+          "size": 13712
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 1
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/config-3.13-x86_64-linux-musl/python.o",
+          "sha256": "6f345d9dd3ad0ec8c7bba4ba49c636f84501b4be6e0d5bcd7b8280d08b6ba793",
+          "size": 9704
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_asyncio.cpython-313-x86_64-linux-musl.so",
+          "sha256": "d7acda1ab7cee280556ee37da7981d06c632265957fe7c1dc86360efcdadbcc5",
+          "size": 81032
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_bisect.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ca3e151142077d88d22b353058eb5a1ec8c41a3ea76a5dada16737b257f8d105",
+          "size": 27104
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_blake2.cpython-313-x86_64-linux-musl.so",
+          "sha256": "be77597b61e86fa20397948fb6621e1407e559a3606ca99f8cfb1d0f8dd5a309",
+          "size": 48128
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libbz2.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_bz2.cpython-313-x86_64-linux-musl.so",
+          "sha256": "2cd26484ddd1b92a8e260f3c75e8ab5587485a9ab2617c87c4fcda8c7d01aa5e",
+          "size": 27288
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_cn.cpython-313-x86_64-linux-musl.so",
+          "sha256": "f68c1fba802718aa1ed544a03a8ebb4cdc8cee04afae25e15d77b36a707397b1",
+          "size": 153600
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_hk.cpython-313-x86_64-linux-musl.so",
+          "sha256": "1cc5f6f1fc341b2d32858e1ca9031cbeab17ff766992282ff5ba9c03666c8d20",
+          "size": 161792
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_iso2022.cpython-313-x86_64-linux-musl.so",
+          "sha256": "dc5fe031247d077d918457a79017facd11791901bd0e0e29cc5c0e8520d2f821",
+          "size": 34816
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_jp.cpython-313-x86_64-linux-musl.so",
+          "sha256": "9c96563e837a85a78be0bb88241beccdd8759d57f47625e2b3708e0de44e02d4",
+          "size": 272384
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_kr.cpython-313-x86_64-linux-musl.so",
+          "sha256": "b3ca08a39b6d4a62450d41eac124d1a6ece5b482b30e91fcee3dc07196423524",
+          "size": 141312
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_codecs_tw.cpython-313-x86_64-linux-musl.so",
+          "sha256": "2d16b9ae186bbd89e23f9bed0dd2bbf631bde54793ff924b529edebdf0210720",
+          "size": 112640
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_contextvars.cpython-313-x86_64-linux-musl.so",
+          "sha256": "7a8749f929c2fcf8a5cfe6570069165fd79547536b277016e9d108d5f2130329",
+          "size": 14256
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_csv.cpython-313-x86_64-linux-musl.so",
+          "sha256": "58fa8e110b6561ec75d8f8623c3441772f22c4021a29df2a0c378e85c1cd137d",
+          "size": 40904
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libffi.so.8",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_ctypes.cpython-313-x86_64-linux-musl.so",
+          "sha256": "2d88c93e48672915d08c538a02e39bf45bfab3dc2403d31ffae1e3eaa1c84f6b",
+          "size": 149144
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_ctypes_test.cpython-313-x86_64-linux-musl.so",
+          "sha256": "57d5c93a62875cf24fb0887d8081bf06873883abe81b00b24f6449c30330e8ca",
+          "size": 26776
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libncursesw.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_curses.cpython-313-x86_64-linux-musl.so",
+          "sha256": "878d666009ed596d6b190634abda450cee9e0b822c5b1f5bd5d0bb185a30a1f0",
+          "size": 146872
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libpanelw.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_curses_panel.cpython-313-x86_64-linux-musl.so",
+          "sha256": "9f6182bf6c3023b24419e8da967c3611844c350b9b81b17f383eb1060af795a1",
+          "size": 27576
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_datetime.cpython-313-x86_64-linux-musl.so",
+          "sha256": "a99b6cd45eeb13dfb15618ea5a1581bd5dec87b8b67e4268196b7638c3fb4e9a",
+          "size": 124792
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libgdbm_compat.so.4",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_dbm.cpython-313-x86_64-linux-musl.so",
+          "sha256": "535e7389c15f1592574df367d449de9e1676163a76e291ae1c7d4394504fa19d",
+          "size": 23192
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_decimal.cpython-313-x86_64-linux-musl.so",
+          "sha256": "4e9222421e0a27c4d8d3eb9db7aafc5545e069e2d58241d4072dc8ed10544583",
+          "size": 350080
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_elementtree.cpython-313-x86_64-linux-musl.so",
+          "sha256": "9681790f1fe1a3448b1a2c8bd8aacf22b9ffcb889a8f13470f8a66aba7b41496",
+          "size": 87768
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libgdbm.so.6",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_gdbm.cpython-313-x86_64-linux-musl.so",
+          "sha256": "277c72060447067aaebf8d3d66878fb97f0168200702c83aae451736d75fe678",
+          "size": 27320
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_hashlib.cpython-313-x86_64-linux-musl.so",
+          "sha256": "7203bbd0d83c21d0b61cb8a79a81163fc5b1bac0a4e2ca864aee729ea382a9b2",
+          "size": 67416
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_heapq.cpython-313-x86_64-linux-musl.so",
+          "sha256": "04dcfd30fced7b0f7a1c2c92c479628a45ee0e90e2344440766927d2e4fb9ea8",
+          "size": 26768
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_interpchannels.cpython-313-x86_64-linux-musl.so",
+          "sha256": "d09395215fe1b114294de582e156712d85d6bf71b32d77c696be5f14e344be57",
+          "size": 52712
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_interpqueues.cpython-313-x86_64-linux-musl.so",
+          "sha256": "4e40b596ef3f074075be8fecc12caca342c221ebd5a3720c3a18a307bb66a838",
+          "size": 31272
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_interpreters.cpython-313-x86_64-linux-musl.so",
+          "sha256": "cc7194337757e51c01c13ef66b73f677005eb5bf1efd1f30c7b6973f28dfc233",
+          "size": 44136
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_json.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ce79002af07a691cb9f108b9e329f5ab88eb6c206703c16c115bcf47cfe2e569",
+          "size": 48264
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_lsprof.cpython-313-x86_64-linux-musl.so",
+          "sha256": "8f64afadde0d2583865f8405b480e0a9ff538f94812544c7c027662964a8c54c",
+          "size": 31480
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "liblzma.so.5",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_lzma.cpython-313-x86_64-linux-musl.so",
+          "sha256": "36fa64bfb08c33bbb03d694b169cf3f9c57cb430b14d7d538e003113b5d07f65",
+          "size": 40080
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_md5.cpython-313-x86_64-linux-musl.so",
+          "sha256": "4cd7aa038994d404a46635f4e9f8937ce929a58893abe96aaf1d9bb9bd2042df",
+          "size": 27192
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_multibytecodec.cpython-313-x86_64-linux-musl.so",
+          "sha256": "2c5b9fc4481787f3ff26b31a1bfeb9642c41304254063e4e72f6cd218ad3a432",
+          "size": 45448
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_multiprocessing.cpython-313-x86_64-linux-musl.so",
+          "sha256": "25614235912cbee90831c9c67166ea72fa25c644f500cc81443c47545a269eda",
+          "size": 23528
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_opcode.cpython-313-x86_64-linux-musl.so",
+          "sha256": "895d4a292ff15b69c162e916b2c43b3ec5c3461e62d2cc876b59d702af53fb5d",
+          "size": 28000
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_pickle.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ac6ee47a04413f0f3bd7357b7014ebdcd9f3e939c343bc36048bcfc3e525f894",
+          "size": 127688
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_posixshmem.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ba03902c1a47f84ebb55a0e7a603008b7cffaa4b8bdfb757c828b20ef5a61539",
+          "size": 14360
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313-x86_64-linux-musl.so",
+          "sha256": "b666d09632ce35a757b4966814592be92bc7369fe755ab038afc7c44c42dd15c",
+          "size": 26544
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_queue.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ebccd9faa5b80dc58e5c5b03ea2578f85700ff42adaf054dae58d8f0ca864a28",
+          "size": 23288
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_random.cpython-313-x86_64-linux-musl.so",
+          "sha256": "663e6c217c559ab77fcbccabf9ebf0ac877a9570851c88abe9248a4511f19dbe",
+          "size": 22728
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_sha1.cpython-313-x86_64-linux-musl.so",
+          "sha256": "9f1faff217311bb397f04037f5a1da541b503851d35eb288af9f0f9d1bbc061d",
+          "size": 23096
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_sha2.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ebb7899002ebf71a0adffcbc03bb3b31c0f25ce99d1e4e97e3dc2ff0252d21c9",
+          "size": 81336
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_sha3.cpython-313-x86_64-linux-musl.so",
+          "sha256": "27393b01ee6f50ec65ef43090c7a885898fc216b73997e647dbb3c8568cce147",
+          "size": 36728
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_socket.cpython-313-x86_64-linux-musl.so",
+          "sha256": "b01b3f241bd6eeaf924b4353487eb0efde25a898b4dd8c365859b436f99bb78e",
+          "size": 115288
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libsqlite3.so.0",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_sqlite3.cpython-313-x86_64-linux-musl.so",
+          "sha256": "7b0f64eeb1b41d18df2ae49eaa682e7f2d595d699653a6c55ee9c24f905980fd",
+          "size": 138856
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libssl.so.3",
+              "libcrypto.so.3",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_ssl.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ae721fef88199755178ff95ec75b6dc73b324dc0a548c00ebc70f87c28fdb7eb",
+          "size": 250336
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_statistics.cpython-313-x86_64-linux-musl.so",
+          "sha256": "34c72410ea09ebbb0c0d3cd08a82d9374b6ff71dc7aa463b9a388d836a6ab949",
+          "size": 14256
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_struct.cpython-313-x86_64-linux-musl.so",
+          "sha256": "b3eaa7c59f9508b0f1465e36a12ec75a19432c869e719321b4bedda62dca6610",
+          "size": 58280
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testbuffer.cpython-313-x86_64-linux-musl.so",
+          "sha256": "87b7d55f09e664bc67273bf9d15e7d786de0738bd3dc6f9d5bde9875e4b7579d",
+          "size": 45208
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testcapi.cpython-313-x86_64-linux-musl.so",
+          "sha256": "fb0aef17761488ee439b55e7be74081ce876bd4a04fc5d6b43becf126861cd82",
+          "size": 330392
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testclinic.cpython-313-x86_64-linux-musl.so",
+          "sha256": "1c2da92d31c3310fd5f95559f928789ed277ad2ad26d74419ed72c1215281ab1",
+          "size": 111512
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testclinic_limited.cpython-313-x86_64-linux-musl.so",
+          "sha256": "6bacd571cfaa01e9a37683e6fedb981e27b2d8c41566e4a85752e6386ec0b1bc",
+          "size": 14352
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testexternalinspection.cpython-313-x86_64-linux-musl.so",
+          "sha256": "5b95442e4c07392f1d0308e40591b91433d144985643caa1ef21a65539a4929a",
+          "size": 14192
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testimportmultiple.cpython-313-x86_64-linux-musl.so",
+          "sha256": "d30f85520e4b7b0ea500b9613ce6876a0a9e4eb29ad51792c3339d9438c1a003",
+          "size": 14448
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testinternalcapi.cpython-313-x86_64-linux-musl.so",
+          "sha256": "0aff528543c016af276e718eafd0bdd0bbb132328e7b6dd4c78f221079bc28fb",
+          "size": 83752
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testlimitedcapi.cpython-313-x86_64-linux-musl.so",
+          "sha256": "256dac6f96bc11c7bd236b95e8df9ed43ad94360d8baa28d73e3ae588f0428f5",
+          "size": 201488
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testmultiphase.cpython-313-x86_64-linux-musl.so",
+          "sha256": "206198f3d560585bf06e3bee8053df7fba6eee35b11cd248d7fbb7e76463f13f",
+          "size": 35480
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_testsinglephase.cpython-313-x86_64-linux-musl.so",
+          "sha256": "af26b846b9605fd0899eff3980934b6d4dec3c03b774986890f52c72af133e21",
+          "size": 19728
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libtk8.6.so",
+              "libtcl8.6.so",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_tkinter.cpython-313-x86_64-linux-musl.so",
+          "sha256": "fe03f335fa64013456472042f62ef62e90571b54ed545cf44ba30ba52f94571d",
+          "size": 69176
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libuuid.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_uuid.cpython-313-x86_64-linux-musl.so",
+          "sha256": "e40755b341aaa05c206c21d8cbd7249d582572e502e7b4d7f257f64f01e40b6b",
+          "size": 14416
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_xxtestfuzz.cpython-313-x86_64-linux-musl.so",
+          "sha256": "8234be7f53095794fac3592ca7e251781fcd8d7bc28240a7450ad14f40cdf888",
+          "size": 22496
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/_zoneinfo.cpython-313-x86_64-linux-musl.so",
+          "sha256": "dc9ad7e114f9b3dae15a2b7c2d6116dde7da6b2886f3f4c50e597e1c99f952af",
+          "size": 40312
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/array.cpython-313-x86_64-linux-musl.so",
+          "sha256": "976579ded2eda73c16ed2bd2d3d5fbcfb490782b7dd06f5663e444c4e3b03f8a",
+          "size": 69704
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/binascii.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ecb09b9b1848c8b0f292d3a768af36c68d58fa5d71a918556fdfb5af9e5f9db0",
+          "size": 31744
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/cmath.cpython-313-x86_64-linux-musl.so",
+          "sha256": "536e11ad9930af3554390ded6872bb692e4af1e7d8bcd67f1710040747f5ef95",
+          "size": 43808
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/fcntl.cpython-313-x86_64-linux-musl.so",
+          "sha256": "0430aaad75091c13a679d9659c4109edb39e1642116bf08acd20fb77da47a3d6",
+          "size": 22544
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/grp.cpython-313-x86_64-linux-musl.so",
+          "sha256": "587300d1f794d766dd02fdf9995a0b0e20f8589eb6d8dd780bd18149cdbc6ddd",
+          "size": 18744
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/math.cpython-313-x86_64-linux-musl.so",
+          "sha256": "4bf468be61651c99b057c94d20d68cc1d74b3c40481ec195038ac2069f5ef4d1",
+          "size": 90144
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/mmap.cpython-313-x86_64-linux-musl.so",
+          "sha256": "0c39ae0ce4cfe50baf9a28493d6b4e941e8bfd4bb74b4052f4ecefb8d2457438",
+          "size": 31784
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-musl.so",
+          "sha256": "32eab3fa783f25a87968a399bde1b46fffb0f04c295f5ec1b8beca95f4e9ef1e",
+          "size": 262416
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libreadline.so.8",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/readline.cpython-313-x86_64-linux-musl.so",
+          "sha256": "8f00b6e827c0c81dbdde96068f24a4b1d0179bdbf3841ff222c024e05d66c2bc",
+          "size": 39600
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/resource.cpython-313-x86_64-linux-musl.so",
+          "sha256": "b0544ded8e69af2685681301857731cdfedc21e7257b76e6a65fd7bba04d57f3",
+          "size": 22920
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/select.cpython-313-x86_64-linux-musl.so",
+          "sha256": "3a19a0bd126677d51a090d8458feb9a7b5f01cdb20ab989c70e723091efe7b10",
+          "size": 32072
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/syslog.cpython-313-x86_64-linux-musl.so",
+          "sha256": "e69efc9f620e95d3574a399789c2dd5105b5ef173a68e949f998123a0a2729bd",
+          "size": 18688
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/termios.cpython-313-x86_64-linux-musl.so",
+          "sha256": "8e533ca4e32e8313aa233a5012c4cec523a1da9a8a74010250e03461f89acdcf",
+          "size": 34552
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/unicodedata.cpython-313-x86_64-linux-musl.so",
+          "sha256": "ce45bab5ae7b7d910b65c82f855730ac9c160ea9ec938b6c66e160cc93ebcb3f",
+          "size": 705144
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/xxlimited.cpython-313-x86_64-linux-musl.so",
+          "sha256": "51247c232761585a05826ec5c8b2caed1b19470ac6eab2c91e386f34ccb1b77a",
+          "size": 18824
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/xxlimited_35.cpython-313-x86_64-linux-musl.so",
+          "sha256": "872b902633ad0cf8c7bb42793e93bafd4973b92bb8c1436f51fa6505defe86cc",
+          "size": 14696
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/xxsubtype.cpython-313-x86_64-linux-musl.so",
+          "sha256": "d7e61a55ea153f4e80dba5ee5110f36d5046f0fb8b9cc97534629e1cabad59b7",
+          "size": 15560
+        },
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libz.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/lib-dynload/zlib.cpython-313-x86_64-linux-musl.so",
+          "sha256": "6e2210369da1e75e0f1372779af8ba084c57ae0ed91afeadd97c7f7ef44723f5",
+          "size": 57872
+        }
+      ],
+      "baseReviewInput": {
+        "normalizedSha256": "3c5789e9184607dbd2323f8c1f5cb04fccb389adab1294d0d80b931c369349f6",
+        "path": "security/quarantine/candidates/python-3.13-alpine/base-review-inputs.json",
+        "sha256": "3c5789e9184607dbd2323f8c1f5cb04fccb389adab1294d0d80b931c369349f6"
+      },
+      "configSha256": "1acc583eae14dc672aeab2274861c1283ed5a631556b4417169588d4328a7f7a",
+      "manifestSha256": "8f4d8ec8d5b2dfa4e337d6d8daf296a1f71203635ba2a1986873e3f617ec8391",
+      "runtimeMetadata": [
+        {
+          "layer": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+          "path": "usr/bin/ldd",
+          "selectedDeclarations": [],
+          "sha256": "9a49c2541a439be89f1ef1496604ef3b607f460d589877c60775acf74cdb5dfb",
+          "size": 52
+        },
+        {
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/include/python3.13/pyconfig.h",
+          "selectedDeclarations": [
+            "/* Alternative SOABI used in debug build to load C extensions built in release",
+            "/* #undef ALT_SOABI */",
+            "/* #undef Py_GIL_DISABLED */"
+          ],
+          "sha256": "095c47b0e0de8fc01f406f8b5b30b64f0984d01ccf848ae518bc557ed4bc7e14",
+          "size": 59259
+        },
+        {
+          "layer": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+          "path": "usr/local/lib/python3.13/_sysconfigdata__linux_x86_64-linux-musl.py",
+          "selectedDeclarations": [
+            "'ALT_SOABI': 0,",
+            "'Py_GIL_DISABLED': 0,",
+            "'SOABI': 'cpython-313-x86_64-linux-musl',"
+          ],
+          "sha256": "c7ffe05b07188602b010d462773953e76c9fd1c5a6fe22b0b5d8e7425e957ec0",
+          "size": 45913
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "backend/install_wheels.py": {
+      "normalizedSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+      "sha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e"
+    },
+    "backend/pyproject.toml": {
+      "normalizedSha256": "3ea20213e5ee8814a8bc4bdec39b8e4f56ddfac63c3d746fe21b48b26d1cdc51",
+      "sha256": "3ea20213e5ee8814a8bc4bdec39b8e4f56ddfac63c3d746fe21b48b26d1cdc51"
+    },
+    "backend/uv.lock": {
+      "normalizedSha256": "9f665093209b563c563786cefdd46e3713fc5bc1b2191009106057f9242dddd3",
+      "sha256": "9f665093209b563c563786cefdd46e3713fc5bc1b2191009106057f9242dddd3"
+    },
+    "backend/wheel-install-plan.json": {
+      "normalizedSha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5",
+      "sha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5"
+    },
+    "frontend/package-lock.json": {
+      "normalizedSha256": "c251c3c4c94cc4cb121bbced6d8253fb909b596c7f796da7364b7c7e4b06a1dc",
+      "sha256": "c251c3c4c94cc4cb121bbced6d8253fb909b596c7f796da7364b7c7e4b06a1dc"
+    },
+    "frontend/package.json": {
+      "normalizedSha256": "d3c7146b75171b0aee811aa6669f89a724d6cb9b16071d3c0142bc9c5d5e2ba1",
+      "sha256": "d3c7146b75171b0aee811aa6669f89a724d6cb9b16071d3c0142bc9c5d5e2ba1"
+    },
+    "frontend/pnpm-lock.yaml": {
+      "normalizedSha256": "e416bd01fb57a499ed7a1d69b7f1a3d93e2063db588a1424faf7ff99365aefeb",
+      "sha256": "e416bd01fb57a499ed7a1d69b7f1a3d93e2063db588a1424faf7ff99365aefeb"
+    },
+    "frontend/pnpm-workspace.yaml": {
+      "normalizedSha256": "b0efbac4d62306cdee07749b096e559c2f774bea9a88d0336d3abd976757a46f",
+      "sha256": "b0efbac4d62306cdee07749b096e559c2f774bea9a88d0336d3abd976757a46f"
+    },
+    "security/evidence/dependency-audit.json": {
+      "normalizedSha256": "678b9c947fc389cb4b7163f1cae713afcdcb9a5ee2ff4995d9676fa3941246b8",
+      "sha256": "f6b5daa2dd7b57cab068130aa54a898f62a12ad14733cfc29c7b5f239d6e8cd5"
+    },
+    "security/evidence/frontend-lock-verification.json": {
+      "normalizedSha256": "a72df09a9e7809d757528f752db0e656ccbcc135c6756537dea54b4cfcf1a22e",
+      "sha256": "e2a8cf00da70bf8de0534d31efd01208b737d842538622766fcfc5ede2a3d06e"
+    },
+    "security/evidence/reviewed-installer.json": {
+      "normalizedSha256": "0fb5f9512e5f29368f35c4d4a1b44b7c39a9bf234aa50d5c0a60a380b3c01ed9",
+      "sha256": "2d8cd0a6877949a3afeb3341e11f565d98f4325cf0b4695b0294e0a0b2896758"
+    }
+  },
+  "limitations": [
+    "No venv, wheel installation, package import, build, container, or runtime validation was performed.",
+    "ELF dynamic dependency tables prove the inspected linkage, not absence of every possible dynamic loading behavior or unknown vulnerability.",
+    "Alpine amd64 Node musl is upstream Experimental support; this is a compatibility inference from exact artifacts, not an execution result."
+  ],
+  "npmNative": [
+    {
+      "archiveSha256": "461bc9f0c25b6c7806b34288e0c36569426e5060f2ede129f09da32f28e7a2a1",
+      "integrity": "sha512-kdjVQjMca17YQINBABfgA8VTjD+T99DEtIqvRfb7RSOuzNu1L0X7SqPJ05uAVkMX9U3TddfWB4dGiBhNwZo1jg==",
+      "members": [
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.so"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "path": "package/rolldown-binding.linux-x64-musl.node",
+          "sha256": "507a1aca3a1af709b608745b8203612670664c56817fdab75237bc31ac55985f",
+          "size": 25216104
+        }
+      ],
+      "name": "@rolldown/binding-linux-x64-musl",
+      "platform": {
+        "cpu": [
+          "x64"
+        ],
+        "engines": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "libc": [
+          "musl"
+        ],
+        "os": [
+          "linux"
+        ]
+      },
+      "url": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.5.1.tgz",
+      "version": "1.5.1"
+    },
+    {
+      "archiveSha256": "f3a1a10f3c393db5ce03438035b94fcd48bc7b7b52bb97f76a3ed52784624441",
+      "integrity": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==",
+      "members": [
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "path": "package/lightningcss.linux-x64-musl.node",
+          "sha256": "a5cf77ba1e47a5539987d569d973bc9389f8c2bb1522d36a3adf22c82afaa86d",
+          "size": 10032056
+        }
+      ],
+      "name": "lightningcss-linux-x64-musl",
+      "platform": {
+        "cpu": [
+          "x64"
+        ],
+        "engines": {
+          "node": ">= 12.0.0"
+        },
+        "libc": [
+          "musl"
+        ],
+        "os": [
+          "linux"
+        ]
+      },
+      "url": "https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz",
+      "version": "1.33.0"
+    }
+  ],
+  "observedAt": "2026-12-17T19:47:32.639170+00:00",
+  "packagesInstalled": false,
+  "pythonPlatformReview": {
+    "gilDisabled": false,
+    "installer": "backend/install_wheels.py is first-party standard-library code; future invocation uses isolated Python, exact hash plan and network-none. No third-party installer is retained.",
+    "muslVersion": "1.2.6-r7",
+    "soabi": "cpython-313-x86_64-linux-musl",
+    "version": "3.13.18",
+    "wheelPolicy": "Six py3-none-any wheels plus one cp313-cp313-musllinux_1_2_x86_64 wheel; all exact artifacts already in unchanged uv.lock and dependency audit. No source distributions or build hooks are used."
+  },
+  "pythonWheels": [
+    {
+      "members": [
+        {
+          "path": "blinker-1.9.0.dist-info/WHEEL",
+          "sha256": "0a950253178741b44de54191407611268acee407fe432fdf1cc72d710f034862",
+          "size": 82
+        },
+        {
+          "path": "blinker-1.9.0.dist-info/METADATA",
+          "sha256": "b8846233cc238db1e40ad6c2c93bdcb54dfb200664d2411ee64c4095dd5dbf30",
+          "size": 1633
+        }
+      ],
+      "name": "blinker",
+      "requiresPython": ">=3.9",
+      "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+      "size": 8458,
+      "url": "https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl",
+      "version": "1.9.0",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 3.10.1\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "path": "click-8.5.1.dist-info/WHEEL",
+          "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+          "size": 82
+        },
+        {
+          "path": "click-8.5.1.dist-info/METADATA",
+          "sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+          "size": 2567
+        }
+      ],
+      "name": "click",
+      "requiresPython": ">=3.10",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "size": 126163,
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "version": "8.5.1",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "path": "flask-3.1.3.dist-info/WHEEL",
+          "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+          "size": 82
+        },
+        {
+          "path": "flask-3.1.3.dist-info/METADATA",
+          "sha256": "aa6760ed6f545704474d70733e4a63a7f1481e376973edc896a13d02a7224c7c",
+          "size": 3167
+        }
+      ],
+      "name": "flask",
+      "requiresPython": ">=3.9",
+      "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
+      "size": 103424,
+      "url": "https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl",
+      "version": "3.1.3",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 3.12.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "path": "itsdangerous-2.2.0.dist-info/WHEEL",
+          "sha256": "1196c6921ec87b83e865f450f08d19b8ff5592537f4ef719e83484e546abe33e",
+          "size": 81
+        },
+        {
+          "path": "itsdangerous-2.2.0.dist-info/METADATA",
+          "sha256": "d2b934fb56708a1b94e439f0255c0f5a8108e3258ec827b18a1dc9c991db9611",
+          "size": 1924
+        }
+      ],
+      "name": "itsdangerous",
+      "requiresPython": ">=3.8",
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+      "size": 16234,
+      "url": "https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl",
+      "version": "2.2.0",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 3.9.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "path": "jinja2-3.1.6.dist-info/WHEEL",
+          "sha256": "ff6a3334508b59cf776cae1628708ef9e0d410d0e5a3e76073d714deaa2460ee",
+          "size": 82
+        },
+        {
+          "path": "jinja2-3.1.6.dist-info/METADATA",
+          "sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+          "size": 2871
+        }
+      ],
+      "name": "jinja2",
+      "requiresPython": ">=3.7",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "size": 134899,
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "version": "3.1.6",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 3.11.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "elf": {
+            "class": "ELF64",
+            "interpreter": null,
+            "machine": 62,
+            "needed": [
+              "libc.musl-x86_64.so.1"
+            ],
+            "searchPaths": [],
+            "soname": null,
+            "type": 3
+          },
+          "path": "markupsafe/_speedups.cpython-313-x86_64-linux-musl.so",
+          "sha256": "8528a9079b5f8550329b8b67df8d96753fbb9618ca4c803e47c7bda66f6622bf",
+          "size": 38184
+        },
+        {
+          "path": "markupsafe-3.0.4.dist-info/METADATA",
+          "sha256": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
+          "size": 2690
+        },
+        {
+          "path": "markupsafe-3.0.4.dist-info/WHEEL",
+          "sha256": "f78ece3ef57a866abad579e9e49a3af83f1596df22a2f82e15199330b6a026ff",
+          "size": 112
+        }
+      ],
+      "name": "markupsafe",
+      "requiresPython": ">=3.9",
+      "sha256": "2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17",
+      "size": 23076,
+      "url": "https://files.pythonhosted.org/packages/ab/5f/801ce02a02e7aee0f784b1ec7843026178f6adeb9c93ac67eb1992a9a84d/markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl",
+      "version": "3.0.4",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: setuptools (84.0.0)\nRoot-Is-Purelib: false\nTag: cp313-cp313-musllinux_1_2_x86_64\n\n"
+      ]
+    },
+    {
+      "members": [
+        {
+          "path": "werkzeug-3.1.9.dist-info/WHEEL",
+          "sha256": "96a37c8d7b7f425a05386731f644adbd66ebca17c45e8236176cfe614466df9d",
+          "size": 81
+        },
+        {
+          "path": "werkzeug-3.1.9.dist-info/METADATA",
+          "sha256": "9f04352e946ecb0883fbf379994c1cacf6720a124acdd7fd59029a889f4eebba",
+          "size": 4054
+        }
+      ],
+      "name": "werkzeug",
+      "requiresPython": ">=3.9",
+      "sha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab",
+      "size": 228700,
+      "url": "https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl",
+      "version": "3.1.9",
+      "wheelMetadata": [
+        "Wheel-Version: 1.0\nGenerator: flit 4.1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+      ]
+    }
+  ],
+  "runtimeValidated": false,
+  "schemaVersion": 1,
+  "scope": "Static musl compatibility and ELF linkage of pinned original bases and exact application artifacts. OS patch authentication and vulnerability coverage are assessed separately. No installed or running image is claimed.",
+  "status": "static-compatibility-pass",
+  "targetPlatform": {
+    "architecture": "amd64",
+    "libc": "musl",
+    "os": "linux"
+  }
+}

@@ -1,19 +1,16 @@
 # Reviewed source remediation only. No build or application execution is authorized.
-FROM node:24.24.0-bookworm-slim@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96 AS os-patched
+FROM node:24.24.0-alpine3.25@sha256:315dfd2667ee8871f17e3ff68ceb3712a85c42f50356853103d1d341e7b5fb70 AS os-patched
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 ARG SECURITY_REVIEW
 RUN test "$SECURITY_REVIEW" = "review-cleared"
-# Exact signed-index artifacts; the transaction has no network access.
-ADD --checksum=sha256:3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc-bin_2.36-9+deb12u15_amd64.deb /tmp/os-patches/libc-bin.deb
-ADD --checksum=sha256:292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064 https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/g/glibc/libc6_2.36-9+deb12u15_amd64.deb /tmp/os-patches/libc6.deb
-ADD --checksum=sha256:67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c https://snapshot.debian.org/archive/debian-security/20261216T000000Z/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb /tmp/os-patches/libzstd1.deb
-RUN --network=none export DEBIAN_FRONTEND=noninteractive && \
-    dpkg --unpack /tmp/os-patches/libc-bin.deb /tmp/os-patches/libc6.deb /tmp/os-patches/libzstd1.deb && \
-    dpkg --configure --pending && \
-    test -z "$(dpkg --audit)" && \
-    test "$(dpkg-query -W -f='${Version}' libc-bin)" = '2.36-9+deb12u15' && \
-    test "$(dpkg-query -W -f='${Version}' libc6)" = '2.36-9+deb12u15' && \
-    test "$(dpkg-query -W -f='${Version}' libzstd1)" = '1.5.4+dfsg2-5+deb12u1' && \
+# Exact signed Alpine packages; no glibc or compatibility package is introduced.
+ADD --checksum=sha256:c052b732278c0ddae64ae49c1e1c0c0243a2657402a3dbd2028d6e75f24b1c8b https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/busybox-1.38.0-r13.apk /tmp/os-patches/busybox-1.38.0-r13.apk
+ADD --checksum=sha256:dff14c9e59422138bc9317b8a6eedaf23aae8ed05b82b02a7d3a1dbf12cad7a4 https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/busybox-binsh-1.38.0-r13.apk /tmp/os-patches/busybox-binsh-1.38.0-r13.apk
+ADD --checksum=sha256:5933ae84f4ad0d1e60752ff39a8016e4a649f0e6817f3cb712f82234a7e97b0f https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/ssl_client-1.38.0-r13.apk /tmp/os-patches/ssl_client-1.38.0-r13.apk
+RUN --network=none apk add --no-network --no-cache --repositories-file /dev/null /tmp/os-patches/busybox-1.38.0-r13.apk /tmp/os-patches/busybox-binsh-1.38.0-r13.apk /tmp/os-patches/ssl_client-1.38.0-r13.apk && \
+    apk info --installed 'busybox=1.38.0-r13' && \
+    apk info --installed 'busybox-binsh=1.38.0-r13' && \
+    apk info --installed 'ssl_client=1.38.0-r13' && \
     rm -rf /tmp/os-patches
 
 FROM os-patched AS dependencies

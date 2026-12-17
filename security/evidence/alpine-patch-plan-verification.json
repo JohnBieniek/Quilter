@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-17T20:34:08.699222+00:00",
+  "status": "pass",
+  "errors": [],
+  "images": {
+    "node": {
+      "packageCount": 19,
+      "dependencyCount": 31,
+      "worldConstraintCount": 8,
+      "patchCount": 3,
+      "plannedVersions": {
+        "busybox": "1.38.0-r13",
+        "busybox-binsh": "1.38.0-r13",
+        "ssl_client": "1.38.0-r13"
+      },
+      "imageDigest": "sha256:315dfd2667ee8871f17e3ff68ceb3712a85c42f50356853103d1d341e7b5fb70"
+    },
+    "python": {
+      "packageCount": 29,
+      "dependencyCount": 57,
+      "worldConstraintCount": 9,
+      "patchCount": 4,
+      "plannedVersions": {
+        "busybox": "1.38.0-r13",
+        "busybox-binsh": "1.38.0-r13",
+        "ssl_client": "1.38.0-r13",
+        "sqlite-libs": "3.54.1-r1"
+      },
+      "imageDigest": "sha256:8f4d8ec8d5b2dfa4e337d6d8daf296a1f71203635ba2a1986873e3f617ec8391"
+    }
+  },
+  "inputHashes": {
+    "security/evidence/alpine-patch-plan.json": "c89587957bce112b7fc81a9c016c16f5bb4f479a282b28dec282e940fa93097e",
+    "security/evidence/alpine-base-review.json": "f04fc479da730e6a1fee31323faa5759b6543a75ab746fb40948ca38024c35cb",
+    "security/evidence/alpine-v3.25-main-security.json": "5213c355b721c501efde65505e52a34fda1b8b1df383fae49d81f3ae722e3d42",
+    "security/evidence/alpine-v3.25-community-security.json": "94ac18ae65ce3022fe928174565d05040086eb18656090cb649875e6dda534d0",
+    "security/evidence/alpine-osv-queries.json": "867a0b56fb9aa620ede7b681f9e31c8fdc658da5292c5249a7667d296b4a81b3",
+    "security/evidence/alpine-osv-advisories.json": "1927eedfb0646c7f01cb2edb8062c157cbe677508830077c057472a4f22e48e8",
+    "security/evidence/alpine-os-advisories.json": "8bf649b3099103ef5d37d6ffdcbfcf5ad4846dd102522d479ce1ceeb168c2884",
+    "security/evidence/node-amd64-apk-installed.txt": "b9bcfe62df67e8127996b3c7e02aef45abf3c0438bc603e50ca02386a56d09a9",
+    "security/evidence/python-amd64-apk-installed.txt": "0b73f105bf4e6303dc4d686bf3faf763214ecc9730c7cb38992d9f5c205f3cb7"
+  },
+  "packages": {
+    "busybox": {
+      "version": "1.38.0-r13",
+      "sha256": "c052b732278c0ddae64ae49c1e1c0c0243a2657402a3dbd2028d6e75f24b1c8b",
+      "signatureVerified": true,
+      "signedPayloadSha256": "6699de5d72aac4f06a2d39a464f50d0f67597a1566451f7b561976927a77c1a3"
+    },
+    "busybox-binsh": {
+      "version": "1.38.0-r13",
+      "sha256": "dff14c9e59422138bc9317b8a6eedaf23aae8ed05b82b02a7d3a1dbf12cad7a4",
+      "signatureVerified": true,
+      "signedPayloadSha256": "5d3db9fdc2d15045c776be18493d45ef6a21f123b0af7881b163b933b82d0c86"
+    },
+    "ssl_client": {
+      "version": "1.38.0-r13",
+      "sha256": "5933ae84f4ad0d1e60752ff39a8016e4a649f0e6817f3cb712f82234a7e97b0f",
+      "signatureVerified": true,
+      "signedPayloadSha256": "6edf2aca8c5920f8b2fec6816f935ae49d7089c38c127517ef285f2c012ff33e"
+    },
+    "sqlite-libs": {
+      "version": "3.54.1-r1",
+      "sha256": "043c7afb6f3397f4d21f11cb5ddcd00de36a9b2d82477c73dee37b46b9bad236",
+      "signatureVerified": true,
+      "signedPayloadSha256": "77cdbdd0f6a2dbace29b6603a30e3295b635298dc9ea8628440b5e3ce278af29"
+    }
+  },
+  "patchesApplied": false,
+  "runtimeValidated": false,
+  "buildExecuted": false,
+  "commandsExecuted": false,
+  "scope": "Signed-index/control replay, exact captured archive pins, complete installed dependency/world closure, and reviewed upgrade scripts. No package transaction or runtime validation."
+}

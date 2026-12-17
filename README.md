@@ -1,8 +1,8 @@
 # Quilter Collaborative Scaffold
 
-This is a separate safety-hardening checkout of the upstream scaffold. **Builds and application execution remain prohibited.** The remediation pins exact authenticated Debian security patches, removes inherited JavaScript installers with affected parsers, and pins a reviewed pnpm distribution. The original application dependency versions are preserved.
+This is a separate safety-hardening checkout of the upstream scaffold. **Builds and application execution remain prohibited.** The reviewed recipes replace glibc-based images with musl-based Alpine images, pin authenticated OS patches, remove affected inherited installers, and preserve the original application dependency versions.
 
-Three newer glibc advisories still affect the planned patched versions. Fixed locale settings restrict two trigger conditions, but the safety gate remains blocked. See [the current findings](security/STATUS.md).
+The three glibc findings are addressed by removing that component from the selected images. The backend uses a restricted offline installer for seven exact audited wheels; the frontend retains reviewed, checksum-pinned pnpm. See [the evidence and its limits](security/STATUS.md).
 
 Read [the current safety status](security/STATUS.md) before doing anything with this project. No dependencies have been installed, no application code has been run, and no images have been built for this checkout.
 

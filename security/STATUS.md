@@ -1,55 +1,44 @@
-# Safety status: remediation prepared, execution prohibited
+# Safety status: source fixes verified, execution prohibited
 
 Reviewed December 17, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
 
-The original OS and installer findings have source-level remediations. **Three newer glibc findings still block the safety review. No image has been built, no dependency has been installed, and no application code has run.** Build and runtime safety are not claimed. This task explicitly prohibits builds, including after static checks pass.
+The source recipes address the known findings described below. **No image has been built, no dependency has been installed, and no application code has run.** The [verification record](evidence/static-verification.json) records the completed static checks. This is evidence about exact source and artifacts, not a claim that an unbuilt container has passed runtime testing or that undisclosed defects cannot exist.
 
-## Remaining blockers
+## Findings and fixes
 
-Debian currently marks both planned glibc versions vulnerable to [CVE-2026-146838](https://security-tracker.debian.org/tracker/CVE-2026-146838), [CVE-2026-146837](https://security-tracker.debian.org/tracker/CVE-2026-146837) and [CVE-2026-145112](https://security-tracker.debian.org/tracker/CVE-2026-145112). The first concerns charset conversion, the second message-catalog loading through an attacker-controlled LANG value, and the third POSIX regular-expression handling during allocation failure. The supported-suite patches reviewed here do not fix these findings; the catalog issue is also listed as unfixed in unstable.
-
-Build and service settings now fix LANG and LC_ALL to C.UTF-8, restricting the charset/catalog trigger configuration. That is a mitigation, not proof that every affected call path is unreachable. All three findings remain recorded blockers. No risk acceptance or blanket safety clearance has been inferred.
-
-## Changes and evidence
-
-| Finding | Remediation prepared | Evidence |
+| Finding | Source fix | Verification |
 | --- | --- | --- |
-| Debian bases lag glibc, zstd and OpenSSL fixes | Add an exact, checksum-pinned OS patch stage inherited by dependency and runtime stages | Signed Debian release/index evidence, all nine patch archive identities, dependency closure, unpack ordering and old/new maintenance-script reviews |
-| npm contains affected tar, glob and minimatch | Remove inherited npm, pnpm, yarn, corepack and node-gyp directories and command links from both frontend stages; use the separately reviewed pnpm archive only in the dependency stage | Exact archive checksum; 430 detected components queried against npm and OSV; no matches returned |
-| Installer change could alter dependencies | Preserve the original npm lock and derive a pnpm lock without resolution or package-manager execution | Independent comparison preserves 133 artifact identities and hashes, 134 npm locations, 14 direct dependencies, 213 resolved edges and 15 absent optional edges |
-| Patch or installer changes could be bypassed | Require the complete reviewed Docker recipe, patch-stage inheritance and per-stage guards | Dockerfile and Compose static checks |
+| Three unresolved glibc advisories | Replace both Debian bases with exact official Alpine images using musl; select musl native dependencies | Complete retained package, filesystem and ELF inventories; two native addons and seven wheels; [component-removal proof](evidence/glibc-removal-review.json) |
+| Alpine BusyBox and SQLite packages lag published fixes | Pin four signed APK archives by SHA-256; apply the required subset in a network-disabled stage inherited by dependency and runtime stages | Signed index/control authentication, payload hashes, dependency/world closure, upgrade-script review, and [projected OS advisory review](evidence/alpine-os-advisories.json) |
+| Inherited JavaScript installers contain affected parsers | Remove inherited npm, pnpm, corepack and yarn; use exact reviewed pnpm only in the dependency stage | Archive integrity and 430 detected component identities queried against npm and OSV; [installer evidence](evidence/reviewed-installer.json) |
+| uv and inherited pip contain bundled components with advisory matches | Remove uv from the image graph and pip/ensurepip from the Python base recipe | [Removed-tooling inventory](evidence/removed-tooling-advisories.json); exact recipe checks prevent reintroduction |
+| Installer replacement could change dependencies or run package hooks | Use the original locked versions, a verified pnpm graph, and a restricted offline seven-wheel installer | Independent artifact/graph comparisons, complete wheel RECORD validation, parser-only acceptance of the actual wheels, and synthetic rejection tests |
 
-The selected bases remain the inspected immutable Node 24 Bookworm and Python 3.13 Trixie images. Their recorded installed versions are unchanged; the patch recipe has not run. It downloads only the reviewed Debian snapshot archives with individual SHA-256 checks, unpacks the complete patch set, configures pending packages with networking disabled, requires an empty dpkg audit, and checks every target version. Both dependency installation and runtime stages inherit this patched stage. The [image record](evidence/reviewed-images.json) distinguishes actual base contents from planned remediation.
+The glibc findings are CVE-2026-146838, CVE-2026-146837 and CVE-2026-145112. They remain unresolved in the historical Debian evidence. The new recipes remove glibc instead of treating locale settings as a complete fix. The removal verifier independently checks exact image digests, raw APK databases, all filesystem paths, all 132 ELF records and selected musl artifacts. It rejects a return to the Debian bases, missing inventory coverage, or a glibc dependency.
 
-Alternative Alpine and Chainguard images were rejected. In particular, the modern Chainguard advisory feed exposed unfixed core-package findings that its legacy security feed omitted. The [rejection evidence](evidence/rejected-chainguard-candidates.json) records that result; those images are not selected.
+Node remains version 24.24 and Python remains version 3.13.18. The selected Alpine bases contain musl. Their captured inventories truthfully retain the older BusyBox and SQLite versions: the patch transaction has not run. The source transaction uses only checksum-pinned, signed local APKs, disables networking and repositories during installation, runs the reviewed upgrade scripts, and checks exact installed versions. The projected Node and Python package sets contain 19 and 29 entries respectively. Published Alpine advisories and 40 distinct OSV binary/source identities returned no remaining findings for the projected versions; vulnerable-version controls returned the expected advisories. Database coverage is not a guarantee against unknown issues.
 
-The frontend recipe pins pnpm by SHA-256 using Docker's checksum-checked remote ADD. It disables installation scripts, pnpmfile hooks, automatic peer installation, runtime installation and package-manager switching. Its isolated project store stays inside the copied node_modules tree. The original manifests, npm lock and uv lock remain unchanged from imported commit `8c4eb3b768138125edbec9b94339a2296cd29353`. The backend retains pinned uv, locked installation, no source builds and disabled automatic Python downloads.
+The backend installer has no resolver, network client, package hooks, generated entry points or bytecode compilation. Docker downloads the seven exact audited wheels with checksum and read-permission settings. The installer checks every archive before parsing, validates all wheel records before writing anything, and writes only into an empty virtual environment. The runtime invokes Flask through Python's module entry point. The installer and wheel archives are not copied into the runtime stage.
 
-The retained Node and Python versions satisfy the original dependency declarations and retain their original platform choices. Node also satisfies pnpm's declared engine requirement. The pnpm lock reader and headless graph behavior were inspected statically; actual installer acceptance and the OS package transaction remain untested.
+The frontend recipe disables installation scripts, pnpmfile hooks, automatic peer installation, runtime downloads and package-manager switching. The project-local isolated dependency layout is preserved. The original package.json, package-lock.json, pyproject.toml and uv.lock remain unchanged from imported commit `8c4eb3b768138125edbec9b94339a2296cd29353`. The uv lock remains a version/artifact record; the uv executable is no longer used.
 
 ## Controls retained
 
-- Loopback-only published ports, local trusted hosts, origin checks, explicit Vite proxy target and disabled Vite CORS.
+- Loopback-only published ports, trusted hosts, same-origin checks, restricted Vite proxying and disabled Vite CORS.
 - Non-root services, read-only root filesystems and precise read-only source mounts.
 - Dropped capabilities, no-new-privileges, memory/CPU/process limits, bounded tmpfs/logs and an internal network.
 - One bounded multipart upload, UTF-8 JSON parsing without executing content or opening supplied paths, text-only rendering and no-store/nosniff responses.
-- Flask debugger disabled; reload retained for local development.
-- Narrow build contexts exclude credentials, personal files, host configuration and sockets.
+- Flask debugger disabled, with reload retained for local development.
+- Narrow build contexts excluding credentials, host configuration, personal files and sockets.
 
-The browser uploads to the same-origin API; Vite forwards only to the local backend. The app has no external telemetry. Audit queries contact public registries and advisory services. A future authorized build would fetch the pinned image, installer and dependency artifacts without forwarding host credentials.
+The application has no external telemetry. Audit queries contact public registries and advisory services. A later authorized build would fetch the pinned public artifacts without forwarding host credentials. Uploads may spool into bounded tmpfs; browser memory, host swap and crash handling remain outside that promise. Internal Docker networking does not prove isolation from every host bridge service.
 
-Uploads may spool into bounded tmpfs. Browser memory, host swap and crash handling remain outside that promise. Internal Docker networking blocks external routing but is not proof of isolation from every host bridge service. Use sample data for any later authorized validation.
+## Gate and evidence limits
 
-## Static checks and execution authorization
+The preflight rechecks the reviewed snapshot, complete dependency coverage, image metadata, glibc removal, patch authentication/closure, advisory coverage, the wheel plan, frontend graph, exact Docker recipes and rendered Compose restrictions. Changing a summary flag cannot substitute for those checks. Missing, changed, stale or incomplete proof fails.
 
-The preflight verifies the reviewed snapshot, dependency artifact/advisory coverage, image metadata and inventory consistency, exact patch targets and dependency closure, retained script-review evidence, installer identity/advisory coverage, the independently reconstructed frontend graph, exact installation recipes and rendered Compose restrictions.
+`staticReviewPass` describes the technical source review. `status` remains `blocked` and `buildApprovalGranted` remains false because the user prohibited building or running, even after static checks pass. The Dockerfile guards prevent accidental installation; they are not an unbypassable authorization mechanism.
 
-It reports `staticReviewPass` independently. The current result remains false because of the residual glibc findings, even when the structural checks pass. It always reports `status: blocked` and `buildApprovalGranted: false` under the current no-build instruction, even after a future technical review clears. It never emits an approval value or invokes a build. Dockerfile guards prevent accidental installation but are not a hostile-code sandbox or an unbypassable authorization system.
+Raw layers and package archives remain ignored quarantine data. Offline replay checks retained signed metadata and captured inventory evidence; replaying payload inspection requires downloading the exact artifacts and hashing them again. Digest verification identifies bytes, not intent. Registry image signing identities were not independently verified. Native binaries were inspected for metadata/linkage, not reverse engineered. Advisory coverage is limited to published databases and detected components.
 
-Changing a status flag or refreshing hashes cannot substitute for review. Missing, stale, changed or incomplete evidence must fail. The [verification record](VERIFICATION.md) and [machine record](evidence/static-verification.json) state exactly which checks completed.
-
-## Evidence limits
-
-Digest verification establishes exact downloaded bytes, not absence of malicious or undisclosed behavior. Image signing identities were not independently verified. Advisory coverage is limited to the published databases, the reported findings and detected components; this is not a claim that every OS vulnerability is fixed. Native binaries were not reverse engineered. The recipe's patch installation and removal of inherited tooling have not been observed in a built filesystem.
-
-No installation, runtime, UI, network-isolation, load, HMR or escape test has run. Those require a separate later instruction and refreshed evidence. Public deployment requires a separate design and authorization.
+No container filesystem, package transaction, runtime/UI/network-isolation/load/HMR behavior or escape resistance has been tested. Those remain unverified under the no-build instruction. Historical Debian, Chainguard and uv evidence is retained as the audit trail for superseded choices; it is not evidence that those components remain selected. Public deployment requires a separate design and instruction.

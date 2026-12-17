@@ -1,17 +1,10 @@
 {
   "status": "blocked",
-  "staticReviewPass": false,
+  "staticReviewPass": true,
   "buildExecuted": false,
   "buildApprovalGranted": false,
-  "staticReviewBlockers": [
-    "Unresolved build blocker: CVE-2026-146838",
-    "Unresolved build blocker: CVE-2026-146837",
-    "Unresolved build blocker: CVE-2026-145112"
-  ],
+  "staticReviewBlockers": [],
   "blockers": [
-    "Unresolved build blocker: CVE-2026-146838",
-    "Unresolved build blocker: CVE-2026-146837",
-    "Unresolved build blocker: CVE-2026-145112",
     "Builds remain prohibited by the current user instruction"
   ],
   "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."

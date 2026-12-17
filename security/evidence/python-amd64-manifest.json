@@ -3,39 +3,39 @@
   "mediaType": "application/vnd.oci.image.manifest.v1+json",
   "config": {
     "mediaType": "application/vnd.oci.image.config.v1+json",
-    "digest": "sha256:1027b00b5e347f838a953a6788820eaa24d51a61a13570020011bb85b86ae598",
-    "size": 5664
+    "digest": "sha256:1acc583eae14dc672aeab2274861c1283ed5a631556b4417169588d4328a7f7a",
+    "size": 5432
   },
   "layers": [
     {
       "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-      "digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
-      "size": 29842182
+      "digest": "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+      "size": 3873817
     },
     {
       "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-      "digest": "sha256:0a69011ed158588d2bf9488e89d3d989cc15d52fd68278803ba5dc62d6497a9a",
-      "size": 1290241
+      "digest": "sha256:e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba",
+      "size": 412018
     },
     {
       "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-      "digest": "sha256:3b257888febeb496f2539820ae69d5eb2e09f90322d9aba63200a05876f73593",
-      "size": 11924013
+      "digest": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+      "size": 12689330
     },
     {
       "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
-      "digest": "sha256:c088b11f575c53e71a48f8de0cfa600db1494dca79ea344a688fef8f5db5adde",
-      "size": 248
+      "digest": "sha256:46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca",
+      "size": 249
     }
   ],
   "annotations": {
     "com.docker.official-images.bashbrew.arch": "amd64",
-    "org.opencontainers.image.base.digest": "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
-    "org.opencontainers.image.base.name": "debian:trixie-slim",
-    "org.opencontainers.image.created": "2026-11-24T04:53:03Z",
-    "org.opencontainers.image.revision": "152874b138f0b1c4699fbdcb52b174608cfbfff5",
-    "org.opencontainers.image.source": "https://github.com/docker-library/python.git#152874b138f0b1c4699fbdcb52b174608cfbfff5:3.13/slim-trixie",
+    "org.opencontainers.image.base.digest": "sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1",
+    "org.opencontainers.image.base.name": "alpine:3.25",
+    "org.opencontainers.image.created": "2026-12-16T02:47:03Z",
+    "org.opencontainers.image.revision": "fe8f639a49fc86ff2976eabe836322d4c6ccc360",
+    "org.opencontainers.image.source": "https://github.com/docker-library/python.git#fe8f639a49fc86ff2976eabe836322d4c6ccc360:3.13/alpine3.25",
     "org.opencontainers.image.url": "https://hub.docker.com/_/python",
-    "org.opencontainers.image.version": "3.13.18-slim-trixie"
+    "org.opencontainers.image.version": "3.13.18-alpine3.25"
   }
 }

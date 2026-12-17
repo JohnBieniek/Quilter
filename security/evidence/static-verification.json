@@ -1,16 +1,17 @@
 {
-  "checkedAt": "2026-12-17T17:16:27.714240+00:00",
-  "status": "remediation-checks-passed-residual-advisories-blocked",
+  "checkedAt": "2026-12-17T20:34:24.078191+00:00",
+  "status": "static-review-passed-execution-prohibited",
   "safeToBuildOrRun": false,
   "buildExecuted": false,
   "installerExecuted": false,
   "applicationCodeExecuted": false,
   "patchesApplied": false,
   "runtimeValidated": false,
-  "reviewedInputsSha256": "623ecc5ef71da8b786ba7e88c10956093eed81d179312f372ccce865170c7c5d",
-  "reviewedFiles": 83,
-  "staticPythonSyntaxFiles": 15,
+  "reviewedInputsSha256": "3418f1b5f26c1e586937685e6ef96630ffd5470216df8d57fb65770b19e4bc51",
+  "reviewedFiles": 102,
+  "staticPythonSyntaxFiles": 19,
   "syntaxFiles": [
+    "backend/install_wheels.py",
     "backend/main.py",
     "backend/server/__init__.py",
     "backend/tests/test_upload.py",
@@ -19,81 +20,35 @@
     "security/tools/convert_frontend_lock.py",
     "security/tools/test_audit_dependencies.py",
     "security/tools/test_convert_frontend_lock.py",
+    "security/tools/test_install_wheels.py",
     "security/tools/test_preflight.py",
-    "security/tools/test_verify_debian_patch_plan.py",
+    "security/tools/test_verify_alpine_patch_plan.py",
     "security/tools/test_verify_frontend_lock.py",
     "security/tools/test_verify_image_metadata.py",
-    "security/tools/verify_debian_patch_plan.py",
+    "security/tools/test_verify_musl_removal.py",
+    "security/tools/verify_alpine_patch_plan.py",
     "security/tools/verify_frontend_lock.py",
-    "security/tools/verify_image_metadata.py"
+    "security/tools/verify_image_metadata.py",
+    "security/tools/verify_musl_removal.py"
   ],
-  "helperTestsPassed": 79,
+  "helperTestsPassed": 145,
   "tests": [
     {
       "command": [
         "python",
         "-I",
         "-B",
-        "security/tools/test_audit_dependencies.py"
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "security/tools",
+        "-p",
+        "test_*.py"
       ],
       "exitCode": 0,
-      "testsPassed": 12,
-      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.041s\n\nOK"
-    },
-    {
-      "command": [
-        "python",
-        "-I",
-        "-B",
-        "security/tools/test_convert_frontend_lock.py"
-      ],
-      "exitCode": 0,
-      "testsPassed": 7,
-      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK"
-    },
-    {
-      "command": [
-        "python",
-        "-I",
-        "-B",
-        "security/tools/test_verify_frontend_lock.py"
-      ],
-      "exitCode": 0,
-      "testsPassed": 12,
-      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK"
-    },
-    {
-      "command": [
-        "python",
-        "-I",
-        "-B",
-        "security/tools/test_verify_image_metadata.py"
-      ],
-      "exitCode": 0,
-      "testsPassed": 7,
-      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.320s\n\nOK"
-    },
-    {
-      "command": [
-        "python",
-        "-I",
-        "-B",
-        "security/tools/test_verify_debian_patch_plan.py"
-      ],
-      "exitCode": 0,
-      "testsPassed": 14,
-      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.401s\n\nOK"
-    },
-    {
-      "command": [
-        "python",
-        "-I",
-        "-B",
-        "security/tools/test_preflight.py"
-      ],
-      "exitCode": 0,
-      "testsPassed": 27,
-      "output": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 5.335s\n\nOK"
+      "testsPassed": 145,
+      "output": ".................................................................................................................................................\n----------------------------------------------------------------------\nRan 145 tests in 12.876s\n\nOK"
     }
   ],
   "originalDependencyInputsUnchanged": {
@@ -105,7 +60,7 @@
   "dependencyAuditStatus": "pass",
   "frontendGraphVerification": {
     "schema": 1,
-    "observedAt": "2026-12-17T17:16:25.248493+00:00",
+    "observedAt": "2026-12-17T20:34:08.537929+00:00",
     "status": "pass",
     "errors": [],
     "counts": {
@@ -131,6 +86,7 @@
     "buildApproved": false
   },
   "patchClosureStatus": "pass",
+  "glibcRemovalStatus": "pass",
   "imageMetadataVerification": {
     "status": "pass",
     "errors": [],
@@ -138,14 +94,106 @@
     "imageExecuted": false,
     "scope": "Exact retained index/manifest/config bytes and recorded inventory consistency only"
   },
-  "composeAndDockerfileValidation": "pass; no unexpected preflight blockers",
+  "wheelParserAcceptance": {
+    "artifactCount": 7,
+    "buildExecuted": false,
+    "installerNormalizedSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+    "installerSha256": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
+    "method": "Loaded authored helper definitions with runpy; called inspect_wheel on exact quarantined archives. Never called main or write_files; no package imports, files installed, venv creation or subprocess.",
+    "observedAt": "2026-12-17T20:18:54.743051+00:00",
+    "packageCodeExecuted": false,
+    "packagesInstalled": false,
+    "planSha256": "adf3a303b4012ea10246e5b4485c9ade03e8c187c0ad1201780ca0fa053bd0a5",
+    "regularFileBytes": 2198261,
+    "regularFileCount": 179,
+    "results": [
+      {
+        "archiveBytes": 8458,
+        "archiveSha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+        "filename": "blinker-1.9.0-py3-none-any.whl",
+        "name": "blinker",
+        "regularFileBytes": 24487,
+        "regularFileCount": 8,
+        "result": "accepted",
+        "version": "1.9.0"
+      },
+      {
+        "archiveBytes": 126163,
+        "archiveSha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "name": "click",
+        "regularFileBytes": 449840,
+        "regularFileCount": 22,
+        "result": "accepted",
+        "version": "8.5.1"
+      },
+      {
+        "archiveBytes": 103424,
+        "archiveSha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c",
+        "filename": "flask-3.1.3-py3-none-any.whl",
+        "name": "flask",
+        "regularFileBytes": 344768,
+        "regularFileCount": 31,
+        "result": "accepted",
+        "version": "3.1.3"
+      },
+      {
+        "archiveBytes": 16234,
+        "archiveSha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+        "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+        "name": "itsdangerous",
+        "regularFileBytes": 46856,
+        "regularFileCount": 13,
+        "result": "accepted",
+        "version": "2.2.0"
+      },
+      {
+        "archiveBytes": 134899,
+        "archiveSha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+        "filename": "jinja2-3.1.6-py3-none-any.whl",
+        "name": "jinja2",
+        "regularFileBytes": 496892,
+        "regularFileCount": 31,
+        "result": "accepted",
+        "version": "3.1.6"
+      },
+      {
+        "archiveBytes": 23076,
+        "archiveSha256": "2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17",
+        "filename": "markupsafe-3.0.4-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "name": "markupsafe",
+        "regularFileBytes": 61329,
+        "regularFileCount": 11,
+        "result": "accepted",
+        "version": "3.0.4"
+      },
+      {
+        "archiveBytes": 228700,
+        "archiveSha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab",
+        "filename": "werkzeug-3.1.9-py3-none-any.whl",
+        "name": "werkzeug",
+        "regularFileBytes": 774089,
+        "regularFileCount": 63,
+        "result": "accepted",
+        "version": "3.1.9"
+      }
+    ],
+    "runtimeValidated": false
+  },
+  "composeAndDockerfileValidation": "pass; no static preflight blockers",
   "gitWhitespaceCheck": "pass",
   "preflightExitCode": 1,
-  "remainingStaticBlockers": [
-    "Unresolved build blocker: CVE-2026-146838",
-    "Unresolved build blocker: CVE-2026-146837",
-    "Unresolved build blocker: CVE-2026-145112"
-  ],
+  "remainingStaticBlockers": [],
   "executionAuthorization": "prohibited by user",
-  "scope": "Exact source/artifact/graph/transaction-plan evidence only; original findings addressed in unapplied source recipes; three residual glibc advisories prevent safety clearance"
+  "scope": "Exact source/artifact/graph/transaction-plan evidence only; known findings addressed in source recipes. No package transaction, resulting image, runtime or universal safety claim.",
+  "stagedSnapshotReplay": {
+    "status": "pass",
+    "checkedAt": "2026-12-17T20:36:52.382965+00:00",
+    "method": "Materialized exact Git index blobs into an isolated temporary directory and replayed the complete no-build preflight.",
+    "stagedFiles": 105,
+    "staticReviewPass": true,
+    "staticReviewBlockers": [],
+    "buildExecuted": false,
+    "buildApprovalGranted": false
+  }
 }
