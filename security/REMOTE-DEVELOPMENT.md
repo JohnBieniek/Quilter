@@ -8,7 +8,7 @@ The user requested a place to code, run Quilter and use Codex safely outside the
 - Remote checkout: `/workspaces/safety-work`
 - Machine: two cores, 8 GB memory; idle timeout: 30 minutes; stopped-workspace retention: seven days.
 
-Codex CLI and the official OpenAI editor extension are installed in the remote environment. Sign in there with ChatGPT; do not copy a local authentication cache or add credentials to Git. In a Codespace terminal, run `codex` from the repository to begin coding.
+Codex CLI and the official OpenAI editor extension are installed in the remote environment. ChatGPT sign-in and a real read-only Codex response were verified. No local authentication cache was copied. In a Codespace terminal, run `codex` from the repository to begin coding.
 
 ## Launch and stop
 
@@ -29,13 +29,19 @@ python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 
 Keep frontend port `5173` private. Do not publish backend port `8080`. The current application accepts loopback hosts and same-origin requests; a generic Codespaces HTTPS preview URL is not supported by these restrictions.
 
-Use a private local tunnel from the PC:
+The current Docker engine leaves internal-network port publications inactive. Read the frontend's private container address in the Codespace after starting it:
 
-```powershell
-gh codespace ports forward 5173:5173 --codespace quilter-g47g5944r53vgqp
+```sh
+docker inspect quilter-local-frontend-1 --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
 ```
 
-Then open http://127.0.0.1:5173 in the browser. This runs only the tunnel and browser on the PC; all builds, dependencies and application processes remain remote. Keep the tunnel command running while using the preview. Use the harmless `examples/sample.json` upload for verification.
+Use that address in a loopback-only SSH tunnel from the PC. The verified address for this run is `172.18.0.3`:
+
+```powershell
+gh codespace ssh --codespace quilter-g47g5944r53vgqp -- -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5173:172.18.0.3:5173
+```
+
+Then open http://127.0.0.1:5173 in the browser. This runs only the tunnel and browser on the PC; all builds, dependencies and application processes remain remote. Keep the tunnel command running while using the preview, and refresh the target address after recreating containers. Use the harmless `examples/sample.json` upload for verification. Do not change the internal network or publish a public port to work around forwarding.
 
 The containers retain non-root execution, read-only roots and source mounts, dropped capabilities, no-new-privileges, process/memory/CPU limits, bounded temporary filesystems and an internal network. These are isolation controls, not a proof against all vulnerabilities or container escape. The Codespace is also a development machine with GitHub/Codex credentials outside the application containers: do not mount its home directory, credentials or Docker socket into Quilter.
 
@@ -43,4 +49,17 @@ The containers retain non-root execution, read-only roots and source mounts, dro
 
 The initial remote source checkout at `583e83ba71014e3afba121d2bd196cef88ebbfd1` passed the static preflight with no technical blockers. The default preflight still reports the historical policy prohibition; the new launcher separates that result from remote-only authorization.
 
-Runtime verification is pending. No application build or execution has taken place on the user's PC. Historical static evidence remains unchanged and does not stand in for runtime checks.
+The remote build and runtime checks passed at `6f2822b4199ca1052fb1d17b294c5bc961efcf1c`. The first build exposed an inaccessible wheel staging directory; the fix creates that directory with mode `755` before downloading read-only wheels. The installer still runs without root privileges. See [the captured runtime report](evidence/remote-runtime-verification.json) and [its verifier](tools/verify_remote_runtime.py).
+
+Verified remotely:
+
+- Built image identities match the running backend and frontend.
+- Complete installed Alpine package sets, patched BusyBox/SSL client/SQLite bytes, Python backport bytes, and the seven exact Python packages match the review.
+- Both services run as user `10001`, with no effective or bounding capabilities, no-new-privileges, seccomp filtering, read-only roots/source binds, bounded resources and restricted temporary mounts.
+- All eleven backend tests pass, including upload limits, malformed JSON, hostile hosts/origins and response headers. TypeScript passes.
+- A public TCP control succeeds from the Codespace, while the same connection fails from each application container.
+- The live frontend returns HTTP success; valid upload works through its API proxy, while malformed JSON, missing upload header and cross-origin upload are rejected. The loopback SSH preview also returns HTTP success on the PC.
+- The frontend Codespaces port is private; the PC tunnel listens only on `127.0.0.1`. No backend port is shared through Codespaces.
+- The remote safety helper suite passed all 162 tests, and launcher checks rejected a missing Codespaces environment, a wrong workspace identity and a wrong commit.
+
+The runtime report retains the test output, including a multipart-rejection resource warning: a partial upload stream is closed by Python finalization rather than an explicit parser cleanup. Repeated large malformed-upload cleanup remains untested. This is bounded verification, not proof of complete safety: browser visual behavior, reload/HMR, host-bridge isolation, all network protocols, cookie-policy behavior regressions and container escape resistance were not established. No application build or server execution has taken place on the user's PC. Historical static evidence remains unchanged.

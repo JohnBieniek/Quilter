@@ -6,7 +6,7 @@
   "files": {
     ".gitattributes": "e9304d83886610e96085174ce2b9d49114554e71d58eb25e3d9f602f9cdb5987",
     ".gitignore": "9cef359a1c7ac3ab0f6683d83373d307f2cd5290554bd5b64bdd2a78ad89873d",
-    "README.md": "365bc9a21e3e2984fd7170f45d04e8ce031745091f8b702777d930acaff32c0a",
+    "README.md": "e752920532abf81167ba89b51424633aecec41a3e79401ef9307f6b7f70ae908",
     "backend/.dockerignore": "08977fa4295359ed221ff182e950cc9c2a9c43f0e99ac469f7ceff56ad8620e7",
     "backend/Dockerfile": "8c60db956b09414fe388b517d93b3eb77813815459b78110d58fc8a3e72f8a1e",
     "backend/install_wheels.py": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
@@ -32,7 +32,7 @@
     "frontend/vite.config.ts": "b105dbaeef7f6aebdbeaebba4455739a42a6c66406e79e7851332c0e51dd3bc1",
     "security/DEPENDENCY-AUDIT.md": "b7ce30e1add55cfb29952dcbc474e98ded10eafe09ca2115c62ae98e81726a50",
     "security/REASSESSMENT.md": "94772b867e71acc7d668cf342fc2c199484a490f54a3695180663029831b7db5",
-    "security/STATUS.md": "9ab8aab2736b9918eb0e0b4d255ae3f0479b11185b31f59f53519417233d3a3d",
+    "security/STATUS.md": "d034e3dcad695f7bed782edd729d4d98461337fc43ffb33e32e881bbe5c1b92f",
     "security/VERIFICATION.md": "a200a020376f1d3b59a424fb39b159c6e1e44da8b7163366042ad5bcf1698e5a",
     "security/empty.env": "05a80a38ae6d0f252b8ba033b938b0eee71085cdf54a39128d12e84c38478d6d",
     "security/evidence/advisory-refresh-2026-12-20.json": "87b3dc6a1897f04a35475a2745302769aa2d62d6520d42109b8c29ce1859cdaa",
@@ -123,7 +123,9 @@
     "security/tools/verify_musl_removal.py": "406ff0427cb68977292ccaa452901f2874849b1dbc3af168dc4b37fd8148b11f",
     "security/tools/verify_python_backport.py": "8958a3c48ab73067f07477a19810c55d1e3ba9c6cffab1fe95fc9ed79e4193d8",
     "security/remote_dev.py": "ddeb4d84f41b369b668a2beb05b5f4572080d2603c5281f9fe3ccd19d250a3bb",
-    "security/REMOTE-DEVELOPMENT.md": "dc18704e15a7ec7a98a84c35c09e5cbc00fc68b32682fc1754bac21fcb8ba0dc"
+    "security/REMOTE-DEVELOPMENT.md": "0d4972de3e51ae04b84f1f7ac9025978d0bfc017be10e6623dcb29a7d7ec8c82",
+    "security/tools/verify_remote_runtime.py": "03f493a96897fad014f417f52c58f76a802753ee080eecfe0050dd84327b5600",
+    "security/evidence/remote-runtime-verification.json": "f9a0751694aa314286cd551959506878bc606bf739b5a099d043fd5348cdb881"
   },
-  "reviewNote": "December20 supplemental runtime-advisory coverage and exact official CPython backport source plan reviewed. Historical capture timestamps unchanged; no build, install or application execution."
+  "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }

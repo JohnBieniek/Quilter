@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "status": "pass",
+  "codespace": "quilter-g47g5944r53vgqp",
+  "checks": [
+    "built-image mapping",
+    "container and effective process confinement",
+    "complete projected APK identities",
+    "installed patch bytes",
+    "installer and stale-bytecode absence",
+    "runtime and wheel identities",
+    "eleven backend tests",
+    "TypeScript",
+    "bounded public TCP egress"
+  ],
+  "services": {
+    "backend": {
+      "containerId": "b88cb2bd4bfd2426adfd9d7b61ea32ba01cf289232636d43604135553063a7f8",
+      "imageId": "sha256:0633fbb21b8de2b356c50e8effeeb26be52116e7f63a8f1ac7fd869219618c11",
+      "packageCount": 29,
+      "patchHashes": {
+        "/bin/busybox": "93c69241638bb5507938c9c6c60be12edfdc47aa94ed4292fb77264fb4ca140d",
+        "/usr/bin/ssl_client": "8b23a9dbfea3da8c6da65b93c0fc6d979a82245c17c40d8fbf94d531263b98b4",
+        "/usr/lib/libsqlite3.so.3.54.1": "2a0a9f55c43f4f1d1f6021a951ca02653690264352e7a0ff4d80fbe85da3ecca",
+        "/usr/local/lib/python3.13/http/cookiejar.py": "d88db01f53951c92be73570dc4005907349ec5da4a34f4beeaf808ed87dc5909"
+      },
+      "confinement": "pass",
+      "inventory": "pass",
+      "installerAbsence": "pass",
+      "installedPackages": {
+        ".python-rundeps": [
+          "20261216.025242",
+          "",
+          "noarch"
+        ],
+        "alpine-baselayout": [
+          "3.8.0-r0",
+          "alpine-baselayout",
+          "x86_64"
+        ],
+        "alpine-baselayout-data": [
+          "3.8.0-r0",
+          "alpine-baselayout",
+          "x86_64"
+        ],
+        "alpine-keys": [
+          "2.6-r0",
+          "alpine-keys",
+          "x86_64"
+        ],
+        "alpine-release": [
+          "3.25.1-r0",
+          "alpine-base",
+          "x86_64"
+        ],
+        "apk-tools": [
+          "3.0.12-r0",
+          "apk-tools",
+          "x86_64"
+        ],
+        "busybox": [
+          "1.38.0-r13",
+          "busybox",
+          "x86_64"
+        ],
+        "busybox-binsh": [
+          "1.38.0-r13",
+          "busybox",
+          "noarch"
+        ],
+        "ca-certificates": [
+          "20261020-r0",
+          "ca-certificates",
+          "x86_64"
+        ],
+        "ca-certificates-bundle": [
+          "20261020-r0",
+          "ca-certificates",
+          "x86_64"
+        ],
+        "gdbm": [
+          "1.26-r0",
+          "gdbm",
+          "x86_64"
+        ],
+        "libapk": [
+          "3.0.12-r0",
+          "apk-tools",
+          "x86_64"
+        ],
+        "libbz2": [
+          "1.0.8-r6",
+          "bzip2",
+          "x86_64"
+        ],
+        "libcrypto3": [
+          "3.5.10-r0",
+          "openssl",
+          "x86_64"
+        ],
+        "libffi": [
+          "3.8.3-r0",
+          "libffi",
+          "x86_64"
+        ],
+        "libncursesw": [
+          "6.6_p20261114-r0",
+          "ncurses",
+          "x86_64"
+        ],
+        "libpanelw": [
+          "6.6_p20261114-r0",
+          "ncurses",
+          "x86_64"
+        ],
+        "libssl3": [
+          "3.5.10-r0",
+          "openssl",
+          "x86_64"
+        ],
+        "libuuid": [
+          "2.42.4-r3",
+          "util-linux",
+          "x86_64"
+        ],
+        "musl": [
+          "1.2.6-r7",
+          "musl",
+          "x86_64"
+        ],
+        "musl-utils": [
+          "1.2.6-r7",
+          "musl",
+          "x86_64"
+        ],
+        "ncurses-terminfo-base": [
+          "6.6_p20261114-r0",
+          "ncurses",
+          "x86_64"
+        ],
+        "readline": [
+          "8.3.3-r1",
+          "readline",
+          "x86_64"
+        ],
+        "scanelf": [
+          "1.3.11-r0",
+          "pax-utils",
+          "x86_64"
+        ],
+        "sqlite-libs": [
+          "3.54.1-r1",
+          "sqlite",
+          "x86_64"
+        ],
+        "ssl_client": [
+          "1.38.0-r13",
+          "busybox",
+          "x86_64"
+        ],
+        "tzdata": [
+          "2026f-r0",
+          "tzdata",
+          "x86_64"
+        ],
+        "xz-libs": [
+          "5.8.5-r0",
+          "xz",
+          "x86_64"
+        ],
+        "zlib": [
+          "1.4-r0",
+          "zlib",
+          "x86_64"
+        ]
+      },
+      "effectiveProcess": {
+        "uids": [
+          "10001",
+          "10001",
+          "10001",
+          "10001"
+        ],
+        "capabilities": 0,
+        "boundingCapabilities": 0,
+        "noNewPrivileges": 1,
+        "seccomp": 2
+      },
+      "hardening": {
+        "readOnlyRootfs": true,
+        "memoryBytes": 536870912,
+        "pidsLimit": 128,
+        "nanoCpus": 1000000000,
+        "tmpfs": {
+          "/tmp": "rw,noexec,nosuid,nodev,size=32m,mode=1777"
+        },
+        "portBindings": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "8080"
+            }
+          ]
+        },
+        "internalNetwork": true
+      }
+    },
+    "frontend": {
+      "containerId": "6427982fa28d95a069faa9c668d02636ab825817d06bb6a55c4eb6e86579caba",
+      "imageId": "sha256:b2b3e977097d373a786628a097da885e8188a5dcfe24ed5f264ebc31da4eb656",
+      "packageCount": 19,
+      "patchHashes": {
+        "/bin/busybox": "93c69241638bb5507938c9c6c60be12edfdc47aa94ed4292fb77264fb4ca140d",
+        "/usr/bin/ssl_client": "8b23a9dbfea3da8c6da65b93c0fc6d979a82245c17c40d8fbf94d531263b98b4"
+      },
+      "confinement": "pass",
+      "inventory": "pass",
+      "installerAbsence": "pass",
+      "installedPackages": {
+        "alpine-baselayout": [
+          "3.8.0-r0",
+          "alpine-baselayout",
+          "x86_64"
+        ],
+        "alpine-baselayout-data": [
+          "3.8.0-r0",
+          "alpine-baselayout",
+          "x86_64"
+        ],
+        "alpine-keys": [
+          "2.6-r0",
+          "alpine-keys",
+          "x86_64"
+        ],
+        "alpine-release": [
+          "3.25.1-r0",
+          "alpine-base",
+          "x86_64"
+        ],
+        "apk-tools": [
+          "3.0.12-r0",
+          "apk-tools",
+          "x86_64"
+        ],
+        "busybox": [
+          "1.38.0-r13",
+          "busybox",
+          "x86_64"
+        ],
+        "busybox-binsh": [
+          "1.38.0-r13",
+          "busybox",
+          "noarch"
+        ],
+        "ca-certificates-bundle": [
+          "20261020-r0",
+          "ca-certificates",
+          "x86_64"
+        ],
+        "libapk": [
+          "3.0.12-r0",
+          "apk-tools",
+          "x86_64"
+        ],
+        "libatomic": [
+          "15.2.0-r9",
+          "gcc",
+          "x86_64"
+        ],
+        "libcrypto3": [
+          "3.5.10-r0",
+          "openssl",
+          "x86_64"
+        ],
+        "libgcc": [
+          "15.2.0-r9",
+          "gcc",
+          "x86_64"
+        ],
+        "libssl3": [
+          "3.5.10-r0",
+          "openssl",
+          "x86_64"
+        ],
+        "libstdc++": [
+          "15.2.0-r9",
+          "gcc",
+          "x86_64"
+        ],
+        "musl": [
+          "1.2.6-r7",
+          "musl",
+          "x86_64"
+        ],
+        "musl-utils": [
+          "1.2.6-r7",
+          "musl",
+          "x86_64"
+        ],
+        "scanelf": [
+          "1.3.11-r0",
+          "pax-utils",
+          "x86_64"
+        ],
+        "ssl_client": [
+          "1.38.0-r13",
+          "busybox",
+          "x86_64"
+        ],
+        "zlib": [
+          "1.4-r0",
+          "zlib",
+          "x86_64"
+        ]
+      },
+      "effectiveProcess": {
+        "uids": [
+          "10001",
+          "10001",
+          "10001",
+          "10001"
+        ],
+        "capabilities": 0,
+        "boundingCapabilities": 0,
+        "noNewPrivileges": 1,
+        "seccomp": 2
+      },
+      "hardening": {
+        "readOnlyRootfs": true,
+        "memoryBytes": 1073741824,
+        "pidsLimit": 128,
+        "nanoCpus": 1000000000,
+        "tmpfs": {
+          "/tmp": "rw,noexec,nosuid,nodev,size=128m,mode=1777"
+        },
+        "portBindings": {
+          "5173/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "5173"
+            }
+          ]
+        },
+        "internalNetwork": true
+      }
+    }
+  },
+  "errors": [],
+  "localExecution": false,
+  "scope": "Existing remote containers only; no installation or image build by this verifier",
+  "limits": [
+    "Not proof of absence of vulnerabilities or container escapes",
+    "Public TCP probes cover selected IPv4 endpoints only; host bridge and other protocols are not proved isolated",
+    "HTTP, browser, reload/HMR, and cookiejar behavior regressions are separate checks"
+  ],
+  "commit": "6f2822b4199ca1052fb1d17b294c5bc961efcf1c",
+  "runtimeIdentities": {
+    "python": [
+      3,
+      13,
+      18
+    ],
+    "packages": {
+      "blinker": "1.9.0",
+      "jinja2": "3.1.6",
+      "click": "8.5.1",
+      "markupsafe": "3.0.4",
+      "itsdangerous": "2.2.0",
+      "werkzeug": "3.1.9",
+      "flask": "3.1.3"
+    },
+    "node": "v24.24.0"
+  },
+  "backendTests": "test_browser_guards (test_upload.UploadTests.test_browser_guards) ... ok\ntest_cli_header_without_browser_headers (test_upload.UploadTests.test_cli_header_without_browser_headers) ... ok\ntest_exactly_one_file_and_no_fields (test_upload.UploadTests.test_exactly_one_file_and_no_fields) ... /opt/venv/lib/python3.13/site-packages/flask/app.py:919: ResourceWarning: Unclosed file <tempfile.SpooledTemporaryFile object at 0x7ed6e4353490>\n  rv = self.handle_user_exception(e)\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_host_restriction (test_upload.UploadTests.test_host_restriction) ... ok\ntest_invalid_json_and_encoding_are_rejected (test_upload.UploadTests.test_invalid_json_and_encoding_are_rejected) ... ok\ntest_large_file_crosses_spooling_threshold (test_upload.UploadTests.test_large_file_crosses_spooling_threshold) ... ok\ntest_response_headers_on_success_and_errors (test_upload.UploadTests.test_response_headers_on_success_and_errors) ... ok\ntest_size_boundary (test_upload.UploadTests.test_size_boundary) ... ok\ntest_utf8_bom_is_accepted (test_upload.UploadTests.test_utf8_bom_is_accepted) ... ok\ntest_valid_json_preserves_text (test_upload.UploadTests.test_valid_json_preserves_text) ... ok\ntest_wrong_content_type (test_upload.UploadTests.test_wrong_content_type) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.676s\n\nOK\n",
+  "typescript": "pass",
+  "egress": {
+    "hostControl": "connected",
+    "target": "1.1.1.1:443",
+    "backend": "101",
+    "frontend": "ENETUNREACH"
+  }
+}
