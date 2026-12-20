@@ -2,7 +2,7 @@
 
 ## Start the frontend and backend
 
-**Run these commands only in the [private Codespace](https://quilter-g47g5944r53vgqp.github.dev) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first.
+**Run these commands only in the [private Quilter Codespace](https://quilter-g47g5944r53vgqp.github.dev/?folder=/workspaces/Quilter) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first. For editor access or sign-in recovery, see [Codex in the renamed workspace](security/REMOTE-DEVELOPMENT.md#codex-in-the-renamed-workspace).
 
 Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
 

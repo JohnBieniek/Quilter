@@ -2,13 +2,29 @@
 
 The user requested a place to code, run Quilter and use Codex safely outside their PC, and completed GitHub Codespaces authorization. This authorizes development and execution in the private Codespace below. It does not authorize application builds or execution on their PC, public deployment, public ports, or uploading private documents.
 
-- Browser editor: https://quilter-g47g5944r53vgqp.github.dev
+- Browser editor: https://quilter-g47g5944r53vgqp.github.dev/?folder=/workspaces/Quilter
 - Private repository: https://github.com/JohnBieniek/Quilter
 - Branch: `safety-hardening`
 - Remote checkout: `/workspaces/Quilter`
 - Machine: two cores, 8 GB memory; idle timeout: 30 minutes; stopped-workspace retention: seven days.
 
-Codex CLI and the official OpenAI editor extension are installed in the remote environment. ChatGPT sign-in and a real read-only Codex response were verified. No local authentication cache was copied. In a Codespace terminal, run `codex` from the repository to begin coding.
+## Codex in the renamed workspace
+
+The existing Codespace is associated with the private `JohnBieniek/Quilter` repository. Use the browser editor link above to open `/workspaces/Quilter` explicitly. The Codespace hostname is its permanent identity; restarting does not change the selected editor folder. The old `/workspaces/safety-work` path remains a compatibility symlink, not a second checkout. The reviewed launcher requires the canonical Quilter directory and repository origin.
+
+During the December 20 recovery, the official OpenAI extension was present but the terminal `codex` command and cached login were missing. The command was restored using the extension's installed Linux binary. The user completed a fresh ChatGPT device login, `codex login status` confirmed it, and a read-only Codex request in `/workspaces/Quilter` returned `Quilter Codex connection verified.` without invoking tools. No local authentication cache was copied.
+
+Open the Codex sidebar using the editor command **Codex: Open Codex Sidebar**, or use the Codespace terminal:
+
+```sh
+cd /workspaces/Quilter
+codex login status
+codex
+```
+
+If signed out, run `codex login --device-auth` in that remote terminal and complete the displayed OpenAI sign-in in your browser. The CLI and extension share cached credentials. See the [official authentication instructions](https://learn.chatgpt.com/docs/auth#login-on-headless-devices). If the sidebar still shows the previous login state, use **Developer: Reload Window**, then reopen Codex.
+
+Keep the existing Codespace for normal work. A container rebuild can remove tooling and login state outside `/workspaces`; a stop/start preserves those files. See [GitHub's rebuild and persistence documentation](https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace). No application containers were running during this editor recovery; it did not rebuild or retest the application. Use the reviewed launch workflow below when application execution is needed.
 
 ## Launch and stop
 
