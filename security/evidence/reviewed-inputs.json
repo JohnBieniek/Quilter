@@ -4,10 +4,10 @@
   "upstreamCommit": "8c4eb3b768138125edbec9b94339a2296cd29353",
   "hashFormat": "SHA-256 of exact registry metadata, signed metadata, Alpine security feeds and OS package databases; CRLF normalized to LF for other reviewed text",
   "files": {
-    "AGENTS.md": "2f8b3756d166dd9dcd09d4bf9e37f00196c381f33178f7d71a891803c5010ff2",
+    "AGENTS.md": "5df3ab42d2f0ca291bdcf6917b86dcbc3acfd1d5b9088aa291a3850165637459",
     ".gitattributes": "e9304d83886610e96085174ce2b9d49114554e71d58eb25e3d9f602f9cdb5987",
     ".gitignore": "9cef359a1c7ac3ab0f6683d83373d307f2cd5290554bd5b64bdd2a78ad89873d",
-    "README.md": "4828383ab5cfb2fd96b2df245947c447640c2a80fc2daf0140cbd7026f4f4ff9",
+    "README.md": "92af610572258b2f7ad40129713eb35fb29c4c000cc9d496b31c89efc3c0bd3b",
     "backend/.dockerignore": "08977fa4295359ed221ff182e950cc9c2a9c43f0e99ac469f7ceff56ad8620e7",
     "backend/Dockerfile": "8c60db956b09414fe388b517d93b3eb77813815459b78110d58fc8a3e72f8a1e",
     "backend/install_wheels.py": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
@@ -123,9 +123,9 @@
     "security/tools/verify_image_metadata.py": "815f9101dd189f99ad7c7cf04a94027de7f75bd86d7fb879fb2d3e4f302c6051",
     "security/tools/verify_musl_removal.py": "406ff0427cb68977292ccaa452901f2874849b1dbc3af168dc4b37fd8148b11f",
     "security/tools/verify_python_backport.py": "8958a3c48ab73067f07477a19810c55d1e3ba9c6cffab1fe95fc9ed79e4193d8",
-    "security/remote_dev.py": "ddeb4d84f41b369b668a2beb05b5f4572080d2603c5281f9fe3ccd19d250a3bb",
-    "security/REMOTE-DEVELOPMENT.md": "0d4972de3e51ae04b84f1f7ac9025978d0bfc017be10e6623dcb29a7d7ec8c82",
-    "security/tools/verify_remote_runtime.py": "03f493a96897fad014f417f52c58f76a802753ee080eecfe0050dd84327b5600",
+    "security/remote_dev.py": "f4166b1d68d83d89891113e8409e3b0621553b29e5d0db27911bd53adf48e55c",
+    "security/REMOTE-DEVELOPMENT.md": "37bd4d606be695b86c71cd1cd1217815ac0e5450bea7ae48b01e19e42c6cc082",
+    "security/tools/verify_remote_runtime.py": "ea41ad8f97ff019303f542781d9118d8f85188220c5ee11a57d984e497f9eaca",
     "security/evidence/remote-runtime-verification.json": "f9a0751694aa314286cd551959506878bc606bf739b5a099d043fd5348cdb881"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."

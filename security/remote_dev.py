@@ -20,8 +20,8 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_ROOT = Path("/workspaces/safety-work")
-EXPECTED_REPOSITORY = "JohnBieniek/safety-work"
+EXPECTED_ROOT = Path("/workspaces/Quilter")
+EXPECTED_REPOSITORY = "JohnBieniek/Quilter"
 PROJECT = "quilter-local"
 SENTINEL = "__CONFIG_INSPECTION_ONLY__"
 APPROVAL = "review-cleared"

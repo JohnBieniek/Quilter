@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 
-ROOT = Path("/workspaces/safety-work")
+ROOT = Path("/workspaces/Quilter")
 CODESPACE = "quilter-g47g5944r53vgqp"
 REPORT = Path("/tmp/quilter-runtime-verification.json")
 BUILD_LOG = Path("/tmp/quilter-remote-build.log")
@@ -40,12 +40,12 @@ def remote_guard():
     require(sys.platform == "linux" and os.environ.get("CODESPACES") == "true",
             "Refusing execution outside Linux Codespaces")
     require(Path.cwd().resolve() == ROOT and ROOT.resolve() == ROOT,
-            "Run from the exact remote checkout /workspaces/safety-work")
+            "Run from the exact remote checkout /workspaces/Quilter")
     name = os.environ.get("CODESPACE_NAME")
     if not name:
         name = read_json(Path("/workspaces/.codespaces/shared/environment-variables.json")).get("CODESPACE_NAME")
     require(name == CODESPACE, "This is not the authorized Codespace")
-    require(os.environ.get("GITHUB_REPOSITORY", "JohnBieniek/safety-work") == "JohnBieniek/safety-work",
+    require(os.environ.get("GITHUB_REPOSITORY", "JohnBieniek/Quilter") == "JohnBieniek/Quilter",
             "Unexpected Codespace repository")
 
 
@@ -63,7 +63,7 @@ def build_result():
             continue
         require(value.get("status") == "pass" and value.get("action") in {"build", "start"}
                 and value.get("codespace") == CODESPACE
-                and value.get("repository") == "JohnBieniek/safety-work"
+                and value.get("repository") == "JohnBieniek/Quilter"
                 and value.get("localExecutionAuthorized") is False, "Build log did not record the authorized success")
         require(set(value.get("builtImageIds", {})) == {
             PROJECT + "-backend:latest", PROJECT + "-frontend:latest"}, "Build log lacks both image identities")

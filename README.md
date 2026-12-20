@@ -4,10 +4,10 @@
 
 **Run these commands only in the [private Codespace](https://quilter-g47g5944r53vgqp.github.dev) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first.
 
-The launcher still requires the existing Codespace path `/workspaces/safety-work`. Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
+Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
 
 ```sh
-cd /workspaces/safety-work
+cd /workspaces/Quilter
 python3 -I -B security/remote_dev.py check --codespace quilter-g47g5944r53vgqp &&
 python3 -I -B security/remote_dev.py start --codespace quilter-g47g5944r53vgqp --commit FULL_REVIEWED_COMMIT
 ```

@@ -3,9 +3,9 @@
 The user requested a place to code, run Quilter and use Codex safely outside their PC, and completed GitHub Codespaces authorization. This authorizes development and execution in the private Codespace below. It does not authorize application builds or execution on their PC, public deployment, public ports, or uploading private documents.
 
 - Browser editor: https://quilter-g47g5944r53vgqp.github.dev
-- Private repository: https://github.com/JohnBieniek/safety-work
+- Private repository: https://github.com/JohnBieniek/Quilter
 - Branch: `safety-hardening`
-- Remote checkout: `/workspaces/safety-work`
+- Remote checkout: `/workspaces/Quilter`
 - Machine: two cores, 8 GB memory; idle timeout: 30 minutes; stopped-workspace retention: seven days.
 
 Codex CLI and the official OpenAI editor extension are installed in the remote environment. ChatGPT sign-in and a real read-only Codex response were verified. No local authentication cache was copied. In a Codespace terminal, run `codex` from the repository to begin coding.
@@ -15,7 +15,7 @@ Codex CLI and the official OpenAI editor extension are installed in the remote e
 Only run these commands in the Codespace terminal. Use the full commit hash that has actually been reviewed, rather than assuming a newly edited commit is approved.
 
 ```sh
-cd /workspaces/safety-work
+cd /workspaces/Quilter
 python3 -I -B security/remote_dev.py check --codespace quilter-g47g5944r53vgqp
 python3 -I -B security/remote_dev.py start --codespace quilter-g47g5944r53vgqp --commit FULL_REVIEWED_COMMIT
 python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
