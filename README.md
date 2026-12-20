@@ -24,7 +24,7 @@ python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 
 This is a separate safety-hardening checkout of the upstream scaffold. **Do not build or run the application on the user's PC.** The user has authorized development and execution inside the private GitHub Codespace instead. The reviewed recipes replace glibc-based images with musl-based Alpine images, pin authenticated OS patches, remove affected inherited installers, and preserve the original application dependency versions.
 
-The three glibc findings are addressed by removing that component from the selected images. The backend uses a restricted offline installer for seven exact audited wheels; the frontend retains reviewed, checksum-pinned pnpm during installation only. The December 20 refresh additionally found CVE-2026-124249 in the pinned Python runtime; the official Python backport is now verified in the running remote container. See [the remote verification](security/REMOTE-DEVELOPMENT.md), [the source reassessment](security/REASSESSMENT.md) and [the evidence and its limits](security/STATUS.md).
+The three glibc findings are addressed by removing that component from the selected images. The backend uses a restricted offline installer for seven exact audited wheels; the frontend retains reviewed, checksum-pinned pnpm during installation only. The December 20 refresh additionally found CVE-2026-124249 in the pinned Python runtime; the official Python backport was verified in the earlier remote runtime check. See [the remote verification](security/REMOTE-DEVELOPMENT.md), [the source reassessment](security/REASSESSMENT.md) and [the evidence and its limits](security/STATUS.md).
 
 ## Safe checks available now
 

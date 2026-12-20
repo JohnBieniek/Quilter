@@ -51,7 +51,7 @@ The current Docker engine leaves internal-network port publications inactive. Re
 docker inspect quilter-local-frontend-1 --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
 ```
 
-Use that address in a loopback-only SSH tunnel from the PC. The verified address for this run is `172.18.0.3`:
+Use that address in a loopback-only SSH tunnel from the PC. The address recorded in the earlier runtime check was `172.18.0.3`; inspect the new frontend after startup and substitute its current address in this example:
 
 ```powershell
 gh codespace ssh --codespace quilter-g47g5944r53vgqp -- -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5173:172.18.0.3:5173

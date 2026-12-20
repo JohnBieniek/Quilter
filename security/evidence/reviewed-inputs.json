@@ -7,7 +7,7 @@
     "AGENTS.md": "5df3ab42d2f0ca291bdcf6917b86dcbc3acfd1d5b9088aa291a3850165637459",
     ".gitattributes": "e9304d83886610e96085174ce2b9d49114554e71d58eb25e3d9f602f9cdb5987",
     ".gitignore": "9cef359a1c7ac3ab0f6683d83373d307f2cd5290554bd5b64bdd2a78ad89873d",
-    "README.md": "ea179a690524361c5d5dec02fe4c798d4dff18ab7bc529286d0520a63a2cced3",
+    "README.md": "8bab14df5cc1762c2ddeaf88e2eeb863ac056c3f38e416ffc7cef0360f4b0f4c",
     "backend/.dockerignore": "08977fa4295359ed221ff182e950cc9c2a9c43f0e99ac469f7ceff56ad8620e7",
     "backend/Dockerfile": "8c60db956b09414fe388b517d93b3eb77813815459b78110d58fc8a3e72f8a1e",
     "backend/install_wheels.py": "5f53e5534e2c4a387619a8d0660c6027c57ef261c1dcc7ba793737089d25d86e",
@@ -124,7 +124,7 @@
     "security/tools/verify_musl_removal.py": "406ff0427cb68977292ccaa452901f2874849b1dbc3af168dc4b37fd8148b11f",
     "security/tools/verify_python_backport.py": "8958a3c48ab73067f07477a19810c55d1e3ba9c6cffab1fe95fc9ed79e4193d8",
     "security/remote_dev.py": "f4166b1d68d83d89891113e8409e3b0621553b29e5d0db27911bd53adf48e55c",
-    "security/REMOTE-DEVELOPMENT.md": "7643d859a0f52e2fddf0e9e4005beb30dcb606a4b7d250fe9656a0629d4522e8",
+    "security/REMOTE-DEVELOPMENT.md": "87a861c974c841dfb539528aecb9a8e89ec45bd323f6ea1f1cdad84f22595757",
     "security/tools/verify_remote_runtime.py": "ea41ad8f97ff019303f542781d9118d8f85188220c5ee11a57d984e497f9eaca",
     "security/evidence/remote-runtime-verification.json": "f9a0751694aa314286cd551959506878bc606bf739b5a099d043fd5348cdb881"
   },
