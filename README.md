@@ -1,10 +1,30 @@
 # Quilter Collaborative Scaffold
 
+## Start the frontend and backend
+
+**Run these commands only in the [private Codespace](https://quilter-g47g5944r53vgqp.github.dev) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first.
+
+Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
+
+```sh
+cd /workspaces/safety-work
+python3 -I -B security/remote_dev.py check --codespace quilter-g47g5944r53vgqp &&
+python3 -I -B security/remote_dev.py start --codespace quilter-g47g5944r53vgqp --commit FULL_REVIEWED_COMMIT
+```
+
+Set up the [private SSH tunnel](security/REMOTE-DEVELOPMENT.md#private-application-preview), then open [Quilter](http://127.0.0.1:5173). Vite forwards API requests to Flask. Keep backend port `8080` private and unforwarded.
+
+Stop both services from the Codespace repository root before editing application code, dependencies, configuration or build recipes.
+
+```sh
+python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
+```
+
+## Safety overview
+
 This is a separate safety-hardening checkout of the upstream scaffold. **Do not build or run the application on the user's PC.** The user has authorized development and execution inside the private GitHub Codespace instead. The reviewed recipes replace glibc-based images with musl-based Alpine images, pin authenticated OS patches, remove affected inherited installers, and preserve the original application dependency versions.
 
 The three glibc findings are addressed by removing that component from the selected images. The backend uses a restricted offline installer for seven exact audited wheels; the frontend retains reviewed, checksum-pinned pnpm during installation only. The December 20 refresh additionally found CVE-2026-124249 in the pinned Python runtime; the official Python backport is now verified in the running remote container. See [the remote verification](security/REMOTE-DEVELOPMENT.md), [the source reassessment](security/REASSESSMENT.md) and [the evidence and its limits](security/STATUS.md).
-
-Read [the current safety status](security/STATUS.md) and [remote development instructions](security/REMOTE-DEVELOPMENT.md) before running this project. The historical verification records describe source-only checks; they do not establish runtime safety.
 
 ## Safe checks available now
 
