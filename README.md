@@ -1,10 +1,10 @@
-# Quilter Collaborative Scaffold
+# Quilter
 
 ## Start the frontend and backend
 
 **Run these commands only in the [private Codespace](https://quilter-g47g5944r53vgqp.github.dev) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first.
 
-Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
+The launcher still requires the existing Codespace path `/workspaces/safety-work`. Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
 
 ```sh
 cd /workspaces/safety-work
@@ -50,4 +50,4 @@ The configuration refuses to proceed without a review value. Dockerfiles also st
 
 Preflight proves restrictions only for its explicit Compose file, empty environment file and sanitized environment. The remote launcher binds its launch to those inputs; an ordinary Compose invocation could load unreviewed overrides or ambient settings. Stop the services before editing: Flask reload and Vite HMR otherwise execute changed source immediately.
 
-This remains a private development scaffold. Public deployment is not enabled or approved. The private repository is [JohnBieniek/safety-work](https://github.com/JohnBieniek/safety-work), on `safety-hardening`. The original source remote is named `upstream`, with pushes disabled. Builds and app processes belong in the Codespace; the PC only uses the browser and optional private port tunnel.
+This remains a private development scaffold. Public deployment is not enabled or approved. The private repository is [JohnBieniek/Quilter](https://github.com/JohnBieniek/Quilter), on `safety-hardening`. The original source remote is named `upstream`, with pushes disabled. Builds and app processes belong in the Codespace; the PC only uses the browser and optional private port tunnel.
