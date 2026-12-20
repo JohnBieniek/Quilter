@@ -4,6 +4,7 @@
   "upstreamCommit": "8c4eb3b768138125edbec9b94339a2296cd29353",
   "hashFormat": "SHA-256 of exact registry metadata, signed metadata, Alpine security feeds and OS package databases; CRLF normalized to LF for other reviewed text",
   "files": {
+    "AGENTS.md": "2f8b3756d166dd9dcd09d4bf9e37f00196c381f33178f7d71a891803c5010ff2",
     ".gitattributes": "e9304d83886610e96085174ce2b9d49114554e71d58eb25e3d9f602f9cdb5987",
     ".gitignore": "9cef359a1c7ac3ab0f6683d83373d307f2cd5290554bd5b64bdd2a78ad89873d",
     "README.md": "e752920532abf81167ba89b51424633aecec41a3e79401ef9307f6b7f70ae908",
