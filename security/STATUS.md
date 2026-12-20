@@ -1,8 +1,8 @@
-# Safety status: source fixes verified, execution prohibited
+# Safety status: source fixes verified, remote-only execution authorized
 
 Reassessed December 20, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
 
-The source recipes address the known findings described below. **No image has been built, no dependency has been installed, and no application code has run.** The [latest reassessment](REASSESSMENT.md) records the refreshed checks and additional Python finding; the [December 17 verification record](evidence/static-verification.json) remains historical evidence. This is evidence about exact source and artifacts, not a claim that an unbuilt container has passed runtime testing or that undisclosed defects cannot exist.
+The source recipes address the known findings described below. The source-only reassessment was completed before any build, dependency installation or application execution. The user subsequently authorized development and execution inside a private GitHub Codespace, while retaining the prohibition on the user's PC. See [the remote development record](REMOTE-DEVELOPMENT.md) for that separate scope and current runtime status. The [latest reassessment](REASSESSMENT.md) records the refreshed checks and additional Python finding; the [December 17 verification record](evidence/static-verification.json) remains historical evidence. Static evidence does not prove runtime safety or exclude undisclosed defects.
 
 ## Findings and fixes
 
@@ -40,8 +40,8 @@ The application has no external telemetry. Audit queries contact public registri
 
 The preflight rechecks the reviewed snapshot, complete dependency coverage, image metadata, glibc removal, patch authentication/closure, raw refreshed advisory coverage, the exact Python backport, the wheel plan, frontend graph, exact Docker recipes and rendered Compose restrictions. Changing a summary flag cannot substitute for those checks. Missing, changed, stale or incomplete proof fails. Compose proof covers its explicit files and sanitized environment only; any later launch must bind to those same inputs.
 
-`staticReviewPass` describes the technical source review. `status` remains `blocked` and `buildApprovalGranted` remains false because the user prohibited building or running, even after static checks pass. The Dockerfile guards prevent accidental installation; they are not an unbypassable authorization mechanism.
+`staticReviewPass` describes the technical source review. The standalone preflight retains its historical `blocked` result and `buildApprovalGranted` remains false: it never grants execution permission. The remote launcher requires the technical review to pass and separately applies the user's later remote-only authorization. It does not permit local execution. The Dockerfile guards prevent accidental installation; they are not an unbypassable authorization mechanism.
 
 Raw layers and package archives remain ignored quarantine data. Offline replay checks retained signed metadata and captured inventory evidence; replaying payload inspection requires downloading the exact artifacts and hashing them again. Digest verification identifies bytes, not intent. Registry image signing identities were not independently verified. Native binaries were inspected for metadata/linkage, not reverse engineered. Advisory coverage is limited to published databases and detected components.
 
-No container filesystem, package transaction, runtime/UI/network-isolation/load/HMR behavior or escape resistance has been tested. Those remain unverified under the no-build instruction. Historical Debian, Chainguard and uv evidence is retained as the audit trail for superseded choices; it is not evidence that those components remain selected. Public deployment requires a separate design and instruction.
+The historical static review did not test container filesystems, package transactions, runtime/UI/network-isolation/load/HMR behavior or escape resistance. Only checks explicitly recorded in the remote development record can change that runtime status. Historical Debian, Chainguard and uv evidence is retained as the audit trail for superseded choices; it is not evidence that those components remain selected. Public deployment requires a separate design and instruction.

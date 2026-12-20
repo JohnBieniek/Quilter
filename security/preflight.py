@@ -39,7 +39,7 @@ REQUIRED_INPUTS = {
     "security/tools/test_install_wheels.py", "security/evidence/python-wheel-install-plan.json",
     "security/evidence/removed-tooling-advisories.json",
     "frontend/package.json", "frontend/package-lock.json", "frontend/pnpm-lock.yaml", "frontend/pnpm-workspace.yaml",
-    "frontend/vite.config.ts", "security/empty.env", "security/preflight.py",
+    "frontend/vite.config.ts", "security/empty.env", "security/preflight.py", "security/remote_dev.py",
     "security/tools/audit_dependencies.py", "security/tools/test_preflight.py",
     "security/tools/test_audit_dependencies.py", "security/tools/verify_image_metadata.py",
     "security/tools/test_verify_image_metadata.py",
