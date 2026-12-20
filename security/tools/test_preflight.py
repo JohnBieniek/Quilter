@@ -375,6 +375,8 @@ class PreflightTests(unittest.TestCase):
                 backend.replace("--chmod=444 ", ""),
                 backend.replace("RUN --network=none python", "RUN python"),
                 backend.replace(gate["REMOVE_INHERITED_PIP"] + " ", ""),
+                backend.replace(gate["PYTHON_BACKPORT_ADD"] + "\n", ""),
+                backend.replace(gate["PYTHON_BACKPORT_CLEANUP"] + "\n", ""),
                 backend.replace('"-m", "flask"', '"-m", "pip"'),
             ):
                 (root / "backend/Dockerfile").write_text(bad)

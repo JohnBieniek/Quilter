@@ -16,3 +16,5 @@ security/evidence/*-index.json -text
 security/evidence/*-amd64-manifest.json -text
 security/evidence/*-amd64-config.json -text
 security/evidence/alpine-v3.25-*-security.json -text
+# Upstream source/backport proof uses exact downloaded and extracted bytes.
+security/evidence/cpython-cookiejar/* -text

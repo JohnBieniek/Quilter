@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-20T21:25:52.990379+00:00",
+  "baseCommit": "ac268e9c704dbcb1998cd340866030c9f8429e74",
+  "reviewedInputsSha256": "852e1ad78b443c0d5b6cbe773f9f0b5a689c744dd8103fdebe3c94cc6fcdcde6",
+  "reviewedFileCount": 118,
+  "scope": "Current worktree source plan and retained artifact/advisory evidence only. No package or application execution.",
+  "helperChecks": [
+    {
+      "command": "trusted Python -I -B -m unittest discover -s security/tools -p 'test_*.py'",
+      "testsPassed": 162,
+      "exitCode": 0,
+      "observedDurationSeconds": 47.568
+    },
+    {
+      "command": "trusted Python -I -B security/tools/refresh_advisories.py --self-test",
+      "testsPassed": 7,
+      "exitCode": 0,
+      "observedDurationSeconds": 0.003
+    }
+  ],
+  "preflight": {
+    "exitCode": 1,
+    "durationSeconds": 4.875,
+    "result": {
+      "status": "blocked",
+      "staticReviewPass": true,
+      "buildExecuted": false,
+      "buildApprovalGranted": false,
+      "staticReviewBlockers": [],
+      "blockers": [
+        "Builds remain prohibited by the current user instruction"
+      ],
+      "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."
+    },
+    "stderr": ""
+  },
+  "syntaxParsed": [
+    "backend/install_wheels.py",
+    "backend/main.py",
+    "backend/server/__init__.py",
+    "backend/tests/test_upload.py",
+    "security/preflight.py",
+    "security/tools/audit_dependencies.py",
+    "security/tools/convert_frontend_lock.py",
+    "security/tools/refresh_advisories.py",
+    "security/tools/test_audit_dependencies.py",
+    "security/tools/test_convert_frontend_lock.py",
+    "security/tools/test_install_wheels.py",
+    "security/tools/test_preflight.py",
+    "security/tools/test_verify_advisory_refresh.py",
+    "security/tools/test_verify_alpine_patch_plan.py",
+    "security/tools/test_verify_frontend_lock.py",
+    "security/tools/test_verify_image_metadata.py",
+    "security/tools/test_verify_musl_removal.py",
+    "security/tools/test_verify_python_backport.py",
+    "security/tools/verify_advisory_refresh.py",
+    "security/tools/verify_alpine_patch_plan.py",
+    "security/tools/verify_frontend_lock.py",
+    "security/tools/verify_image_metadata.py",
+    "security/tools/verify_musl_removal.py",
+    "security/tools/verify_python_backport.py"
+  ],
+  "artifacts": {
+    "applicationArchives": 236,
+    "baseAndToolingArchives": 12,
+    "all248HashesMatch": true,
+    "records": [
+      "artifact-recheck-2026-12-20.json",
+      "base-artifact-recheck-2026-12-20.json"
+    ]
+  },
+  "advisories": {
+    "selectedIdentities": 692,
+    "record": "advisory-refresh-2026-12-20.json",
+    "rawSelectedMatch": "CVE-2026-124249 on CPython v3.13.18",
+    "disposition": "Exact official source backport is pinned and independently verified in the unapplied recipe. The affected base version and original finding remain recorded.",
+    "plan": "python-backport-plan.json"
+  },
+  "functionality": {
+    "applicationSourcesUnchangedByThisReassessment": true,
+    "dependencyVersionsUnchanged": true,
+    "runtimeEquivalenceProven": false
+  },
+  "buildExecuted": false,
+  "packageInstallationExecuted": false,
+  "applicationCodeExecuted": false,
+  "runtimeValidated": false,
+  "buildApprovalGranted": false,
+  "snapshotEncoding": "UTF-8 with LF, identical to the staged Git blob"
+}

@@ -1,0 +1,148 @@
+{
+  "checkedAt": "2026-12-20T21:05:08.423218+00:00",
+  "scope": "Rehash retained selected base image compressed layers, installer archive and OS patch archives as opaque bytes; no extraction, installation, build or package execution. Prior inventory and signature checks were replayed separately by preflight.",
+  "sourceEvidenceSha256": {
+    "alpine-base-review.json": "f04fc479da730e6a1fee31323faa5759b6543a75ab746fb40948ca38024c35cb",
+    "reviewed-installer.json": "2d8cd0a6877949a3afeb3341e11f565d98f4325cf0b4695b0294e0a0b2896758",
+    "alpine-patch-plan.json": "73e9f4ae310a0261159b40f5ec29d446b84e77363626351fdb4529592b40a538"
+  },
+  "status": "pass",
+  "expectedArchives": 12,
+  "checkedArchives": 12,
+  "checkedBytes": 83220856,
+  "archives": [
+    {
+      "file": "security/quarantine/alpine-patches/busybox-1.38.0-r13.apk",
+      "kind": "signed OS patch archive",
+      "expectedSha256": "c052b732278c0ddae64ae49c1e1c0c0243a2657402a3dbd2028d6e75f24b1c8b",
+      "expectedBytes": 510490,
+      "actualSha256": "c052b732278c0ddae64ae49c1e1c0c0243a2657402a3dbd2028d6e75f24b1c8b",
+      "actualBytes": 510490,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/alpine-patches/busybox-binsh-1.38.0-r13.apk",
+      "kind": "signed OS patch archive",
+      "expectedSha256": "dff14c9e59422138bc9317b8a6eedaf23aae8ed05b82b02a7d3a1dbf12cad7a4",
+      "expectedBytes": 1569,
+      "actualSha256": "dff14c9e59422138bc9317b8a6eedaf23aae8ed05b82b02a7d3a1dbf12cad7a4",
+      "actualBytes": 1569,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/alpine-patches/sqlite-libs-3.54.1-r1.apk",
+      "kind": "signed OS patch archive",
+      "expectedSha256": "043c7afb6f3397f4d21f11cb5ddcd00de36a9b2d82477c73dee37b46b9bad236",
+      "expectedBytes": 891637,
+      "actualSha256": "043c7afb6f3397f4d21f11cb5ddcd00de36a9b2d82477c73dee37b46b9bad236",
+      "actualBytes": 891637,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/alpine-patches/ssl_client-1.38.0-r13.apk",
+      "kind": "signed OS patch archive",
+      "expectedSha256": "5933ae84f4ad0d1e60752ff39a8016e4a649f0e6817f3cb712f82234a7e97b0f",
+      "expectedBytes": 4684,
+      "actualSha256": "5933ae84f4ad0d1e60752ff39a8016e4a649f0e6817f3cb712f82234a7e97b0f",
+      "actualBytes": 4684,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates-installer/pnpm-11.29.1.tgz",
+      "kind": "installer archive",
+      "expectedSha256": "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf",
+      "expectedBytes": 5904604,
+      "actualSha256": "80db3c56a93e915268e9e0f44cf98df41be811a0014bc01bbb9c1a732fc211cf",
+      "actualBytes": 5904604,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca",
+      "expectedBytes": 249,
+      "images": [
+        "python"
+      ],
+      "actualSha256": "46bf5c13034459b6425d84a7b16591053204169f2dbdf49798d9ab6975679aca",
+      "actualBytes": 249,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/83945018ef1d3aa4549cb1365427798691677d6ba0daa9f8b92a7d7860987dbd.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "83945018ef1d3aa4549cb1365427798691677d6ba0daa9f8b92a7d7860987dbd",
+      "expectedBytes": 444,
+      "images": [
+        "node"
+      ],
+      "actualSha256": "83945018ef1d3aa4549cb1365427798691677d6ba0daa9f8b92a7d7860987dbd",
+      "actualBytes": 444,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6",
+      "expectedBytes": 1262405,
+      "images": [
+        "node"
+      ],
+      "actualSha256": "b2c0fd336fa55771e605f285876d0d87bfe532815a216c1ffd967d2d3f0d10c6",
+      "actualBytes": 1262405,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+      "expectedBytes": 57669609,
+      "images": [
+        "node"
+      ],
+      "actualSha256": "bb13f0333d2bfd72be96f30fd646a54050c49a5dd5dfbf7bc34c1dd99df56b64",
+      "actualBytes": 57669609,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+      "expectedBytes": 12689330,
+      "images": [
+        "python"
+      ],
+      "actualSha256": "c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+      "actualBytes": 12689330,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+      "expectedBytes": 3873817,
+      "images": [
+        "node",
+        "python"
+      ],
+      "actualSha256": "da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+      "actualBytes": 3873817,
+      "matches": true
+    },
+    {
+      "file": "security/quarantine/candidates/blobs/e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba.layer.gz",
+      "kind": "compressed image layer",
+      "expectedSha256": "e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba",
+      "expectedBytes": 412018,
+      "images": [
+        "python"
+      ],
+      "actualSha256": "e44a2e24b97d222d6d4f16a0a140359d318b30a1ab42f3ae4fa2f442585fffba",
+      "actualBytes": 412018,
+      "matches": true
+    }
+  ],
+  "errors": [],
+  "buildExecuted": false,
+  "applicationCodeExecuted": false
+}

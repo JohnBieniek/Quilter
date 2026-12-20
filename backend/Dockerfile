@@ -15,6 +15,10 @@ RUN --network=none apk add --no-network --no-cache --repositories-file /dev/null
     apk info --installed 'sqlite-libs=3.54.1-r1' && \
     rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info /usr/local/lib/python3.13/ensurepip /usr/local/bin/pip* /tmp/os-patches
 
+# Official CPython 3.13 backport for CVE-2026-124249; source-only plan, not applied.
+ADD --checksum=sha256:d88db01f53951c92be73570dc4005907349ec5da4a34f4beeaf808ed87dc5909 --chmod=444 https://raw.githubusercontent.com/python/cpython/56d893d8d44b75f2bd70d41d4a943346247d4603/Lib/http/cookiejar.py /usr/local/lib/python3.13/http/cookiejar.py
+RUN --network=none rm -f /usr/local/lib/python3.13/http/__pycache__/cookiejar.*.pyc /usr/local/lib/python3.13/http/cookiejar.pyc /usr/local/lib/python3.13/http/cookiejar.pyo
+
 FROM os-patched AS dependencies
 # Accident guard only: approval must come from a completed evidence review.
 ARG SECURITY_REVIEW

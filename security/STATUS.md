@@ -1,13 +1,14 @@
 # Safety status: source fixes verified, execution prohibited
 
-Reviewed December 17, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
+Reassessed December 20, 2026. Upstream: https://github.com/daleshort/QuilterScaffold
 
-The source recipes address the known findings described below. **No image has been built, no dependency has been installed, and no application code has run.** The [verification record](evidence/static-verification.json) records the completed static checks. This is evidence about exact source and artifacts, not a claim that an unbuilt container has passed runtime testing or that undisclosed defects cannot exist.
+The source recipes address the known findings described below. **No image has been built, no dependency has been installed, and no application code has run.** The [latest reassessment](REASSESSMENT.md) records the refreshed checks and additional Python finding; the [December 17 verification record](evidence/static-verification.json) remains historical evidence. This is evidence about exact source and artifacts, not a claim that an unbuilt container has passed runtime testing or that undisclosed defects cannot exist.
 
 ## Findings and fixes
 
 | Finding | Source fix | Verification |
 | --- | --- | --- |
+| CPython runtime CVE-2026-124249 was missed by the earlier package-only coverage | Add the exact official Python 3.13 cookie-policy backport to the shared base recipe and remove stale bytecode | Fresh upstream-runtime advisory query, exact image-source/tag comparison, checksum-pinned official replacement and independent AST/recipe verification; [unapplied backport plan](evidence/python-backport-plan.json) |
 | Three unresolved glibc advisories | Replace both Debian bases with exact official Alpine images using musl; select musl native dependencies | Complete retained package, filesystem and ELF inventories; two native addons and seven wheels; [component-removal proof](evidence/glibc-removal-review.json) |
 | Alpine BusyBox and SQLite packages lag published fixes | Pin four signed APK archives by SHA-256; apply the required subset in a network-disabled stage inherited by dependency and runtime stages | Signed index/control authentication, payload hashes, dependency/world closure, upgrade-script review, and [projected OS advisory review](evidence/alpine-os-advisories.json) |
 | Inherited JavaScript installers contain affected parsers | Remove inherited npm, pnpm, corepack and yarn; use exact reviewed pnpm only in the dependency stage | Archive integrity and 430 detected component identities queried against npm and OSV; [installer evidence](evidence/reviewed-installer.json) |
@@ -17,6 +18,8 @@ The source recipes address the known findings described below. **No image has be
 The glibc findings are CVE-2026-146838, CVE-2026-146837 and CVE-2026-145112. They remain unresolved in the historical Debian evidence. The new recipes remove glibc instead of treating locale settings as a complete fix. The removal verifier independently checks exact image digests, raw APK databases, all filesystem paths, all 132 ELF records and selected musl artifacts. It rejects a return to the Debian bases, missing inventory coverage, or a glibc dependency.
 
 Node remains version 24.24 and Python remains version 3.13.18. The selected Alpine bases contain musl. Their captured inventories truthfully retain the older BusyBox and SQLite versions: the patch transaction has not run. The source transaction uses only checksum-pinned, signed local APKs, disables networking and repositories during installation, runs the reviewed upgrade scripts, and checks exact installed versions. The projected Node and Python package sets contain 19 and 29 entries respectively. Published Alpine advisories and 40 distinct OSV binary/source identities returned no remaining findings for the projected versions; vulnerable-version controls returned the expected advisories. Database coverage is not a guarantee against unknown issues.
+
+The fresh OSV query explicitly identifies Python 3.13.18 as affected by CVE-2026-124249. The exact base file has the vulnerable ordering. The raw finding remains in the evidence; it is not relabeled as an unaffected version. The source recipe overlays the official same-branch fix, changing only cookie-policy enforcement before expired-cookie deletion. This is a verified backport plan, not an installed or runtime-tested fix. No observed upload-path use of that module was found, but that observation is not used to waive the finding.
 
 The backend installer has no resolver, network client, package hooks, generated entry points or bytecode compilation. Docker downloads the seven exact audited wheels with checksum and read-permission settings. The installer checks every archive before parsing, validates all wheel records before writing anything, and writes only into an empty virtual environment. The runtime invokes Flask through Python's module entry point. The installer and wheel archives are not copied into the runtime stage.
 
@@ -35,7 +38,7 @@ The application has no external telemetry. Audit queries contact public registri
 
 ## Gate and evidence limits
 
-The preflight rechecks the reviewed snapshot, complete dependency coverage, image metadata, glibc removal, patch authentication/closure, advisory coverage, the wheel plan, frontend graph, exact Docker recipes and rendered Compose restrictions. Changing a summary flag cannot substitute for those checks. Missing, changed, stale or incomplete proof fails.
+The preflight rechecks the reviewed snapshot, complete dependency coverage, image metadata, glibc removal, patch authentication/closure, raw refreshed advisory coverage, the exact Python backport, the wheel plan, frontend graph, exact Docker recipes and rendered Compose restrictions. Changing a summary flag cannot substitute for those checks. Missing, changed, stale or incomplete proof fails. Compose proof covers its explicit files and sanitized environment only; any later launch must bind to those same inputs.
 
 `staticReviewPass` describes the technical source review. `status` remains `blocked` and `buildApprovalGranted` remains false because the user prohibited building or running, even after static checks pass. The Dockerfile guards prevent accidental installation; they are not an unbypassable authorization mechanism.
 

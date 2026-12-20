@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-20T21:17:17.770351+00:00",
+  "status": "static-backport-plan",
+  "advisory": "CVE-2026-124249",
+  "runtimeVersion": "3.13.18",
+  "baseImage": "library/python@sha256:8f4d8ec8d5b2dfa4e337d6d8daf296a1f71203635ba2a1986873e3f617ec8391",
+  "originalStillAffected": true,
+  "upstreamCommit": "56d893d8d44b75f2bd70d41d4a943346247d4603",
+  "upstreamSourceUrl": "https://raw.githubusercontent.com/python/cpython/56d893d8d44b75f2bd70d41d4a943346247d4603/Lib/http/cookiejar.py",
+  "vendorAdvisoryUrl": "https://mail.python.org/archives/list/security-announce@python.org/thread/Y6IKNZ2VZUS2L6CLQICSFUEMCLT7OLTY/",
+  "originalMemberObservations": [
+    {
+      "layerDigest": "sha256:c87cb10acdf07ba53dd240ae762a8fab0f7f05da514dded2c7cb0b24e80dc4f6",
+      "layerBytes": 12689330,
+      "member": "usr/local/lib/python3.13/http/cookiejar.py",
+      "memberBytes": 78176,
+      "sha256": "58208270abdb823f4337d4fdb8d8fbc8c8b009dc51ee6dd55cf4956912ee32ce",
+      "memberRegularFile": true
+    }
+  ],
+  "imageMemberEqualsOfficialRuntimeTag": true,
+  "retainedFiles": {
+    "backend-before.Dockerfile.txt": {
+      "sha256": "679ddd7cfc0df826239f8d92c0bc3f536cd02160752af9952d010b301b4f87d1",
+      "bytes": 4869
+    },
+    "image-cookiejar.txt": {
+      "sha256": "58208270abdb823f4337d4fdb8d8fbc8c8b009dc51ee6dd55cf4956912ee32ce",
+      "bytes": 78176
+    },
+    "upstream-fix.patch": {
+      "sha256": "3f87d7b008f43984b4b1c1732095080e39fe240174631de6a6a7355c21058c4e",
+      "bytes": 7100
+    },
+    "upstream-fixed-cookiejar.txt": {
+      "sha256": "d88db01f53951c92be73570dc4005907349ec5da4a34f4beeaf808ed87dc5909",
+      "bytes": 78376
+    },
+    "upstream-tag-cookiejar.txt": {
+      "sha256": "58208270abdb823f4337d4fdb8d8fbc8c8b009dc51ee6dd55cf4956912ee32ce",
+      "bytes": 78176
+    }
+  },
+  "reviewScope": "Exact pinned compressed layers were hash/size checked, target and ancestor entries were read without filesystem extraction, whiteout ambiguity was rejected, and the effective original member matched the upstream runtime tag. AST/source checks compare the exact official backport without importing or executing it.",
+  "applicability": "No cookiejar or urllib.request reference found in the upload path or 131 Python sources in the seven selected wheels; this is not treated as remediation or clearance.",
+  "recipeEffect": "Replace the one stdlib source file in shared os-patched stage using checksum-pinned official content, then remove normal/optimized and legacy cookiejar bytecode before dependencies/runtime branch.",
+  "expectedBehaviorChange": "Cookie policy must allow a remote response before its expired cookie header may delete an existing cookie.",
+  "preserved": "Python runtime version, seven package versions, ordinary JSON upload/display source and frontend dependency graph.",
+  "patchesApplied": false,
+  "runtimeValidated": false,
+  "buildExecuted": false,
+  "applicationCodeExecuted": false
+}

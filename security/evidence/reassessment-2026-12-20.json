@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-20T20:59:31.855709+00:00",
+  "startedAt": "2026-12-20T20:59:25.390235+00:00",
+  "sourceCommit": "ac268e9c704dbcb1998cd340866030c9f8429e74",
+  "scope": "Static evidence replay and source comparison only. No installation, build, container or application execution.",
+  "helperChecks": {
+    "command": "trusted Python -I -B -m unittest discover -s security/tools -p test_*.py",
+    "testsPassed": 145,
+    "exitCode": 0,
+    "observedDurationSeconds": 45.692,
+    "record": "Observed tool output in this reassessment; tests ran against the unchanged reviewed helpers."
+  },
+  "preflight": {
+    "exitCode": 1,
+    "durationSeconds": 6.25,
+    "result": {
+      "status": "blocked",
+      "staticReviewPass": true,
+      "buildExecuted": false,
+      "buildApprovalGranted": false,
+      "staticReviewBlockers": [],
+      "blockers": [
+        "Builds remain prohibited by the current user instruction"
+      ],
+      "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."
+    },
+    "stderr": ""
+  },
+  "reviewedInputsSha256": "3418f1b5f26c1e586937685e6ef96630ffd5470216df8d57fb65770b19e4bc51",
+  "dependencyInputsUnchanged": {
+    "frontend/package.json": true,
+    "frontend/package-lock.json": true,
+    "backend/pyproject.toml": true,
+    "backend/uv.lock": true
+  },
+  "functionalSourceComparison": {
+    "baselineCommit": "8c4eb3b768138125edbec9b94339a2296cd29353",
+    "jsonDecodeValidateAndReturnAstIdentical": true,
+    "frontendIdenticalExceptUploadFetchOptions": true,
+    "normalUploadLimitBytes": 10485760,
+    "runtimeEquivalenceProven": false
+  },
+  "syntaxParsed": [
+    "backend/install_wheels.py",
+    "backend/main.py",
+    "backend/server/__init__.py",
+    "backend/tests/test_upload.py",
+    "security/preflight.py",
+    "security/tools/audit_dependencies.py",
+    "security/tools/convert_frontend_lock.py",
+    "security/tools/test_audit_dependencies.py",
+    "security/tools/test_convert_frontend_lock.py",
+    "security/tools/test_install_wheels.py",
+    "security/tools/test_preflight.py",
+    "security/tools/test_verify_alpine_patch_plan.py",
+    "security/tools/test_verify_frontend_lock.py",
+    "security/tools/test_verify_image_metadata.py",
+    "security/tools/test_verify_musl_removal.py",
+    "security/tools/verify_alpine_patch_plan.py",
+    "security/tools/verify_frontend_lock.py",
+    "security/tools/verify_image_metadata.py",
+    "security/tools/verify_musl_removal.py"
+  ],
+  "buildExecuted": false,
+  "packageInstallationExecuted": false,
+  "applicationCodeExecuted": false,
+  "runtimeValidated": false,
+  "phase": "Initial replay before the broader runtime advisory refresh discovered CVE-2026-124249. This is not the final current verdict.",
+  "supersededForCurrentVerdictBy": "post-remediation-static-verification.json"
+}

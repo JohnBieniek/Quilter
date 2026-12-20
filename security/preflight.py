@@ -28,6 +28,8 @@ PNPM_ADD = "ADD --checksum=sha256:" + PNPM_SHA256 + " " + PNPM_URL + " /tmp/pnpm
 PNPM_UNPACK = "RUN mkdir /opt/pnpm && tar -xzf /tmp/pnpm.tgz --strip-components=1 -C /opt/pnpm && rm /tmp/pnpm.tgz"
 WHEEL_INSTALL = "RUN --network=none python -I -S -m venv --without-pip /opt/venv && python -I -S /opt/install_wheels.py"
 REMOVE_INHERITED_PIP = "/usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info /usr/local/lib/python3.13/ensurepip /usr/local/bin/pip*"
+PYTHON_BACKPORT_ADD = "ADD --checksum=sha256:d88db01f53951c92be73570dc4005907349ec5da4a34f4beeaf808ed87dc5909 --chmod=444 https://raw.githubusercontent.com/python/cpython/56d893d8d44b75f2bd70d41d4a943346247d4603/Lib/http/cookiejar.py /usr/local/lib/python3.13/http/cookiejar.py"
+PYTHON_BACKPORT_CLEANUP = "RUN --network=none rm -f /usr/local/lib/python3.13/http/__pycache__/cookiejar.*.pyc /usr/local/lib/python3.13/http/cookiejar.pyc /usr/local/lib/python3.13/http/cookiejar.pyo"
 IGNORED_APP_DIRS = {"backend/.venv", "frontend/node_modules", "frontend/dist"}
 REQUIRED_INPUTS = {
     "docker-compose.yml", "backend/Dockerfile", "frontend/Dockerfile",
@@ -55,7 +57,14 @@ REQUIRED_INPUTS = {
     "security/evidence/alpine-v3.25-community-security.json",
     "security/evidence/debian-residual-advisories.json", "security/evidence/glibc-removal-review.json",
     "security/evidence/node-amd64-apk-installed.txt", "security/evidence/python-amd64-apk-installed.txt",
+    "security/tools/refresh_advisories.py", "security/tools/verify_advisory_refresh.py",
+    "security/tools/test_verify_advisory_refresh.py", "security/tools/verify_python_backport.py",
+    "security/tools/test_verify_python_backport.py", "security/evidence/advisory-refresh-2026-12-20.json",
+    "security/evidence/python-backport-plan.json", "security/REASSESSMENT.md",
 }
+REQUIRED_INPUTS |= {"security/evidence/cpython-cookiejar/" + name for name in (
+    "image-cookiejar.txt", "upstream-tag-cookiejar.txt", "upstream-fixed-cookiejar.txt",
+    "upstream-fix.patch", "backend-before.Dockerfile.txt")}
 REQUIRED_INPUTS |= {
     "security/evidence/" + name + suffix
     for name in ("node", "python")
@@ -71,7 +80,7 @@ def file_hash(path: Path) -> str:
 def reviewed_hash(rel, data):
     # Signed metadata and extracted binary-evidence members must keep exact bytes.
     raw_suffixes = ("-InRelease", "-dpkg-status.txt", "-apk-installed.txt", "-amd64-manifest.json", "-amd64-config.json", "-index.json")
-    if rel.startswith("security/evidence/") and (rel.endswith(raw_suffixes) or rel.endswith("-security.json")):
+    if rel.startswith("security/evidence/") and (rel.endswith(raw_suffixes) or rel.endswith("-security.json") or rel.startswith("security/evidence/cpython-cookiejar/")):
         return hashlib.sha256(data).hexdigest()
     return normalized_hash(data)
 
@@ -542,6 +551,30 @@ def validate_reviewed_image_metadata(root, report, snapshot):
     exec(compile(data, str(path), "exec"), namespace)
     return namespace["validate_image_metadata"](root, report)
 
+
+def validate_runtime_advisory_plan(root, snapshot, now):
+    """Replay raw advisory coverage and the exact unapplied upstream backport."""
+    errors = []
+    for name in ("verify_advisory_refresh.py", "verify_python_backport.py"):
+        rel = "security/tools/" + name
+        path = checked_path(root, rel)
+        data = path.read_bytes()
+        if reviewed_hash(rel, data) != snapshot.get("files", {}).get(rel):
+            errors.append("Runtime advisory verifier differs from its reviewed hash: " + name)
+            continue
+        namespace = {"__name__": "_reviewed_" + name.removesuffix(".py"), "__file__": str(path)}
+        exec(compile(data, str(path), "exec"), namespace)
+        errors += namespace["verify"](root)
+    capture = read_json(root / "security/evidence/advisory-refresh-2026-12-20.json")
+    errors += fresh(capture.get("completedAt"), "Supplemental advisory refresh", now)
+    plan = read_json(root / "security/evidence/python-backport-plan.json")
+    errors += fresh(plan.get("reviewedAt"), "CPython backport plan", now)
+    if plan.get("advisory") != "CVE-2026-124249" or plan.get("status") != "static-backport-plan":
+        errors.append("CPython backport plan identity/status changed")
+    if any(plan.get(key) is not False for key in ("patchesApplied", "runtimeValidated", "buildExecuted", "applicationCodeExecuted")):
+        errors.append("CPython backport plan must not claim application or runtime validation")
+    return errors
+
 def validate_reviewed_patch_plan(root, images, snapshot, now):
     rel = "security/tools/verify_alpine_patch_plan.py"
     path = checked_path(root, rel)
@@ -667,6 +700,7 @@ def validate_dockerfiles(root, report):
     }
     for name in ("frontend", "backend"):
         expected_recipe[name]["os-patched"] = ["ENV LANG=C.UTF-8 LC_ALL=C.UTF-8"] + approval + patch_downloads[name] + [patch_commands[name]]
+    expected_recipe["backend"]["os-patched"] += [PYTHON_BACKPORT_ADD, PYTHON_BACKPORT_CLEANUP]
     for name in ("frontend", "backend"):
         text = (root / name / "Dockerfile").read_text(encoding="utf-8-sig")
         text = text.replace("\\\n", " ")
@@ -696,6 +730,7 @@ def validate_dockerfiles(root, report):
             stage_lines[stage].append(line)
             allowed_add = ((name == "frontend" and stage == "dependencies" and line == PNPM_ADD)
                            or (stage == "os-patched" and line in patch_downloads[name])
+                           or (name == "backend" and stage == "os-patched" and line == PYTHON_BACKPORT_ADD)
                            or (name == "backend" and stage == "dependencies" and line in wheel_downloads))
             if instruction in {"SHELL", "ONBUILD"} or (instruction == "ADD" and not allowed_add):
                 errors.append(name + ": unreviewed Dockerfile instruction: " + instruction)
@@ -732,6 +767,8 @@ def validate_dockerfiles(root, report):
             "backend": {"dependencies": [guard, "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv", installs["backend"]], "runtime": []},
         }
         expected_runs[name]["os-patched"] = [guard, patch_commands[name]]
+        if name == "backend":
+            expected_runs[name]["os-patched"].append(PYTHON_BACKPORT_CLEANUP)
         for alias, instructions in stage_lines.items():
             runs = [line for line in instructions if line.split(None, 1)[0].upper() == "RUN"]
             normalized_runs = [" ".join(line.split()) if line.startswith("RUN --network=none ") else line for line in runs]
@@ -905,6 +942,7 @@ def evaluate(root, snapshot, dependencies, images, config, now=None):
         errors += validate_reviewed_frontend_lock(root, snapshot, now)
         errors += validate_reviewed_patch_plan(root, images, snapshot, now)
         errors += validate_residual_advisories(root, images, snapshot, now)
+        errors += validate_runtime_advisory_plan(root, snapshot, now)
     errors += validate_dependencies(root, dependencies, now)
     errors += validate_python_wheel_plan(root, dependencies, now)
     errors += validate_images(images, now)
@@ -945,6 +983,7 @@ def main():
             errors += validate_reviewed_frontend_lock(ROOT, snapshot, now)
             errors += validate_reviewed_patch_plan(ROOT, images, snapshot, now)
             errors += validate_residual_advisories(ROOT, images, snapshot, now)
+            errors += validate_runtime_advisory_plan(ROOT, snapshot, now)
             # Blocked image approval does not prevent reading the unchanged reviewed config.
             errors += validate_compose(compose_config(ROOT), ROOT)
         # Detect input changes that occurred during config inspection.
