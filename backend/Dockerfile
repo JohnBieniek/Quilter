@@ -26,7 +26,7 @@ RUN test "$SECURITY_REVIEW" = "review-cleared"
 
 ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
 WORKDIR /app
-RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv
+RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv && mkdir -m 755 /tmp/python-wheels
 COPY install_wheels.py /opt/install_wheels.py
 COPY wheel-install-plan.json /opt/wheel-install-plan.json
 ADD --checksum=sha256:ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc --chmod=444 https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl /tmp/python-wheels/blinker-1.9.0-py3-none-any.whl

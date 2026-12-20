@@ -689,7 +689,7 @@ def validate_dockerfiles(root, report):
         "backend": {
             "dependencies": approval + [
                 "ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp",
-                "WORKDIR /app", "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv",
+                "WORKDIR /app", "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv && mkdir -m 755 /tmp/python-wheels",
                 "COPY install_wheels.py /opt/install_wheels.py", "COPY wheel-install-plan.json /opt/wheel-install-plan.json",
                 *wheel_downloads, "USER 10001:10001", installs["backend"]],
             "runtime": ["ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 FLASK_DEBUG=0 HOME=/tmp", "WORKDIR /app",
@@ -764,7 +764,7 @@ def validate_dockerfiles(root, report):
         expected_runs = {
             "frontend": {"dependencies": [guard, REMOVE_INHERITED_INSTALLERS, PNPM_UNPACK, "RUN chown 10001:10001 /app", PNPM_INSTALL],
                          "runtime": [guard, REMOVE_INHERITED_INSTALLERS]},
-            "backend": {"dependencies": [guard, "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv", installs["backend"]], "runtime": []},
+            "backend": {"dependencies": [guard, "RUN mkdir /opt/venv && chown 10001:10001 /app /opt/venv && mkdir -m 755 /tmp/python-wheels", installs["backend"]], "runtime": []},
         }
         expected_runs[name]["os-patched"] = [guard, patch_commands[name]]
         if name == "backend":
