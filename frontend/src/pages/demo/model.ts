@@ -8,11 +8,18 @@ export type Part = {
 type Marker = { point: [number, number] } & (
   { kind: "pin"; owner: string; label: string } | { kind: "port" } | { kind: "junction" }
 );
+export type Pad = {
+  owner: string; id: string; point: [number, number]; net: string | null;
+  power?: "input" | "output"; wires: number[]; errors: string[];
+};
+export type Wire = { net: string; layer: string; terminals: [string | null, string][] };
 export type Candidate = {
   graph?: {
     nets: { name: string; contacts: [string, string][]; markers: Marker[] }[];
+    pads: Pad[];
+    wires: Wire[];
     warnings: number;
-    issues: { severity: "error" | "warning"; message: string }[];
+    issues: { owner?: string; pin?: string; severity: "error" | "warning"; message: string }[];
   };
   id: string; routingCompletion: number | null; viaCount: number; traceLength: number;
   components: Part[];

@@ -23,3 +23,15 @@ test("schematic preserves all seven nets, both link pins and ground junctions", 
   assert.deepEqual(rail.points.slice(1, 3), [first.points.at(-1), second.points.at(-1)]);
   assert.equal(length(graph), graph.traceLength);
 });
+
+test("the diagram independently declares each required pin including repeated supply contacts", () => {
+  const { candidates: [layout] } = JSON.parse(readFileSync(new URL("./schematic.json", import.meta.url)));
+  assert.equal(layout.components.flatMap(p => p.pins).length, 19);
+  for (const part of layout.components) {
+    assert.equal(new Set(part.pins.map(p => p.id)).size, part.pins.length);
+    for (const pin of part.pins) {
+      assert.ok(layout.traces.some(t => t.net === pin.net && t.points.some(([x,y], i) =>
+        t.owners[i] === part.id && pin.point[0] === x && pin.point[1] === y)));
+    }
+  }
+});

@@ -14,6 +14,17 @@ import schematic from "../graphs/schematic.json?raw";
 import Viewer from "./Viewer";
 import "./demo.css";
 
+function faultySchematic() {
+  const example: Design = JSON.parse(schematic);
+  const layout = example.candidates[0];
+  layout.traces = layout.traces.filter(t => !(t.net === "PWR" && t.owners?.[0] === null));
+  for (const trace of layout.traces) {
+    if (trace.net === "SENS") trace.net = "PWR";
+  }
+  layout.traceLength = length(layout);
+  return JSON.stringify(example, null, 2);
+}
+const graphSamples = { "Connector schematic": schematic, "Missing power & wrong signal": faultySchematic() };
 const demos = { "Motor controller": motor, "Air sensor": sensor, "Power module": power };
 const boards = { "4-port USB hub": usb, "I²C servo controller": servo, "Solar charge controller": solar, "59% keyboard": keyboard };
 const credits = [
@@ -26,7 +37,7 @@ const archive = "https://github.com/PCBench/PCBench/tree/dec3be75cbdef74787625f9
 const limit = 1024 * 1024;
 
 export default function Demo({ active, real = false, graphs = false }: { active: boolean; real?: boolean; graphs?: boolean }) {
-  const samples: Record<string, string> = graphs ? { "Connector schematic": schematic } : real ? boards : demos;
+  const samples: Record<string, string> = graphs ? graphSamples : real ? boards : demos;
   const initial = graphs ? schematic : real ? usb : motor;
   const initialized = useRef(false);
   const file = useRef<HTMLInputElement>(null);

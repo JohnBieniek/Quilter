@@ -4,6 +4,8 @@ from collections import defaultdict, deque
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
 
+from .pins import review_pins
+
 
 class DesignError(ValueError):
     pass
@@ -68,12 +70,35 @@ def identify(item, path, seen):
     seen.add(key)
 
 
+def check_terminals(entries, path, bounds, *, ports=False):
+    left, top, right, bottom = bounds
+    seen, points = set(), set()
+    for pin, p in items(entries, path, 256, 1):
+        fields(pin, p, "id net point", "" if ports else "power")
+        identify(pin, p, seen)
+        label(pin["net"], p + ".net")
+        if "power" in pin:
+            label(pin["power"], p + ".power", ("input", "output"))
+            if pin["net"] != "PWR":
+                raise DesignError(f"{p}.power requires the PWR net.")
+        point = pin["point"]
+        if not isinstance(point, list) or len(point) != 2:
+            raise DesignError(f"{p}.point must be [x, y].")
+        x = number(point[0], p + ".point[0]")
+        y = number(point[1], p + ".point[1]")
+        if not (left <= x <= right and top <= y <= bottom):
+            raise DesignError(f"{p}.point is outside its bounds.")
+        if (x, y) in points:
+            raise DesignError(f"{p}.point duplicates another terminal.")
+        points.add((x, y))
+
+
 def check_parts(candidate, path, width, height):
     boxes = {}
     sides = {}
     seen = set()
     for part, p in items(candidate["components"], path + ".components", 200):
-        fields(part, p, "id type x y width height", "rotation side critical")
+        fields(part, p, "id type x y width height", "rotation side critical pins")
         if type(part.get("critical", False)) is not bool:
             raise DesignError(f"{p}.critical must be a boolean.")
         identify(part, p, seen)
@@ -93,6 +118,8 @@ def check_parts(candidate, path, width, height):
         if x + w > width or y + h > height:
             raise DesignError(f"{p} ({part['id']}) extends outside the board.")
         boxes[part["id"]] = x, y, x + w, y + h
+        if "pins" in part:
+            check_terminals(part["pins"], p + ".pins", boxes[part["id"]])
 
     overlaps = []
     for (a, (x, y, r, b)), (c, (u, v, s, t)) in combinations(boxes.items(), 2):
@@ -160,6 +187,8 @@ def check_ground(candidate, path, ground, boxes):
 
 def review_graph(candidate):
     """Describe validated schematic contacts, including shared vertices on one layer."""
+    pads, wires = review_pins(candidate)
+    pin_names = {(pad["owner"], *pad["point"]): pad["id"] for pad in pads}
     nets = {}
     contacts = defaultdict(dict)
     vertices = defaultdict(list)
@@ -167,23 +196,23 @@ def review_graph(candidate):
         name = trace["net"]
         net = nets.setdefault(name, {"name": name, "markers": []})
         owners = trace.get("owners")
-        pins = trace.get("pins")
         for index, point in enumerate(trace["points"]):
             owner = owners[index] if owners else None
             endpoint = owners is not None and index in (0, len(trace["points"]) - 1)
             vertices[name, trace["layer"], *point].append((owner, endpoint))
             if owner is not None:
-                pin = (pins[index] if pins else None) or name
+                pin = pin_names[owner, *point]
                 contacts[name][owner, pin] = None
                 net["markers"].append({"kind": "pin", "point": point, "owner": owner, "label": pin})
 
+    port_points = {(port["net"], *port["point"]) for port in candidate.get("ports", [])}
     # A pad already marks its vertex. Draw each other junction only once.
     for (name, _, x, y), entries in vertices.items():
         if any(owner is not None for owner, _ in entries):
             continue
         if len(entries) > 1:
             kind = "junction"
-        elif entries[0][1]:
+        elif entries[0][1] and ("ports" not in candidate or (name, x, y) in port_points):
             kind = "port"
         else:
             continue
@@ -196,8 +225,12 @@ def review_graph(candidate):
     for part in candidate["components"]:
         if part.get("critical") and part["groundNode"] is None:
             issues.append({"severity": "error", "message": f"{part['id']} has no ground path."})
+    for pad in pads:
+        if pad["errors"]:
+            issues.append({"severity": "error", "owner": pad["owner"], "pin": pad["id"],
+                           "message": " ".join(pad["errors"])})
     issues.extend(candidate["violations"])
-    return {"nets": list(nets.values()), "issues": issues,
+    return {"nets": list(nets.values()), "issues": issues, "pads": pads, "wires": wires,
             "warnings": sum(issue["severity"] == "warning" for issue in issues)}
 
 
@@ -219,7 +252,9 @@ def review(source, reject_constant, *, graph=False):
     seen = set()
     remaining = 20000
     for candidate, path in items(data["candidates"], "candidates", 12, 1):
-        fields(candidate, path, "id routingCompletion viaCount traceLength components traces violations")
+        fields(candidate, path, "id routingCompletion viaCount traceLength components traces violations", "ports")
+        if "ports" in candidate:
+            check_terminals(candidate["ports"], path + ".ports", (0, 0, width, height), ports=True)
         identify(candidate, path, seen)
         if candidate["routingCompletion"] is not None:
             number(candidate["routingCompletion"], path + ".routingCompletion", high=100)
@@ -269,6 +304,7 @@ def review(source, reject_constant, *, graph=False):
         )
         if graph:
             candidate["graph"] = review_graph(candidate)
+            candidate["errors"] = len(candidate["graph"]["issues"]) - candidate["graph"]["warnings"]
     data["candidates"].sort(key=lambda c: (
         bool(c["errors"]), -c["routingCompletion"] if c["routingCompletion"] is not None else 1, c["errors"],
         c["viaCount"], c["traceLength"], c["id"]

@@ -6,10 +6,38 @@
     "viaCount":0,
     "traceLength":3010,
     "components":[
-      {"id":"MY_CONNECTOR","type":"Connector","x":320,"y":40,"width":410,"height":76},
-      {"id":"MY_IC","type":"IC","x":130,"y":230,"width":180,"height":120},
-      {"id":"MY_COMP_01","type":"Component","x":530,"y":230,"width":220,"height":120},
-      {"id":"MY_COMP_02","type":"Component","x":1000,"y":204,"width":220,"height":246}
+      {"id":"MY_CONNECTOR","type":"Connector","x":320,"y":40,"width":410,"height":76,"pins":[
+        {"id":"IO-","net":"IO-","point":[384,116]},
+        {"id":"IO+","net":"IO+","point":[460,116]},
+        {"id":"SENS","net":"SENS","point":[596,116]},
+        {"id":"RNM","net":"RNM","point":[682,116]},
+        {"id":"U1.1","net":"U1.1 ↔ U2.1","point":[730,78]}
+      ]},
+      {"id":"MY_IC","type":"IC","x":130,"y":230,"width":180,"height":120,"pins":[
+        {"id":"PWR in","net":"PWR","point":[130,290],"power":"input"},
+        {"id":"PWR out","net":"PWR","point":[310,330],"power":"output"},
+        {"id":"IO-","net":"IO-","point":[310,250]},
+        {"id":"IO+","net":"IO+","point":[310,290]},
+        {"id":"GND","net":"GND","point":[220,350]}
+      ]},
+      {"id":"MY_COMP_01","type":"Component","x":530,"y":230,"width":220,"height":120,"pins":[
+        {"id":"PWR in","net":"PWR","point":[530,290],"power":"input"},
+        {"id":"PWR out","net":"PWR","point":[750,290],"power":"output"},
+        {"id":"SENS","net":"SENS","point":[596,230]},
+        {"id":"RNM","net":"RNM","point":[682,230]},
+        {"id":"GND","net":"GND","point":[600,350]}
+      ]},
+      {"id":"MY_COMP_02","type":"Component","x":1000,"y":204,"width":220,"height":246,"pins":[
+        {"id":"PWR in","net":"PWR","point":[1000,290],"power":"input"},
+        {"id":"U2.1","net":"U1.1 ↔ U2.1","point":[1100,204]},
+        {"id":"GND left","net":"GND","point":[1000,400]},
+        {"id":"GND right","net":"GND","point":[1220,400]}
+      ]}
+    ],
+    "ports":[
+      {"id":"Power source","net":"PWR","point":[42,290]},
+      {"id":"Ground left","net":"GND","point":[42,400]},
+      {"id":"Ground right","net":"GND","point":[1318,400]}
     ],
     "traces":[
       {"net":"PWR","layer":"top","points":[[42,290],[130,290]],"owners":[null,"MY_IC"]},
