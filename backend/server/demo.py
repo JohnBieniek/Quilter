@@ -158,7 +158,50 @@ def check_ground(candidate, path, ground, boxes):
     return missing
 
 
-def review(source, reject_constant):
+def review_graph(candidate):
+    """Describe validated schematic contacts, including shared vertices on one layer."""
+    nets = {}
+    contacts = defaultdict(dict)
+    vertices = defaultdict(list)
+    for trace in candidate["traces"]:
+        name = trace["net"]
+        net = nets.setdefault(name, {"name": name, "markers": []})
+        owners = trace.get("owners")
+        pins = trace.get("pins")
+        for index, point in enumerate(trace["points"]):
+            owner = owners[index] if owners else None
+            endpoint = owners is not None and index in (0, len(trace["points"]) - 1)
+            vertices[name, trace["layer"], *point].append((owner, endpoint))
+            if owner is not None:
+                pin = (pins[index] if pins else None) or name
+                contacts[name][owner, pin] = None
+                net["markers"].append({"kind": "pin", "point": point, "owner": owner, "label": pin})
+
+    # A pad already marks its vertex. Draw each other junction only once.
+    for (name, _, x, y), entries in vertices.items():
+        if any(owner is not None for owner, _ in entries):
+            continue
+        if len(entries) > 1:
+            kind = "junction"
+        elif entries[0][1]:
+            kind = "port"
+        else:
+            continue
+        nets[name]["markers"].append({"kind": kind, "point": [x, y]})
+    for name, net in nets.items():
+        net["contacts"] = list(contacts[name])
+
+    issues = [{"severity": "error", "message": f"{a} overlaps {b}."}
+              for a, b in candidate["overlaps"]]
+    for part in candidate["components"]:
+        if part.get("critical") and part["groundNode"] is None:
+            issues.append({"severity": "error", "message": f"{part['id']} has no ground path."})
+    issues.extend(candidate["violations"])
+    return {"nets": list(nets.values()), "issues": issues,
+            "warnings": sum(issue["severity"] == "warning" for issue in issues)}
+
+
+def review(source, reject_constant, *, graph=False):
     data = json.loads(source, object_pairs_hook=unique_fields,
                       parse_constant=reject_constant, parse_float=decimal_value)
     fields(data, "design", "board candidates")
@@ -224,6 +267,8 @@ def review(source, reject_constant):
         candidate["errors"] = ground_errors + len(candidate["overlaps"]) + sum(
             issue["severity"] == "error" for issue in candidate["violations"]
         )
+        if graph:
+            candidate["graph"] = review_graph(candidate)
     data["candidates"].sort(key=lambda c: (
         bool(c["errors"]), -c["routingCompletion"] if c["routingCompletion"] is not None else 1, c["errors"],
         c["viaCount"], c["traceLength"], c["id"]

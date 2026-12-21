@@ -90,7 +90,7 @@ def create_app() -> Flask:
         try:
             source = raw.decode("utf-8-sig")
             if demo:
-                return review(source, _reject_constant)
+                return review(source, _reject_constant, graph=request.args.get("view") == "graph")
             json.loads(
                 source, parse_constant=_reject_constant, parse_int=str, parse_float=str
             )

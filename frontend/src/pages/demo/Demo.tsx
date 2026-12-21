@@ -57,7 +57,7 @@ export default function Demo({ active, real = false, graphs = false }: { active:
         return;
       }
       setSource(text);
-      const response = await fetch("/api/demo", {
+      const response = await fetch(graphs ? "/api/demo?view=graph" : "/api/demo", {
         method: "POST", mode: "same-origin", redirect: "error", cache: "no-store",
         headers: { "Content-Type": "application/json", "X-Quilter-Upload": "1" },
         body: text,

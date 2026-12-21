@@ -14,25 +14,11 @@ export default function Graph({ design, source }: { design: Design; source: stri
   const pattern = useId();
   const layout = candidates[index];
   const { components, traces } = layout;
-  const nets = [...new Set(traces.map(t => t.net))];
+  if (!layout.graph) return <p role="alert">The server did not return a graph review.</p>;
+  const { nets, issues, warnings } = layout.graph;
+  const active = nets.find(net => net.name === selected);
   const parts = new Map(components.map(part => [part.id, part]));
   const unit = Math.min(board.width / 1360, board.height / 480);
-  const junctions = new Map<string, number>();
-  const key = (net: string, layer: string, point: number[]) => JSON.stringify([net, layer, ...point]);
-  for (const trace of traces) {
-    for (const point of trace.points) {
-      const id = key(trace.net, trace.layer, point);
-      junctions.set(id, (junctions.get(id) ?? 0) + 1);
-    }
-  }
-  const contacts = new Set<string>();
-  for (const trace of traces) {
-    if (trace.net !== selected) continue;
-    trace.owners?.forEach((owner, i) => {
-      if (owner) contacts.add(owner + " · " + (trace.pins?.[i] ?? trace.net));
-    });
-  }
-
   return <section className="graph">
     <header>
       <h2>{board.name}</h2>
@@ -45,9 +31,15 @@ export default function Graph({ design, source }: { design: Design; source: stri
         Download JSON
       </a>
     </header>
+    {issues.length > 0 && <details className="tools">
+      <summary>Design checks · Errors {layout.errors} · Warnings {warnings}</summary>
+      {issues.map((issue, i) => <p key={i} className={issue.severity === "error" ? "bad" : "warning"}>
+        {issue.message}
+      </p>)}
+    </details>}
     <div className="tools">
       <button aria-pressed={!selected} onClick={() => select("")}>All nets</button>
-      {nets.map(net => <button key={net} aria-pressed={selected === net}
+      {nets.map(({name: net}) => <button key={net} aria-pressed={selected === net}
         onClick={() => select(selected === net ? "" : net)}>
         <i style={{ background: color(net) }}/>{net}
       </button>)}
@@ -76,20 +68,19 @@ export default function Graph({ design, source }: { design: Design; source: stri
               fontWeight="700" fontSize={Math.min(22*unit, h*.4, w*1.2/part.id.length)}>{part.id}</text>
           </g>;
         })}
-        {traces.map(({net, layer, points, owners, pins}, i) =>
-          <g key={i} fill={color(net)} fontWeight="600" opacity={!selected || selected === net ? 1 : .18}>
-            {points.map(([x,y], j) => {
-              const owner = owners?.[j];
-              const part = owner && parts.get(owner);
-              if (!part) {
-                if (junctions.get(key(net, layer, [x,y]))! > 1)
-                  return <circle key={j} cx={x} cy={y} r={5*unit}/>;
-                if (!owners || (j !== 0 && j !== points.length-1)) return null;
+        {nets.map(({name: net, markers}) =>
+          <g key={net} fill={color(net)} fontWeight="600" opacity={!selected || selected === net ? 1 : .18}>
+            {markers.map((marker, j) => {
+              const [x, y] = marker.point;
+              if (marker.kind === "junction")
+                return <circle key={j} cx={x} cy={y} r={5*unit}/>;
+              if (marker.kind === "port") {
                 return <g key={j} transform={`translate(${x} ${y}) scale(${unit})`}>
                   <path d="M-19 -9 H10 L20 0 10 9 H-19Z"/>
                   <text y="-17" textAnchor="middle" fontSize="16">{net}</text>
                 </g>;
               }
+              const part = parts.get(marker.owner)!;
               const { h } = footprint(part);
               const bottom = Math.abs(y - part.y - h) < .0001;
               const vertical = bottom || y === part.y;
@@ -97,13 +88,13 @@ export default function Graph({ design, source }: { design: Design; source: stri
               return <g key={j}>
                 <circle cx={x} cy={y} r={6*unit} stroke="white" strokeWidth={2*unit}/>
                 <text x={x+(left ? -10 : 10)*unit} y={y+(bottom ? 22 : -10)*unit}
-                  textAnchor={left ? "end" : "start"}>{pins?.[j] ?? net}</text>
+                  textAnchor={left ? "end" : "start"}>{marker.label}</text>
               </g>;
             })}
           </g>)}
       </svg>
     </div>
-    <footer role="status">{selected ? [selected, ...contacts].join("   /   ") :
+    <footer role="status">{active ? [active.name, ...active.contacts.map(pair => pair.join(" · "))].join("   /   ") :
       "Select a net to highlight its connections. Diagram positions are illustrative."}</footer>
   </section>;
 }

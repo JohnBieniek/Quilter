@@ -24,3 +24,38 @@ class GraphTests(unittest.TestCase):
         trace["pins"] = ["U1.1", None]
         del trace["owners"]
         self.assertEqual(submit().status_code, 400)
+
+    def test_graph_review_is_scoped_to_candidate_net_and_layer(self):
+        client = create_app().test_client()
+        headers = {"X-Quilter-Upload": "1"}
+        part = dict(id="U1", type="IC", x=1, y=1, width=2, height=2, critical=True)
+        ref = dict(id="J1", type="Port", x=6, y=1, width=2, height=2)
+        branch = dict(net="GND", layer="bottom", points=[[3, 2], [5, 2]],
+                      owners=["U1", None], pins=["VSS", None])
+        trunk = dict(net="GND", layer="bottom", points=[[5, 2], [6, 2]], owners=[None, "J1"])
+        other = dict(net="GND", layer="top", points=[[5, 2], [5, 4]], owners=[None, None])
+        signal = dict(other, net="DATA", layer="bottom")
+        warning = dict(type="routing", severity="warning", message="Check routing")
+        layout = dict(id="A", components=[part, ref], routingCompletion=None, viaCount=0,
+                      traceLength=7, traces=[branch, trunk, other, signal], violations=[])
+        board = dict(name="Example", width=10, height=5, units="mm",
+                     ground=dict(layer="bottom", reference="J1"))
+        design = dict(board=board, candidates=[layout, dict(layout, id="B", traces=[branch],
+                                                          violations=[warning])])
+        plain = client.post("/api/demo", headers=headers, json=design)
+        self.assertNotIn("graph", plain.json["candidates"][0])
+        response = client.post("/api/demo?view=graph", headers=headers, json=design)
+        self.assertEqual(response.status_code, 200)
+        a, b = response.json["candidates"]
+        ground, data = a["graph"]["nets"]
+        self.assertEqual([ground["name"], data["name"]], ["GND", "DATA"])
+        self.assertEqual(ground["contacts"], [["U1", "VSS"], ["J1", "GND"]])
+        self.assertEqual([m["kind"] for m in ground["markers"]],
+                         ["pin", "pin", "junction", "port", "port"])
+        self.assertEqual([m["kind"] for m in data["markers"]], ["port", "port"])
+        self.assertEqual(a["graph"]["issues"], [])
+        self.assertEqual(b["graph"]["warnings"], 1)
+        self.assertEqual(b["graph"]["issues"], [
+            {"severity": "error", "message": "U1 has no ground path."}, warning])
+        layout["graph"] = {"issues": []}
+        self.assertEqual(client.post("/api/demo?view=graph", headers=headers, json=design).status_code, 400)
