@@ -90,7 +90,7 @@ export default function Graph({ design, source }: { design: Design; source: stri
                   <text y="-17" textAnchor="middle" fontSize="16">{net}</text>
                 </g>;
               }
-              const {w,h} = footprint(part);
+              const { h } = footprint(part);
               const bottom = Math.abs(y - part.y - h) < .0001;
               const vertical = bottom || y === part.y;
               const left = vertical || x === part.x;
