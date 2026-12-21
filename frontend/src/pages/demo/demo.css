@@ -1,0 +1,95 @@
+.navigation, .demo header, .demo .tools, .demo .samples {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.navigation {
+  background: #101f2d; padding: 0 4%; color: white; gap: clamp(12px, 3vw, 40px);
+}
+.navigation strong { font-size: 20px; letter-spacing: -.5px; }
+.navigation a {
+  padding: 17px 0 14px; border-bottom: 3px solid transparent; color: #c9d6e1;
+  text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.navigation a[aria-current] { color: #74e9ca; border-color: currentColor; }
+.demo {
+  background: #f3f6f8; color: #172e40; padding: 24px 4% 60px;
+  min-height: calc(100vh - 60px); font: 14px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.demo > * { max-width: 1600px; margin-inline: auto; }
+.demo h1, .demo h2 { margin: 0; letter-spacing: -.04em; }
+.demo h1 { margin-right: auto; font-size: clamp(23px, 3vw, 32px); }
+.demo h3, .demo .samples small {
+  text-transform: uppercase; letter-spacing: .09em; font-size: 11px; font-weight: 750;
+}
+.demo h3 { margin: 0 0 14px; }
+.demo header { margin-bottom: 14px; }
+.demo .samples { margin-bottom: 26px; }
+.demo small, .demo details { color: #506478; font-size: 13px; }
+.demo button, .demo select {
+  background: white; border: 1px solid #cbd6df; border-radius: 7px;
+  font: 600 13px/1.5 system-ui; padding: 7px 12px; cursor: pointer;
+  color: #233e52; max-width: 100%; overflow-wrap: anywhere;
+}
+.demo button[aria-pressed=true], .demo button:hover {
+  background: #e1f6ef; border-color: #199579; color: #006454;
+}
+.demo button.primary { background: #006956; color: white; border-color: #006956; }
+.demo button.primary:hover { background: #075549; }
+.demo button:disabled { opacity: .55; cursor: default; }
+.demo .workspace { display: grid; grid-template-columns: 216px minmax(0,1fr) 250px; gap: 14px; }
+.demo section {
+  background: white; border: 1px solid #dae3e9; border-radius: 14px;
+  box-shadow: 0 3px 8px #1e385007; min-width: 0;
+}
+.demo .panel { padding: 18px; max-height: 680px; overflow: auto; }
+.demo .candidate { display: block; width: 100%; margin-bottom: 12px; text-align: left; padding: 12px; }
+.demo .candidate b { font-size: 15px; margin-right: 8px; }
+.demo .candidate div { margin-top: 8px; }
+.demo progress { width: 100%; accent-color: #109477; height: 8px; display: block; margin: 4px 0 8px; }
+.demo summary { cursor: pointer; }
+.demo .ok { color: #00705b; }
+.demo .bad, .demo [role=alert] { color: #ac283c; }
+.demo .warning { color: #945408; }
+.demo .viewer { overflow: hidden; align-self: start; background: #0e1d2a; color: white; }
+.demo .tools { padding: 12px; gap: 6px; }
+.demo .viewer button {
+  color: #c6d4df; background: #1d3244; border-color: #385064;
+  text-transform: capitalize; padding: 5px 10px;
+}
+.demo .viewer button[aria-pressed=true], .demo .viewer button:hover {
+  background: #314c61; border-color: #65849d; color: white;
+}
+.demo .tools small, .demo .export { margin-left: auto; }
+.demo .viewer small { color: #bed1df; }
+.demo i.top, .demo i.bottom {
+  display: inline-block; width: 8px; height: 8px; background: #ffbf62; border-radius: 50%; margin-right: 6px;
+}
+.demo i.bottom { background: #69caff; }
+.demo svg {
+  display: block; width: 100%; height: clamp(320px, 46vh, 600px); touch-action: none;
+  user-select: none; background: #091520; cursor: grab;
+}
+.demo svg [role=button] { cursor: pointer; }
+.demo svg [role=button]:is(:hover,:focus) rect { stroke: white; fill: #30485c; }
+.demo polyline:hover { stroke: white; }
+.demo select { width: 100%; margin-bottom: 12px; }
+.demo dl { display: grid; grid-template-columns: auto 1fr; gap: 6px; font-size: 13px; }
+.demo dd { text-align: right; margin: 0; }
+.demo .inspector h3:last-of-type { padding-top: 20px; border-top: 1px solid #dae3e9; margin-top: 22px; }
+.demo .editor { margin-bottom: 20px; overflow: hidden; }
+.demo textarea {
+  display: block; padding: 16px; background: #112233; color: #c3f3e4;
+  width: 100%; height: 260px; resize: vertical; font: 14px/1.6 monospace;
+}
+@media (max-width: 1050px) {
+  .demo .workspace { grid-template-columns: 190px minmax(0,1fr); }
+  .demo .inspector { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .demo .workspace { grid-template-columns: minmax(0,1fr); }
+  .demo .panel:first-child { display: flex; gap: 8px; align-items: center; }
+  .demo .candidate { min-width: 165px; margin: 0; }
+  .demo .panel:first-child h3, .demo details { min-width: 100px; }
+  .demo h1 { width: 100%; }
+  .demo svg { height: 65vw; }
+}

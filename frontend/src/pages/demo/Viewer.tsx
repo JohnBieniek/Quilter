@@ -1,0 +1,137 @@
+import { useRef, useState } from "react";
+import type { Board, Candidate, Part } from "./model";
+
+type Props = {
+  board: Board; layout: Candidate; selected?: Part; select: (id: string) => void;
+};
+
+function footprint(part: Part) {
+  const rotated = part.rotation % 180 !== 0;
+  const w = rotated ? part.height : part.width;
+  const h = rotated ? part.width : part.height;
+  return { w, h, cx: part.x + w / 2, cy: part.y + h / 2 };
+}
+
+export default function Viewer({ board, layout, selected, select }: Props) {
+  const { width, height } = board;
+  const svg = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [center, setCenter] = useState({ x: width / 2, y: height / 2 });
+  const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true });
+  const [cursor, setCursor] = useState("");
+  const unit = Math.min(width, height) / 60;
+  const parts = selected ? [...layout.components.filter(p => p !== selected), selected] : layout.components;
+  const conflicts = new Set(layout.overlaps.flat());
+  const vw = width * 1.12 / zoom;
+  const vh = height * 1.12 / zoom;
+  const view = [center.x - vw / 2, center.y - vh / 2, vw, vh].join(" ");
+
+  function scale(next: number) {
+    setZoom(next);
+    if (next === 1) setCenter({ x: width / 2, y: height / 2 });
+    else if (selected) {
+      const { cx, cy } = footprint(selected);
+      setCenter({ x: cx, y: cy });
+    }
+  }
+
+  function download() {
+    const copy = svg.current!.cloneNode(true) as SVGSVGElement;
+    copy.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    copy.setAttribute("width", `${width}mm`);
+    copy.setAttribute("height", `${height}mm`);
+    copy.querySelectorAll("[tabindex]").forEach(element => element.removeAttribute("tabindex"));
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],
+      { type: "image/svg+xml" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "quilter-board.svg";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  return <section className="viewer">
+    <div className="tools">
+      {(["top", "bottom", "labels", "grid"] as const).map(key =>
+        <button key={key} aria-pressed={layers[key]} onClick={() =>
+          setLayers({ ...layers, [key]: !layers[key] })}>
+          <i className={key} />{key}
+        </button>)}
+      <button className="export" onClick={download}>↓ SVG</button>
+    </div>
+    <svg ref={svg} viewBox={view} aria-label={board.name + " layout " + layout.id}
+      onPointerDown={event => {
+        if (event.button || (event.target as Element).closest("[role=button]")) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        drag.current = { x: event.clientX, y: event.clientY };
+      }}
+      onLostPointerCapture={() => { drag.current = null; }}
+      onPointerLeave={() => setCursor("")}
+      onPointerMove={event => {
+        const matrix = event.currentTarget.getScreenCTM();
+        if (!matrix) return;
+        const { clientX: x, clientY: y } = event;
+        const point = new DOMPoint(x, y).matrixTransform(matrix.inverse());
+        setCursor(point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height
+          ? `${point.x.toFixed(2)}, ${point.y.toFixed(2)} mm` : "");
+        if (drag.current && zoom > 1) {
+          const dx = (drag.current.x - x) / matrix.a;
+          const dy = (drag.current.y - y) / matrix.d;
+          setCenter(c => ({ x: Math.max(0, Math.min(width, c.x + dx)),
+            y: Math.max(0, Math.min(height, c.y + dy)) }));
+          drag.current = { x, y };
+        }
+      }}>
+      <defs>
+        <pattern id="dots" width={unit*3} height={unit*3} patternUnits="userSpaceOnUse">
+          <circle cx={unit} cy={unit} r={unit*.13} fill="#b8f6d3" opacity=".35"/>
+        </pattern>
+        <linearGradient id="mask" x2=".8" y2="1">
+          <stop stopColor="#147361"/><stop offset="1" stopColor="#074138"/>
+        </linearGradient>
+      </defs>
+      <rect width={width} height={height} fill="url(#mask)" stroke="#8ad5ac" strokeWidth={unit*.4}/>
+      {layers.grid && <rect width={width} height={height} fill="url(#dots)"/>}
+      {(["bottom", "top"] as const).map(layer => layers[layer] &&
+        <g key={layer} fill="none" stroke={layer === "top" ? "#ffbf62" : "#69caff"}
+          strokeWidth={unit*.58} strokeLinejoin="round" strokeLinecap="round">
+          {layout.traces.map((trace, i) => trace.layer === layer &&
+            <polyline key={i} points={trace.points.map(p => p.join(",")).join(" ")}>
+              <title>{trace.net} · {layer}</title>
+            </polyline>)}
+        </g>)}
+      {parts.map(part => {
+        const { w, h, cx, cy } = footprint(part);
+        const size = Math.min(w, h);
+        const color = selected === part ? "#fcff81" : conflicts.has(part.id) ? "#ff7979" : "#c4ded2";
+        return <g key={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type}
+          aria-pressed={selected === part} onClick={() => select(part.id)}
+          onKeyDown={e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(part.id); }
+          }}>
+          <title>{part.id} · {part.type} · {part.x}, {part.y} mm</title>
+          <rect x={part.x} y={part.y} width={w} height={h} rx={size*.08}
+            fill={selected === part ? "#47492a" : "#101d25"} stroke={color} strokeWidth={size*.05}/>
+          <g transform={`translate(${cx} ${cy}) rotate(${part.rotation})`}>
+            {["mcu", "driver", "regulator"].includes(part.type.toLowerCase()) &&
+              [-1, 1].map(side => <path key={side}
+                d={`M ${side * part.width*.44} ${-part.height*.3} v ${part.height*.65}`}
+                stroke="#e7bf78" strokeWidth={size*.09} strokeDasharray={part.height*.06}/>)}
+            <circle cx={-part.width*.38} cy={-part.height*.36} r={size*.05} fill={color}/>
+          </g>
+          {layers.labels && <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central"
+            fontFamily="monospace" fill={color} fontWeight="bold"
+            fontSize={Math.min(h*.45, w*1.25/part.id.length, unit*3)}>{part.id}</text>}
+        </g>;
+      })}
+    </svg>
+    <div className="tools">
+      <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => scale(zoom / 2)}>−</button>
+      <span>{zoom}×</span>
+      <button aria-label="Zoom in" disabled={zoom === 8} onClick={() => scale(zoom * 2)}>+</button>
+      <button onClick={() => scale(1)}>Fit</button>
+      <small>{cursor || (zoom > 1 ? "Drag to pan" : "Select a part to inspect")}</small>
+    </div>
+  </section>;
+}

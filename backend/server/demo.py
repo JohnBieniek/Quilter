@@ -1,0 +1,143 @@
+"""Validate the demo interchange format. Geometry uses integer micrometres."""
+import json
+from decimal import Decimal, InvalidOperation
+from itertools import combinations
+
+
+class DesignError(ValueError):
+    pass
+
+
+def decimal_value(token):
+    # Check before binary conversion can round a tiny nonzero coordinate to zero.
+    try:
+        value = Decimal(token)
+        if abs(value.adjusted()) <= 12 and value == value.quantize(Decimal("0.001")):
+            return float(value)
+    except InvalidOperation:
+        pass
+    raise DesignError("Use bounded numbers with at most three decimal places.")
+
+
+def unique_fields(pairs):
+    result = dict(pairs)
+    if len(pairs) != len(result):
+        raise DesignError("Duplicate JSON property. Use each field once.")
+    return result
+
+
+def fields(value, path, required, optional=""):
+    if not isinstance(value, dict):
+        raise DesignError(f"{path} must be an object.")
+    for key in required.split():
+        if key not in value:
+            raise DesignError(f"{path}.{key} is required.")
+    for key in value:
+        if key not in required.split() + optional.split():
+            raise DesignError(f"{path} has an unknown field: {key[:60]!r}.")
+
+
+def label(value, path, choices=None):
+    if not isinstance(value, str) or not 1 <= len(value) <= 80 or not value.isprintable() or value != value.strip():
+        raise DesignError(f"{path} needs 1–80 printable characters without outer spaces.")
+    if choices and value not in choices:
+        raise DesignError(f"{path} must be one of {', '.join(choices)}.")
+
+
+def number(value, path, low=0, high=10000, integer=False):
+    if type(value) not in (int, float) or not low <= value <= high:
+        raise DesignError(f"{path} must be a number from {low} to {high}.")
+    if integer and type(value) is not int:
+        raise DesignError(f"{path} must be an integer.")
+    return round(value * 1000)
+
+
+def items(value, path, limit, minimum=0):
+    if not isinstance(value, list) or not minimum <= len(value) <= limit:
+        raise DesignError(f"{path} must be an array with {minimum}–{limit} entries.")
+    for index, item in enumerate(value):
+        yield item, f"{path}[{index}]"
+
+
+def identify(item, path, seen):
+    key = item["id"]
+    label(key, path + ".id")
+    if key in seen:
+        raise DesignError(f"{path}.id duplicates {key}.")
+    seen.add(key)
+
+
+def check_parts(candidate, path, width, height):
+    boxes = {}
+    seen = set()
+    for part, p in items(candidate["components"], path + ".components", 200):
+        fields(part, p, "id type x y width height", "rotation")
+        identify(part, p, seen)
+        label(part["type"], p + ".type")
+        x = number(part["x"], p + ".x")
+        y = number(part["y"], p + ".y")
+        w = number(part["width"], p + ".width", 0.001)
+        h = number(part["height"], p + ".height", 0.001)
+        angle = part.setdefault("rotation", 0)
+        if type(angle) is not int or angle not in (0, 90, 180, 270):
+            raise DesignError(f"{p}.rotation must be 0, 90, 180 or 270.")
+        if angle in (90, 270):
+            w, h = h, w
+        if x + w > width or y + h > height:
+            raise DesignError(f"{p} ({part['id']}) extends outside the board.")
+        boxes[part["id"]] = x, y, x + w, y + h
+
+    overlaps = []
+    for (a, (x, y, r, b)), (c, (u, v, s, t)) in combinations(boxes.items(), 2):
+        if x < s and u < r and y < t and v < b:
+            if len(overlaps) >= 200:
+                raise DesignError(f"{path} exceeds 200 overlapping pairs. Check placement.")
+            overlaps.append([a, c])
+    candidate["overlaps"] = overlaps
+
+
+def review(source, reject_constant):
+    data = json.loads(source, object_pairs_hook=unique_fields,
+                      parse_constant=reject_constant, parse_float=decimal_value)
+    fields(data, "design", "board candidates")
+    board = data["board"]
+    fields(board, "board", "name width height units")
+    label(board["name"], "board.name")
+    label(board["units"], "board.units", ("mm",))
+    width = number(board["width"], "board.width", 1)
+    height = number(board["height"], "board.height", 1)
+
+    seen = set()
+    remaining = 20000
+    for candidate, path in items(data["candidates"], "candidates", 12, 1):
+        fields(candidate, path, "id routingCompletion viaCount traceLength components traces violations")
+        identify(candidate, path, seen)
+        number(candidate["routingCompletion"], path + ".routingCompletion", high=100)
+        number(candidate["viaCount"], path + ".viaCount", high=1000000, integer=True)
+        number(candidate["traceLength"], path + ".traceLength", high=1000000)
+        check_parts(candidate, path, width, height)
+        for trace, p in items(candidate["traces"], path + ".traces", 500):
+            fields(trace, p, "net layer points")
+            label(trace["net"], p + ".net")
+            label(trace["layer"], p + ".layer", ("top", "bottom"))
+            for point, q in items(trace["points"], p + ".points", 1000, 2):
+                remaining -= 1
+                if remaining < 0:
+                    raise DesignError("Design exceeds 20,000 trace points.")
+                if not isinstance(point, list) or len(point) != 2:
+                    raise DesignError(f"{q} must be [x, y].")
+                number(point[0], q + "[0]", high=board["width"])
+                number(point[1], q + "[1]", high=board["height"])
+        for issue, p in items(candidate["violations"], path + ".violations", 100):
+            fields(issue, p, "type severity message")
+            label(issue["type"], p + ".type")
+            label(issue["severity"], p + ".severity", ("error", "warning"))
+            label(issue["message"], p + ".message")
+        candidate["errors"] = len(candidate["overlaps"]) + sum(
+            issue["severity"] == "error" for issue in candidate["violations"]
+        )
+    data["candidates"].sort(key=lambda c: (
+        bool(c["errors"]), -c["routingCompletion"], c["errors"],
+        c["viaCount"], c["traceLength"], c["id"]
+    ))
+    return data

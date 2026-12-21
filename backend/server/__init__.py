@@ -1,6 +1,7 @@
 import json
 
 from flask import Flask, abort, request
+from .demo import DesignError, review
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_HEADER = "X-Quilter-Upload"
@@ -38,6 +39,7 @@ def create_app() -> Flask:
     def api_info():
         return {
             "endpoint": "POST /api/upload",
+            "demo": "POST /api/demo · PCB candidates in mm · 1 MiB",
             "headers": {UPLOAD_HEADER: "1"},
             "body": {
                 "application/json": "UTF-8 JSON text",
@@ -48,6 +50,7 @@ def create_app() -> Flask:
         }
 
     @app.post("/api/upload")
+    @app.post("/api/demo")
     def upload_json():
         """Validate one same-origin JSON upload and return its text."""
         # A custom header prevents cross-site HTML forms from reaching the parser.
@@ -62,8 +65,10 @@ def create_app() -> Flask:
         if origin is not None and origin != request.host_url.rstrip("/"):
             return {"error": "Cross-origin uploads are not allowed."}, 403
 
+        demo = request.path == "/api/demo"
+        limit = 1024 * 1024 if demo else MAX_UPLOAD_BYTES
         if request.mimetype == "application/json":
-            raw = request.stream.read(MAX_UPLOAD_BYTES + 1)
+            raw = request.stream.read(limit + 1)
         elif request.mimetype == "multipart/form-data":
             uploads = request.files.getlist("file")
             if (
@@ -73,18 +78,24 @@ def create_app() -> Flask:
                 or not uploads[0].filename
             ):
                 return {"error": "Choose one JSON file."}, 400
-            raw = uploads[0].read(MAX_UPLOAD_BYTES + 1)
+            raw = uploads[0].read(limit + 1)
         else:
             return {"error": "Use application/json or multipart/form-data."}, 415
 
-        if len(raw) > MAX_UPLOAD_BYTES:
+        if len(raw) > limit:
+            if demo:
+                return {"error": "Demo designs must be 1 MiB or less."}, 413
             abort(413)
 
         try:
             source = raw.decode("utf-8-sig")
+            if demo:
+                return review(source, _reject_constant)
             json.loads(
                 source, parse_constant=_reject_constant, parse_int=str, parse_float=str
             )
+        except DesignError as error:
+            return {"error": str(error)}, 400
         except json.JSONDecodeError as error:
             return {"error": f"Invalid JSON at line {error.lineno}, column {error.colno}."}, 400
         except (ValueError, RecursionError):
