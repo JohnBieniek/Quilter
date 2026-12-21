@@ -959,21 +959,34 @@ def preflight_result(errors):
             "blockers": errors + [EXECUTION_BLOCKER],
             "note": "Static review is separate from execution authorization; this check never builds, starts containers, installs dependencies, or grants approval."}
 
+def editable_source(name):
+    """Paths eligible for saved-source review in the private Codespace."""
+    if re.fullmatch(r"backend/(main|server/\w+|tests/test_\w+)\.py", name):
+        return True
+    if name == "frontend/index.html":
+        return True
+    if not re.fullmatch(r"frontend/src/(?:[\w-]+/)*[\w-]+(?:\.[\w-]+)*\.(?:tsx?|jsx?|mjs|css|json)", name):
+        return False
+    return Path(name).name.lower() not in {
+        "package.json", "package-lock.json", "tsconfig.json", "jsconfig.json"
+    }
+
+
 def main():
     errors = []
     try:
         snapshot = read_json(ROOT / "security/evidence/reviewed-inputs.json")
-        # Only the debug launcher supplies a separately reviewed set of Python edits.
+        # The launcher supplies only the source edits reviewed for this commit.
         # Keep the committed evidence, freshness checks and all other inputs intact.
-        if sys.argv[1:2] == ["--debug-inputs"]:
-            record = ROOT / ".git/quilter-debug-review"
+        if sys.argv[1:2] == ["--source-inputs"]:
+            record = ROOT / ".git/quilter-source-review"
             if (len(sys.argv) != 3 or record.is_symlink() or
                     record.read_text() != hashlib.sha256(sys.argv[2].encode()).hexdigest()):
-                raise ValueError("Debug inputs differ from the local review")
+                raise ValueError("Source inputs differ from the local review")
             _, edits = json.loads(sys.argv[2])
             for name, digest in edits.items():
-                if not re.fullmatch(r"backend/(main|server/\w+|tests/test_\w+)\.py", name):
-                    raise ValueError("Invalid debug review path")
+                if not editable_source(name):
+                    raise ValueError("Invalid source review path")
                 snapshot["files"][name] = digest
         dependencies = read_json(ROOT / "security/evidence/dependency-audit.json")
         images = read_json(ROOT / "security/evidence/reviewed-images.json")

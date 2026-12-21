@@ -155,10 +155,12 @@ def require_clean(git_binary, env):
             "Commit and review all source changes before remote execution")
 
 
-def debug_inputs(git_binary, env, head, *, prompt=False):
-    """Review saved Python edits against HEAD without changing the index or evidence."""
+def source_inputs(git_binary, env, head, *, prompt=False):
+    """Review saved application edits against HEAD without changing the index or evidence."""
     status = run([git_binary, "--no-optional-locks", "-c", "core.fsmonitor=false",
                   "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"], env)
+    # verify_controls has already matched this helper to its committed hash.
+    editable_source = runpy.run_path(str(ROOT / "security/preflight.py"))["editable_source"]
     changes = {}
     diff = []
     for entry in status.split("\0"):
@@ -166,10 +168,10 @@ def debug_inputs(git_binary, env, head, *, prompt=False):
             continue
         name = entry[3:]
         require(entry[:2] in {" M", "M ", "MM", "A ", "AM", "??"} and
-                re.fullmatch(r"backend/(main|server/\w+|tests/test_\w+)\.py", name),
-                "Debug accepts only saved backend Python edits. Check git status.")
+                editable_source(name),
+                f"Requires committed review or a clean working tree: {name!r}")
         path = ROOT / name
-        require(path.resolve() == path and path.is_file(), "Invalid debug source path")
+        require(path.resolve() == path and path.is_file(), "Invalid application source path")
         data = path.read_bytes()
         changes[name] = hashlib.sha256(normalized(data)).hexdigest()
         if prompt:
@@ -180,14 +182,14 @@ def debug_inputs(git_binary, env, head, *, prompt=False):
     if not changes:
         return changes
     digest = hashlib.sha256(json.dumps([head, changes], sort_keys=True).encode()).hexdigest()
-    record = ROOT / ".git/quilter-debug-review"
+    record = ROOT / ".git/quilter-source-review"
     if record.is_file() and not record.is_symlink() and record.read_text() == digest:
         return changes
-    require(prompt, "Review saved edits with ./boot review-debug before debugging")
+    require(prompt, "Saved edits need review. Run boot again or review them before debugging.")
     for line in diff:
         print("".join(c if c.isprintable() else ascii(c)[1:-1] for c in line))
-    require(input("Run these saved changes in the debug container? [y/N] ").lower() == "y",
-            "Debug review cancelled")
+    require(input("Use these saved changes for boot and debugging in this Codespace? [y/N] ").lower() == "y",
+            "Source review cancelled")
     with tempfile.NamedTemporaryFile(mode="w", dir=record.parent, delete=False) as review:
         review.write(digest)
     os.replace(review.name, record)
@@ -197,7 +199,7 @@ def debug_inputs(git_binary, env, head, *, prompt=False):
 def static_check(env, changes=None, head=None):
     command = [sys.executable, "-I", "-B", str(ROOT / "security/preflight.py")]
     if changes:
-        command += ["--debug-inputs", json.dumps([head, changes], sort_keys=True)]
+        command += ["--source-inputs", json.dumps([head, changes], sort_keys=True)]
     result = subprocess.run(command,
                             cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, encoding="utf-8",
@@ -417,15 +419,15 @@ def main():
         docker = trusted_binary("docker")
         command = compose_command(docker, empty_home)
         image_ids = {}
+        changes = {}
         if args.action == "stop":
             # Shutdown remains possible when source edits or stale evidence would
             # prevent a new launch. Trusted Compose controls still cannot change.
             run(command + ["down"], dict(env, QUILTER_BUILD_APPROVAL=SENTINEL),
                 timeout=180, capture=False)
         else:
-            changes = {}
-            if args.action in {"adapter", "debug", "review-debug"}:
-                changes = debug_inputs(git_binary, env, head, prompt=args.action != "adapter")
+            if args.action in {"start", "adapter", "debug", "review-debug"}:
+                changes = source_inputs(git_binary, env, head, prompt=args.action != "adapter")
                 if args.action == "review-debug":
                     print("Review complete. The debugger will run the gate before building.")
                     return 0
@@ -434,8 +436,8 @@ def main():
 
             def recheck_checkout():
                 if changes:
-                    require(debug_inputs(git_binary, env, head) == changes,
-                            "Saved files changed during debug preparation")
+                    require(source_inputs(git_binary, env, head) == changes,
+                            "Saved files changed during preparation")
                 else:
                     require_clean(git_binary, env)
 
@@ -474,9 +476,8 @@ def main():
                                    "backend", *debugger],
                         cwd=ROOT, env=approved_env, check=False).returncode
                 if args.action == "start":
-                    # Recheck after the build: mounted source must still be the
-                    # reviewed commit, and advisory evidence must still be fresh.
-                    static_check(env)
+                    # Repeat the full gate with the same reviewed source hashes.
+                    static_check(env, changes, head)
                     if "frontend" in services:
                         require(args.codespace == PREVIEW_SPACE, "Unexpected preview Codespace")
                         check_preview_port(env, register=True)
@@ -488,12 +489,18 @@ def main():
                             check_preview_port(env)
                             print("Open private preview at " + PREVIEW_URL)
 
+                    # Port registration can take time. Check the binds again.
+                    verify_controls(git_binary, env)
+                    recheck_checkout()
+                    require(git(git_binary, env, "rev-parse", "HEAD") == head,
+                            "The reviewed commit changed before startup")
                     start_services(command, approved_env, services,
                                    lambda: verify_controls(git_binary, env), after_start)
         print(json.dumps({"status": "pass", "action": args.action,
                           "codespace": args.codespace, "repository": EXPECTED_REPOSITORY,
                           "commit": head, "localExecutionAuthorized": False,
-                          "builtImageIds": image_ids, "runtimeValidated": False}, indent=2))
+                          "builtImageIds": image_ids, "runtimeValidated": False,
+                          "reviewedEdits": changes}, indent=2))
     return 0
 
 

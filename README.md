@@ -4,7 +4,7 @@
 
 **Run these commands only in the [private Quilter Codespace](https://quilter-g47g5944r53vgqp.github.dev/?folder=/workspaces/Quilter) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first. For editor access or sign-in recovery, see [Codex in the renamed workspace](security/REMOTE-DEVELOPMENT.md#codex-in-the-renamed-workspace).
 
-From `/workspaces/Quilter` on a clean, reviewed checkout, choose one command.
+From `/workspaces/Quilter` on the reviewed base commit, choose one command.
 
 | Command | Starts |
 | --- | --- |
@@ -12,6 +12,10 @@ From `/workspaces/Quilter` on a clean, reviewed checkout, choose one command.
 | `docker compose up --build` | Same as `boot` with the Codespace shortcut installed |
 | `boot front-end` | Vite only |
 | `boot back-end` | Flask only |
+
+Run `boot stop` before editing because Flask and Vite reload saved code immediately. Save your changes, run `boot`, review the displayed diff and type `y` followed by Enter. No staging or commit is needed for supported source edits. The same review covers F5 and both single-service commands.
+
+Supported edits include additions and changes to `backend/main.py`, `backend/server/*.py`, `backend/tests/test_*.py`, `frontend/index.html` and TypeScript, JavaScript, CSS and JSON source files under `frontend/src`. Deletions, dependency files, build recipes, runtime configuration and other changes still require a committed review.
 
 The launcher checks the reviewed commit and builds the selected containers before starting them in the background. Starting one leaves the other alone. Uploads need both services.
 
@@ -35,7 +39,7 @@ In the private Codespace, run `./boot editor` from a clean, reviewed checkout af
 
 In the private Codespace, click beside an executable line in either test file to set a red breakpoint. Select **Run and Debug → Quilter: Debug backend tests** and press **F5**. Both test files run. Use **Variables** to inspect locals, **F10** to step over and **Debug Console** for output. Stop debugging before editing. Save your changes before pressing **F5**. When the terminal shows a diff, review it and type `y` followed by Enter to debug those files without committing.
 
-Debugging accepts edits to `backend/main.py`, `backend/server/*.py` and `backend/tests/test_*.py`, including new modules and test files. The launcher remembers the last reviewed set of saved files for that commit in `.git/quilter-debug-review`. It checks those hashes in memory during preflight. A changed diff needs a fresh review. Other edits, deletions and changes to dependencies or build configuration still require the normal review process. Starting servers still requires a clean checkout.
+The launcher remembers the last reviewed set of saved files for that commit in `.git/quilter-source-review`. It checks those hashes in memory during preflight. A changed diff needs a fresh review.
 
 The launcher copies only hash-checked Python sources from the Codespace Python Debugger extension (debugpy 1.8.20) to temporary container storage. The adapter communicates over standard input and output without publishing ports. If the extension changes those files, review the new version before updating the digest.
 

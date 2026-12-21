@@ -60,6 +60,18 @@ def config(root):
     return result
 
 class PreflightTests(unittest.TestCase):
+    def test_saved_source_scope(self):
+        for name in ("frontend/src/pages/home/Home.tsx", "frontend/src/App.tsx",
+                     "frontend/src/pages/demo/demo.css", "frontend/index.html",
+                     "backend/tests/test_demo.py", "backend/server/__init__.py"):
+            self.assertTrue(gate["editable_source"](name), name)
+        for name in ("backend/install_wheels.py", "backend/Dockerfile",
+                     "frontend/vite.config.ts", "frontend/src/lib/package.json",
+                     "frontend/src/../vite.config.ts", "frontend/package.json",
+                     "security/remote_dev.py", "docker-compose.yml", "backend/.env"):
+            self.assertFalse(gate["editable_source"](name), name)
+
+
     def test_known_good_image_structure(self):
         self.assertEqual(gate["validate_images"](images(), NOW), [])
 

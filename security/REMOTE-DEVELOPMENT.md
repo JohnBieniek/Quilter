@@ -43,9 +43,9 @@ python3 -I -B security/remote_dev.py start --codespace quilter-g47g5944r53vgqp -
 python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 ```
 
-`check` does not build or run the application. `start` requires a clean committed checkout and passing static review, builds the reviewed containers remotely, rechecks source, then starts without another build or image pull. The launcher uses explicit Compose files, an empty environment file and temporary empty Docker configuration, with the remote Unix Docker socket. It refuses a Windows/local invocation. Its environment checks prevent accidental misuse; the authenticated GitHub SSH connection establishes which remote machine is being used.
+`check` does not build or run the application. `start` requires the reviewed base commit and passing static review, builds the reviewed containers remotely, rechecks source, then starts without another build or image pull. The launcher uses explicit Compose files, an empty environment file and temporary empty Docker configuration, with the remote Unix Docker socket. It refuses a Windows/local invocation. Its environment checks prevent accidental misuse; the authenticated GitHub SSH connection establishes which remote machine is being used.
 
-**Stop before editing executable source, dependencies, configuration or build recipes.** Flask reload and Vite HMR otherwise execute source edits immediately. Review the changes, update the reviewed-input snapshot only for reviewed files, commit, and recheck before restarting. Do not bypass a failed technical gate.
+**Stop before editing executable source, dependencies, configuration or build recipes.** Flask reload and Vite HMR otherwise execute source edits immediately. Run `boot stop` before editing. For [supported source changes](../README.md#start-the-frontend-and-backend), `boot` shows the diff and asks for review before using its hashes in memory during preflight. It keeps the base commit and evidence unchanged. For other changes, review the changes, update the corresponding reviewed-input hashes, commit and recheck before restarting. Do not bypass a failed technical gate.
 
 ## Private application preview
 
