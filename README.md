@@ -4,15 +4,18 @@
 
 **Run these commands only in the [private Quilter Codespace](https://quilter-g47g5944r53vgqp.github.dev/?folder=/workspaces/Quilter) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first. For editor access or sign-in recovery, see [Codex in the renamed workspace](security/REMOTE-DEVELOPMENT.md#codex-in-the-renamed-workspace).
 
-From `/workspaces/Quilter` on a clean, reviewed `safety-hardening` checkout, choose one command.
+From `/workspaces/Quilter` on a clean, reviewed checkout, choose one command.
 
 | Command | Starts |
 | --- | --- |
 | `boot` | Frontend and backend |
+| `docker compose up --build` | Same as `boot` with the Codespace shortcut installed |
 | `boot front-end` | Vite only |
 | `boot back-end` | Flask only |
 
 The launcher checks the reviewed commit and builds the selected containers before starting them in the background. Starting one leaves the other alone. Uploads need both services.
+
+The Codespace has a user-local Docker shortcut. It routes only the exact command above from this checkout to `./boot` and passes other arguments to system Docker. After a rebuild, if `~/.local/bin/docker` is absent, restore the reviewed copy with `install -m 755 security/codespace-docker ~/.local/bin/docker` and run `hash -r` in Bash.
 
 If the Codespace was rebuilt and the shortcut is missing, use `./boot` or restore it with `ln -s /workspaces/Quilter/boot ~/.local/bin/boot`. After reviewing a new commit, save its full 40-character hash in this checkout with `git config --local quilter.reviewedCommit FULL_REVIEWED_COMMIT`. See the [manual launch instructions](security/REMOTE-DEVELOPMENT.md#launch-and-stop) for the underlying checks.
 

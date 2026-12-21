@@ -1,0 +1,9 @@
+#!/bin/sh
+# Installed as a user-local copy in the private Quilter Codespace.
+if [ "$#" = 3 ] && [ "$1" = compose ] && [ "$2" = up ] && [ "$3" = --build ] &&
+   [ "${CODESPACE_NAME-}" = quilter-g47g5944r53vgqp ] &&
+   [ "$(pwd -P)" = /workspaces/Quilter ]; then
+    echo "Quilter: starting both services in the background through ./boot" >&2
+    exec /workspaces/Quilter/boot
+fi
+exec /usr/bin/docker "$@"

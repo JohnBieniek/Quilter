@@ -7,7 +7,7 @@
     "AGENTS.md": "5df3ab42d2f0ca291bdcf6917b86dcbc3acfd1d5b9088aa291a3850165637459",
     ".gitattributes": "e9304d83886610e96085174ce2b9d49114554e71d58eb25e3d9f602f9cdb5987",
     ".gitignore": "9cef359a1c7ac3ab0f6683d83373d307f2cd5290554bd5b64bdd2a78ad89873d",
-    "README.md": "2f823411d92c571adc79f0d76784f95686cc71ff6fd8d5f56c03758cbc7c5a96",
+    "README.md": "984f728c58a04536d397ab462d7b16f5b356f739f64e676dd374d9ada23f4ad8",
     "boot": "292361a60ce8527045c0bf910c7f46be18c27cfdc301109d9d84827dc2a62be2",
     "backend/.dockerignore": "08977fa4295359ed221ff182e950cc9c2a9c43f0e99ac469f7ceff56ad8620e7",
     "backend/Dockerfile": "8c60db956b09414fe388b517d93b3eb77813815459b78110d58fc8a3e72f8a1e",
@@ -124,7 +124,7 @@
     "security/tools/verify_image_metadata.py": "815f9101dd189f99ad7c7cf04a94027de7f75bd86d7fb879fb2d3e4f302c6051",
     "security/tools/verify_musl_removal.py": "406ff0427cb68977292ccaa452901f2874849b1dbc3af168dc4b37fd8148b11f",
     "security/tools/verify_python_backport.py": "8958a3c48ab73067f07477a19810c55d1e3ba9c6cffab1fe95fc9ed79e4193d8",
-    "security/remote_dev.py": "aabb9945f5c5e294e838d2ded54443177f509c2d9cc5b33cfc44afb445d4e1d6",
+    "security/remote_dev.py": "7e800c943a611e7aadcfaff54c7574a380b348ee6af7fcca8ac1fb21094de80c",
     "security/REMOTE-DEVELOPMENT.md": "ebadd52fff52273e4857e9e6dbfb3f5d6c6d0a82b87136ca49c78e52db4843be",
     "security/tools/verify_remote_runtime.py": "ea41ad8f97ff019303f542781d9118d8f85188220c5ee11a57d984e497f9eaca",
     "security/evidence/remote-runtime-verification.json": "f9a0751694aa314286cd551959506878bc606bf739b5a099d043fd5348cdb881",
@@ -145,7 +145,8 @@
     "frontend/src/pages/demo/placement.ts": "d5d2af78c13c9cb221d97b2aa3b11ee133042e3506226000d79cb88ff4998147",
     "frontend/src/pages/demo/placement.test.mjs": "3f62ba9ced6584ddb6781d4b42bffb75654a22772db105db6f7a19e33ac20f43",
     "frontend/src/pages/demo/explanations.ts": "f507eaa0aae0c0672e2590cf769ae3c96946ebc898b33c916b2709e2a156c46b",
-    "frontend/src/pages/demo/explanations.test.mjs": "6226e4039bc260775631648d45904b57be35aa5cb7c602284bbbd0d75da97276"
+    "frontend/src/pages/demo/explanations.test.mjs": "6226e4039bc260775631648d45904b57be35aa5cb7c602284bbbd0d75da97276",
+    "security/codespace-docker": "599869dd45c27012a4d4e51ecd9650868fe9440eabb9b000482d744eb8de24fd"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }

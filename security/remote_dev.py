@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+import socket
 import subprocess
 import sys
 import tempfile
@@ -224,7 +225,7 @@ PREVIEW_SPACE = "quilter-g47g5944r53vgqp"
 PREVIEW_URL = f"https://{PREVIEW_SPACE}-5173.app.github.dev"
 
 
-def check_preview_port(env):
+def check_preview_port(env, *, register=False):
     # Never forward the GitHub credential to Compose or the TCP tunnel.
     gh_env = dict(env, GH_TOKEN=os.environ.get("GITHUB_TOKEN", ""))
     ports = [trusted_binary("gh"), "codespace", "ports"]
@@ -235,8 +236,17 @@ def check_preview_port(env):
 
     current = frontend_ports()
     if not current:
-        run(ports + ["visibility", "5173:private", "-c", PREVIEW_SPACE], gh_env)
-        current = frontend_ports()
+        # Codespaces discovers listening ports. On a cold start there may be
+        # no port to set private yet. Never accept requests or serve data here.
+        with socket.socket() as probe:
+            if register:
+                probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                probe.bind(("127.0.0.1", 5173))
+                probe.listen(1)
+            deadline = time.monotonic() + 15
+            while not current and time.monotonic() < deadline:
+                time.sleep(1)
+                current = frontend_ports()
     require(len(current) == 1 and current[0]["visibility"] == "private" and
             current[0]["browseUrl"] == PREVIEW_URL,
             "Set Codespaces port 5173 to Private in the Ports tab before starting")
@@ -278,7 +288,6 @@ def forward_preview(docker, config_directory, env, image_id):
             connection.request("GET", "/", headers={"Host": PREVIEW_URL.removeprefix("https://")})
             response = connection.getresponse()
             if response.status == 200 and b"/src/main.tsx" in response.read(65536):
-                print("Open private preview at " + PREVIEW_URL)
                 return
         except (OSError, http.client.HTTPException):
             # The tunnel can accept connections before Vite begins listening.
@@ -367,12 +376,14 @@ def main():
                     static_check(env)
                     if "frontend" in services:
                         require(args.codespace == PREVIEW_SPACE, "Unexpected preview Codespace")
-                        check_preview_port(env)
+                        check_preview_port(env, register=True)
 
                     def after_start():
                         if "frontend" in services:
                             forward_preview(docker, empty_home, env,
                                             image_ids[PROJECT + "-frontend:latest"])
+                            check_preview_port(env)
+                            print("Open private preview at " + PREVIEW_URL)
 
                     start_services(command, approved_env, services,
                                    lambda: verify_controls(git_binary, env), after_start)
