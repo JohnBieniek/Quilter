@@ -1,12 +1,12 @@
 export type Board = { name: string; width: number; height: number; units: "mm" };
 export type Part = {
   id: string; type: string; x: number; y: number;
-  width: number; height: number; rotation: number;
+  width: number; height: number; rotation: number; side?: "top" | "bottom";
 };
 export type Candidate = {
-  id: string; routingCompletion: number; viaCount: number; traceLength: number;
+  id: string; routingCompletion: number | null; viaCount: number; traceLength: number;
   components: Part[];
-  traces: { net: string; layer: "top" | "bottom"; points: [number, number][] }[];
+  traces: { net: string; layer: "top" | "bottom"; points: [number, number][]; owners?: (string | null)[] }[];
   violations: { type: string; severity: "error" | "warning"; message: string }[];
   overlaps: [string, string][];
   errors: number;

@@ -63,6 +63,8 @@ const functions = new Map(Object.entries({
 }));
 
 export function explain(board: Board, layout: Candidate, sample: boolean, part?: Part) {
+  const real = sample ? realBoards[board.name] : undefined;
+  if (real) return part ? real.roles[part.id] ?? realRole(layout, part) : real.overview;
   const guide = sample ? guides[board.name] : undefined;
   if (part) {
     return guide?.roles[part.id] ?? functions.get(part.type.toLowerCase()) ??
@@ -71,4 +73,85 @@ export function explain(board: Board, layout: Candidate, sample: boolean, part?:
   if (guide) return guide.overview;
   const nets = new Set(layout.traces.map(trace => trace.net));
   return `A printed circuit board (PCB) holds components in place and uses copper paths to carry power and signals between them. ${board.name} shows ${layout.components.length} components and ${nets.size} named electrical networks. Select a part to learn what its type typically does.`;
+}
+
+const realBoards: Record<string, Guide> = {
+  "4-port USB hub": {
+    overview: "This hub lets four USB devices share one computer connection. U2 handles data between the USB-B input and the four USB-A ports. A separate power switch controls the supply to the devices.",
+    roles: {
+      U2: "The GL850G hub controller manages the four downstream USB ports and relays data to and from the host.",
+      U5: "This power switch controls the supply to the downstream ports and limits excess current.",
+      P5: "This USB-B connector links the hub to the host computer.",
+      P6: "The DC socket accepts an external supply for the hub.",
+      D1: "This diode isolates the external supply from the shared power rail.",
+      D2: "This diode helps prevent current from flowing back into the host’s USB supply.",
+      Y1: "The 12 MHz crystal provides the timing reference for the USB controller.",
+    },
+  },
+  "I²C servo controller": {
+    overview: "A host sends commands over the I²C bus. U1 turns them into 16 independently timed pulse signals for servo motors. Each three-pin header carries a signal, power and ground.",
+    roles: {
+      U1: "The PCA9685 generates 16 pulse outputs. The width of each pulse can command the position of a connected servo.",
+      P1: "These jumper pins set the I²C address so multiple controllers can share a bus.",
+      P2: "This terminal carries the 5 V supply and ground for the servos.",
+      P3: "This header links the host to the clock, data, output enable and power lines.",
+      R7: "This pull-up resistor holds the I²C clock high when the bus is idle.",
+      R9: "This pull-up resistor holds the I²C data line high when no device drives it low.",
+      R8: "This resistor pulls the output enable line low by default.",
+      D2: "This LED indicates power on the logic supply.",
+      D5: "This LED indicates power on the servo supply.",
+    },
+  },
+  "Solar charge controller": {
+    overview: "This board manages energy from a solar panel for a 6 V battery. A switching circuit transfers power, while two current monitors report the charging and load currents to an external controller.",
+    roles: {
+      J1: "This connector carries the solar panel input and ground.",
+      J2: "This connector links the battery to the fused power path.",
+      J3: "This header brings the current and voltage measurements out to the controller.",
+      J4: "This header carries the control signals for switching, panel enable and load enable.",
+      VR1: "The regulator provides a steady supply for the monitoring circuitry.",
+      U1: "This amplifier measures the voltage across R1 to sense converter current.",
+      U2: "This amplifier measures the voltage across R9 to sense load current.",
+      R1: "This low resistance produces a small voltage proportional to the converter current.",
+      R9: "This low resistance lets U2 measure the current drawn by the load.",
+      L1: "The inductor stores energy during switching and smooths the charging current.",
+      F1: "The fuse interrupts the battery path if excessive current flows.",
+      CR4: "This diode suppresses brief voltage spikes at the panel input.",
+    },
+  },
+  "59% keyboard": {
+    overview: "The controller scans rows and columns to find pressed keys, then reports them to a computer over USB. Each switch has a diode to prevent false key detections when several keys are pressed together.",
+    roles: {
+      IC1: "The ATmega32U4 scans the key matrix and sends key events over USB. Its angled package is shown as a rectangular envelope.",
+      X1: "This crystal supplies a stable clock for the controller and USB communication.",
+      L1: "The red, green and blue channels of this indicator can combine to display different colors.",
+      J1: "The Mini USB connector carries keyboard data and power.",
+      S1: "This pushbutton momentarily closes its contacts when pressed.",
+    },
+  },
+};
+
+function realRole(layout: Candidate, part: Part) {
+  const nets = layout.traces.filter(t => t.owners?.includes(part.id)).map(t => t.net);
+  const lines = [...new Set(nets)].slice(0, 4);
+  const details = lines.length ? " Routed signals include " + lines.join(", ") + "." : "";
+  const roles: Record<string, string> = {
+    C: "This capacitor stores charge and helps filter voltage changes.",
+    D: "This diode lets current flow in one direction through the key matrix, reducing phantom key presses.",
+    CR: "This diode steers current through the converter or its control circuit.",
+    S: "Pressing this key closes a switch in the keyboard matrix.",
+    SJ: "This solder jumper selects a supply path for an output.",
+    Q: "This transistor switches current in the power or control circuit.",
+    H: "This mounting hole secures the PCB to a support or enclosure.",
+    J: "This header delivers power and ground to an external load.",
+    TP: "This test point provides access to a signal for measurement.",
+    L: "This ferrite bead suppresses high-frequency noise on a connection.",
+    P: part.type === "USB_A" ? "This downstream USB port connects a peripheral to the hub." :
+      part.type === "Connector 1×3" ? "This header connects one servo to its pulse signal, supply and ground." :
+      "This pad provides a contact for testing, programming or grounding.",
+    R: part.type === "220" ? "This series resistor limits current on a servo control line." :
+      "This resistor limits current or sets a voltage in the circuit.",
+  };
+  const prefix = part.id.match(/^[A-Z]+/)?.[0] ?? "";
+  return (roles[prefix] ?? "The layout identifies this part by its footprint and value.") + details;
 }

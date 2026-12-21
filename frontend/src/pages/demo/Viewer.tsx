@@ -1,4 +1,4 @@
-import { type PointerEvent, useRef, useState } from "react";
+import { type PointerEvent, useId, useRef, useState } from "react";
 import type { Board, Candidate, Part } from "./model";
 import { type connections, editable, footprint, move } from "./placement";
 
@@ -13,6 +13,7 @@ type Props = {
 
 export default function Viewer({ board, layout, selected, select, change, anchors, bend }: Props) {
   const { width, height } = board;
+  const uid = useId();
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ pointer: number; x: number; y: number; part?: Part; corner?: Corner } | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -20,7 +21,9 @@ export default function Viewer({ board, layout, selected, select, change, anchor
   const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true, corners: true });
   const [cursor, setCursor] = useState("");
   const unit = Math.min(width, height) / 60;
-  const parts = selected ? [...layout.components.filter(p => p !== selected), selected] : layout.components;
+  const visible = layout.components.filter(p => !p.side || layers[p.side]);
+  const parts = selected && visible.includes(selected)
+    ? [...visible.filter(p => p !== selected), selected] : visible;
   const conflicts = new Set(layout.overlaps.flat());
   const vw = width * 1.12 / zoom;
   const vh = height * 1.12 / zoom;
@@ -130,18 +133,18 @@ export default function Viewer({ board, layout, selected, select, change, anchor
         }
       }}>
       <defs>
-        <pattern id="dots" width={unit*3} height={unit*3} patternUnits="userSpaceOnUse">
+        <pattern id={uid + "dots"} width={unit*3} height={unit*3} patternUnits="userSpaceOnUse">
           <circle cx={unit} cy={unit} r={unit*.13} fill="#b8f6d3" opacity=".35"/>
         </pattern>
-        <linearGradient id="mask" x2=".8" y2="1">
+        <linearGradient id={uid + "mask"} x2=".8" y2="1">
           <stop stopColor="#147361"/><stop offset="1" stopColor="#074138"/>
         </linearGradient>
       </defs>
-      <rect width={width} height={height} fill="url(#mask)" stroke="#8ad5ac" strokeWidth={unit*.4}/>
-      {layers.grid && <rect width={width} height={height} fill="url(#dots)"/>}
+      <rect width={width} height={height} fill={`url(#${uid}mask)`} stroke="#8ad5ac" strokeWidth={unit*.4}/>
+      {layers.grid && <rect width={width} height={height} fill={`url(#${uid}dots)`}/>}
       {(["bottom", "top"] as const).map(layer => layers[layer] &&
         <g key={layer} fill="none" stroke={layer === "top" ? "#ffbf62" : "#69caff"}
-          strokeWidth={unit*.58} strokeLinejoin="round" strokeLinecap="round">
+          strokeWidth={layout.components[0]?.side ? Math.min(unit*.45, .32) : unit*.58} strokeLinejoin="round" strokeLinecap="round">
           {layout.traces.map((trace, i) => trace.layer === layer &&
             <polyline key={i} points={trace.points.map(p => p.join(",")).join(" ")}>
               <title>{trace.net} · {layer}</title>
@@ -150,7 +153,7 @@ export default function Viewer({ board, layout, selected, select, change, anchor
       {parts.map(part => {
         const { w, h, cx, cy } = footprint(part);
         const size = Math.min(w, h);
-        const color = selected === part ? "#fcff81" : conflicts.has(part.id) ? "#ff7979" : "#c4ded2";
+        const color = selected === part ? "#fcff81" : conflicts.has(part.id) ? "#ff7979" : part.side === "bottom" ? "#91ccff" : "#c4ded2";
         return <g key={part.id} data-part={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type}
           aria-pressed={selected === part} onClick={() => select(part.id)}
           onKeyDown={e => {
@@ -158,7 +161,7 @@ export default function Viewer({ board, layout, selected, select, change, anchor
           }}>
           <title>{part.id} · {part.type} · {part.x}, {part.y} mm</title>
           <rect x={part.x} y={part.y} width={w} height={h} rx={size*.08}
-            fill={selected === part ? "#47492a" : "#101d25"} stroke={color} strokeWidth={size*.05}/>
+            fill={selected === part ? "#47492a" : part.side === "bottom" ? "#102f4c" : "#101d25"} fillOpacity={part.side && selected !== part ? .83 : 1} stroke={color} strokeWidth={size*.05}/>
           <g transform={`translate(${cx} ${cy}) rotate(${part.rotation})`}>
             {["mcu", "driver", "regulator"].includes(part.type.toLowerCase()) &&
               [-1, 1].map(side => <path key={side}

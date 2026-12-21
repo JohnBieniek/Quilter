@@ -58,6 +58,19 @@ class DemoTests(unittest.TestCase):
         self.layout["traces"][0]["points"][1][0] = 11
         self.assertIn("points[1][0]", self.post().json["error"])
 
+    def test_two_sided_layout_and_pad_owners(self):
+        self.layout["components"].append(dict(self.part, id="R1", side="bottom"))
+        self.layout["routingCompletion"] = None
+        trace = dict(net="A", layer="bottom", points=[[1, 1], [8, 5]], owners=["R1", None])
+        self.layout["traces"] = [trace]
+        self.assertEqual(self.post().json["candidates"][0]["overlaps"], [])
+        for invalid in [["R1"], ["X", None], [None, "R1"], [[], None], None]:
+            trace["owners"] = invalid
+            self.assertEqual(self.post().status_code, 400)
+        trace["owners"] = ["R1", None]
+        self.part["side"] = "unknown"
+        self.assertEqual(self.post().status_code, 400)
+
     def test_guards(self):
         self.assertEqual(self.post(b" " * (1024 * 1024 + 1)).status_code, 413)
         self.headers["Origin"] = "https://untrusted.invalid"

@@ -69,11 +69,15 @@ def identify(item, path, seen):
 
 def check_parts(candidate, path, width, height):
     boxes = {}
+    sides = {}
     seen = set()
     for part, p in items(candidate["components"], path + ".components", 200):
-        fields(part, p, "id type x y width height", "rotation")
+        fields(part, p, "id type x y width height", "rotation side")
         identify(part, p, seen)
         label(part["type"], p + ".type")
+        side = part.get("side", "top")
+        label(side, p + ".side", ("top", "bottom"))
+        sides[part["id"]] = side
         x = number(part["x"], p + ".x")
         y = number(part["y"], p + ".y")
         w = number(part["width"], p + ".width", 0.001)
@@ -89,11 +93,12 @@ def check_parts(candidate, path, width, height):
 
     overlaps = []
     for (a, (x, y, r, b)), (c, (u, v, s, t)) in combinations(boxes.items(), 2):
-        if x < s and u < r and y < t and v < b:
+        if sides[a] == sides[c] and x < s and u < r and y < t and v < b:
             if len(overlaps) >= 200:
                 raise DesignError(f"{path} exceeds 200 overlapping pairs. Check placement.")
             overlaps.append([a, c])
     candidate["overlaps"] = overlaps
+    return boxes
 
 
 def review(source, reject_constant):
@@ -112,22 +117,34 @@ def review(source, reject_constant):
     for candidate, path in items(data["candidates"], "candidates", 12, 1):
         fields(candidate, path, "id routingCompletion viaCount traceLength components traces violations")
         identify(candidate, path, seen)
-        number(candidate["routingCompletion"], path + ".routingCompletion", high=100)
+        if candidate["routingCompletion"] is not None:
+            number(candidate["routingCompletion"], path + ".routingCompletion", high=100)
         number(candidate["viaCount"], path + ".viaCount", high=1000000, integer=True)
         number(candidate["traceLength"], path + ".traceLength", high=1000000)
-        check_parts(candidate, path, width, height)
+        boxes = check_parts(candidate, path, width, height)
         for trace, p in items(candidate["traces"], path + ".traces", 500):
-            fields(trace, p, "net layer points")
+            fields(trace, p, "net layer points", "owners")
             label(trace["net"], p + ".net")
             label(trace["layer"], p + ".layer", ("top", "bottom"))
-            for point, q in items(trace["points"], p + ".points", 1000, 2):
+            owners = trace.get("owners", [])
+            if "owners" in trace and (not isinstance(owners, list) or not isinstance(trace["points"], list)
+                                       or len(owners) != len(trace["points"])):
+                raise DesignError(f"{p}.owners needs one part ID or null per point.")
+            for index, (point, q) in enumerate(items(trace["points"], p + ".points", 1000, 2)):
                 remaining -= 1
                 if remaining < 0:
                     raise DesignError("Design exceeds 20,000 trace points.")
                 if not isinstance(point, list) or len(point) != 2:
                     raise DesignError(f"{q} must be [x, y].")
-                number(point[0], q + "[0]", high=board["width"])
-                number(point[1], q + "[1]", high=board["height"])
+                x = number(point[0], q + "[0]", high=board["width"])
+                y = number(point[1], q + "[1]", high=board["height"])
+                if owners and owners[index] is not None:
+                    owner = owners[index]
+                    if not isinstance(owner, str) or owner not in boxes:
+                        raise DesignError(f"{q} has an unknown component.")
+                    left, top, right, bottom = boxes[owner]
+                    if not (left <= x <= right and top <= y <= bottom):
+                        raise DesignError(f"{q} lies outside its component.")
         for issue, p in items(candidate["violations"], path + ".violations", 100):
             fields(issue, p, "type severity message")
             label(issue["type"], p + ".type")
@@ -137,7 +154,7 @@ def review(source, reject_constant):
             issue["severity"] == "error" for issue in candidate["violations"]
         )
     data["candidates"].sort(key=lambda c: (
-        bool(c["errors"]), -c["routingCompletion"], c["errors"],
+        bool(c["errors"]), -c["routingCompletion"] if c["routingCompletion"] is not None else 1, c["errors"],
         c["viaCount"], c["traceLength"], c["id"]
     ))
     return data

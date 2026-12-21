@@ -2,19 +2,34 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import motor from "./examples/motor.json?raw";
 import sensor from "./examples/sensor.json?raw";
 import power from "./examples/power.json?raw";
+import usb from "./real/usb.json?raw";
+import servo from "./real/servo.json?raw";
+import solar from "./real/solar.json?raw";
+import keyboard from "./real/keyboard.json?raw";
 import { connections, length, moveCorner, optimize, redraw } from "./placement";
 import type { Design, Part } from "./model";
 import { explain } from "./explanations";
 import Viewer from "./Viewer";
 import "./demo.css";
 
-const samples = { "Motor controller": motor, "Air sensor": sensor, "Power module": power };
+const demos = { "Motor controller": motor, "Air sensor": sensor, "Power module": power };
+const boards = { "4-port USB hub": usb, "I²C servo controller": servo, "Solar charge controller": solar, "59% keyboard": keyboard };
+const credits = [
+  [usb, "ltomov", "4-port-usb-hub_4port-usb-hub"],
+  [servo, "cherault", "16x12-bits-I2C_I2C_Servo"],
+  [solar, "hwstar", "6volt-5W-solar-cc_6vleadacidsolar"],
+  [keyboard, "regack", "59pct_keyboard"],
+];
+const archive = "https://github.com/PCBench/PCBench/tree/dec3be75cbdef74787625f9043c7391cd473bb64/PCBs/";
 const limit = 1024 * 1024;
 
-export default function Demo({ active }: { active: boolean }) {
+export default function Demo({ active, real = false }: { active: boolean; real?: boolean }) {
+  const samples: Record<string, string> = real ? boards : demos;
+  const initial = real ? usb : motor;
   const initialized = useRef(false);
   const file = useRef<HTMLInputElement>(null);
-  const [source, setSource] = useState(motor);
+  const [source, setSource] = useState(initial);
+  const credit = credits.find(([text]) => text === source);
   const [result, setResult] = useState<Design>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -63,13 +78,13 @@ export default function Demo({ active }: { active: boolean }) {
   useEffect(() => {
     if (active && !initialized.current) {
       initialized.current = true;
-      void submit(motor);
+      void submit(initial);
     }
-  }, [active]);
+  }, [active, initial]);
 
   return <main className="demo">
     <header>
-      <h1>PCB layout review</h1>
+      <h1>{real ? "Real PCB layouts" : "PCB layout review"}</h1>
       <button disabled={busy} onClick={() => file.current?.click()}>↑ Upload JSON</button>
       <input type="file" hidden ref={file} accept=".json,application/json" onChange={event => {
         const input = event.target.files?.[0];
@@ -85,6 +100,11 @@ export default function Demo({ active }: { active: boolean }) {
         <button key={name} disabled={busy} aria-pressed={source === text}
           onClick={() => submit(text)}>{name}</button>)}
     </div>
+    {credit && <p className="credit">
+      <a href={archive + credit[2]} target="_blank" rel="noreferrer">PCBench source ↗</a> · {credit[1]} ·
+      {" "}Simplified footprints and trace centerlines. Toggle Top or Bottom to isolate a side.
+      Copper pours and electrical checks are omitted.
+    </p>}
     {editing && <section className="editor">
       <textarea aria-label="PCB JSON" spellCheck={false} value={source} disabled={busy}
         onChange={event => {
@@ -157,8 +177,10 @@ function Review({ design: { board, candidates }, sample }: { design: Design; sam
             <span className={candidate.errors ? "bad" : "ok"}>
               {candidate.errors} {candidate.errors === 1 ? "error" : "errors"}
             </span>
-            <div>{candidate !== candidates[i] && "Edited · "}{candidate.routingCompletion}% routed</div>
-            <progress value={candidate.routingCompletion} max={100}/>
+            <div>{candidate !== candidates[i] && "Edited · "}
+              {candidate.routingCompletion === null ? "Routing unverified" : candidate.routingCompletion + "% routed"}
+            </div>
+            {candidate.routingCompletion !== null && <progress value={candidate.routingCompletion} max={100}/>}
             <small>{candidate.viaCount} vias · {candidate.traceLength} mm</small>
           </button>)}
         <details><summary>How layouts rank</summary>
@@ -189,6 +211,7 @@ function Review({ design: { board, candidates }, sample }: { design: Design; sam
           <dl>
             <dt>X / Y</dt><dd>{part.x} / {part.y} mm</dd>
             <dt>Size</dt><dd>{part.width} × {part.height} mm</dd>
+            {part.side && <><dt>Board side</dt><dd>{part.side}</dd></>}
             <dt>Rotation</dt><dd>{part.rotation}°</dd>
           </dl>
         </> : <p>Pick a component on the board or from the list to see its dimensions and position.</p>}

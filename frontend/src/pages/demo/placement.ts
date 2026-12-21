@@ -21,6 +21,7 @@ export function move(board: Board, part: Part, x: number, y: number): Part {
 
 // Positive means separated on at least one axis. Touching edges are legal.
 function gap(a: Part, b: Part) {
+  if ((a.side ?? "top") !== (b.side ?? "top")) return Infinity;
   const first = footprint(a), second = footprint(b);
   return mm(Math.max(a.x - b.x - second.w, b.x - a.x - first.w,
     a.y - b.y - second.h, b.y - a.y - first.h));
@@ -30,7 +31,14 @@ function gap(a: Part, b: Part) {
 // then the closest centre. Unattached bends stay in board coordinates.
 export function connections(layout: Candidate) {
   const boxes = layout.components.map(footprint);
-  function anchor([x, y]: Point): Anchor {
+  const indices = new Map(layout.components.map((p, i) => [p.id, i]));
+  function anchor([x, y]: Point, id?: string | null): Anchor {
+    // Converted boards supply pad contacts. A free bend may cross a footprint.
+    if (id !== undefined) {
+      const owner = id === null ? -1 : indices.get(id) ?? -1;
+      const part = layout.components[owner];
+      return { owner, x: x - (part?.x ?? 0), y: y - (part?.y ?? 0) };
+    }
     let owner = -1, best = Infinity;
     layout.components.forEach((part, i) => {
       const { w, h, cx, cy } = boxes[i];
@@ -45,11 +53,11 @@ export function connections(layout: Candidate) {
   // Reuse original same-net vertices so dragging a corner also moves any
   // branch ending on that vertex. Later crossings never create new links.
   const vertices = new Map<string, Anchor>();
-  const paths = layout.traces.map(trace => trace.points.map(point => {
+  const paths = layout.traces.map(trace => trace.points.map((point, index) => {
     const key = JSON.stringify([trace.net, trace.layer, ...point]);
     const existing = vertices.get(key);
     if (existing) return existing;
-    const vertex = anchor(point);
+    const vertex = anchor(point, trace.owners?.[index]);
     vertices.set(key, vertex);
     return vertex;
   }));
@@ -160,6 +168,8 @@ export function optimize(board: Board, layout: Candidate, anchors: Anchor[][]) {
   for (let step = Math.max(board.width, board.height) / 8; step >= spacing / 8; step /= 2) {
     for (const i of order) {
       const start = parts[i];
+      // Preserve mechanical positions on imported boards.
+      if (start.side && (/^(H|J|P)\d+$/.test(start.id) || start.type === "MX1A switch")) continue;
       let best = start, fewest = Infinity, cost = Infinity;
       function consider(part: Part) {
         parts[i] = part;
