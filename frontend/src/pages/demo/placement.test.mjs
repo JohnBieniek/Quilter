@@ -54,3 +54,32 @@ test("moving across another part preserves ownership and updates conflicts", () 
   assert.deepEqual(result.traces[2].points, [[42,28],[39,28]]);
   assert.deepEqual(redraw(layout, anchors, layout.components), layout);
 });
+
+for (const name of ["power", "sensor"]) {
+  test(`${name} GND branch stays on its original segment through drag and optimization`, () => {
+    const { board, candidates: [layout] } = sample(name);
+    const anchors = connections(layout);
+    const [trunk, branch] = layout.traces.filter(t => t.net === "GND");
+    const fraction = (branch.points[1][0] - trunk.points[1][0]) /
+      (trunk.points[2][0] - trunk.points[1][0]);
+    const dragged = layout.components.map(p => p.id === "C2" ? move(board, p, 24, 2) : p);
+    for (const parts of [dragged, optimize(board, layout, anchors)]) {
+      const result = redraw(layout, anchors, parts);
+      const [main, spur] = result.traces.filter(t => t.net === "GND");
+      const [, [x, y], [u, v]] = main.points;
+      const [, [px, py]] = spur.points;
+      assert.ok(Math.abs(px - (x + fraction * (u - x))) < 1e-9);
+      assert.ok(Math.abs(py - (y + fraction * (v - y))) < 1e-9);
+    }
+  });
+}
+
+test("a different net, layer or near miss does not create a junction", () => {
+  const { board, candidates: [layout] } = sample("power");
+  const branch = layout.traces.at(-1);
+  layout.traces.push({ ...branch, net: "VIN" }, { ...branch, layer: "top" },
+    { ...branch, points: [[30,24], [30,29.001]] });
+  const parts = layout.components.map(p => p.id === "C2" ? move(board, p, 24, 2) : p);
+  const result = redraw(layout, connections(layout), parts);
+  assert.deepEqual(result.traces.slice(-3), layout.traces.slice(-3));
+});

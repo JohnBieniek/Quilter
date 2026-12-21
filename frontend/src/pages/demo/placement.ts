@@ -1,7 +1,7 @@
 import type { Board, Candidate, Part } from "./model";
 
 type Point = [number, number];
-type Anchor = { owner: number; x: number; y: number };
+type Anchor = { owner: number; x: number; y: number; tap?: { segment: Segment; fraction: number } };
 type Segment = [Anchor, Anchor];
 
 const mm = (value: number) => Math.round(value * 1000) / 1000;
@@ -42,10 +42,46 @@ export function connections(layout: Candidate) {
     const part = layout.components[owner];
     return { owner, x: x - (part?.x ?? 0), y: y - (part?.y ?? 0) };
   }
-  return layout.traces.map(trace => trace.points.map(anchor));
+  const paths = layout.traces.map(trace => trace.points.map(anchor));
+  // A free endpoint may land inside another segment, with no vertex there.
+  // Only infer direct taps on moving segments. Keep their supports independent
+  // so ambiguous chains or cycles cannot introduce recursive dependencies.
+  const supports = new Set<Anchor>();
+  layout.traces.forEach((trace, i) => {
+    for (const end of [paths[i][0], paths[i][paths[i].length - 1]]) {
+      if (end.owner >= 0 || supports.has(end)) continue;
+      const x = Math.round(end.x * 1000), y = Math.round(end.y * 1000);
+      layout.traces.some((other, j) => {
+        if (i === j || trace.layer !== other.layer || trace.net !== other.net) return false;
+        for (let k = 1; k < other.points.length; k++) {
+          const a = paths[j][k-1], b = paths[j][k];
+          if (a.tap || b.tap || (a.owner < 0 && b.owner < 0)) continue;
+          // Integer micrometres distinguish exact contact from a near miss.
+          const ax = Math.round(other.points[k-1][0] * 1000);
+          const ay = Math.round(other.points[k-1][1] * 1000);
+          const dx = Math.round(other.points[k][0] * 1000) - ax;
+          const dy = Math.round(other.points[k][1] * 1000) - ay;
+          if ((x - ax) * dy !== (y - ay) * dx) continue;
+          const fraction = dx ? (x - ax) / dx : (y - ay) / dy;
+          if (!(fraction > 0 && fraction < 1)) continue;
+          end.tap = { segment: [a, b], fraction };
+          supports.add(a);
+          supports.add(b);
+          return true;
+        }
+        return false;
+      });
+    }
+  });
+  return paths;
 }
 
 function position(a: Anchor, parts: Part[]): Point {
+  if (a.tap) {
+    const { segment: [start, end], fraction } = a.tap;
+    const [x, y] = position(start, parts), [u, v] = position(end, parts);
+    return [x + fraction * (u - x), y + fraction * (v - y)];
+  }
   const part = parts[a.owner];
   return [mm(a.x + (part?.x ?? 0)), mm(a.y + (part?.y ?? 0))];
 }
@@ -84,9 +120,13 @@ export function optimize(board: Board, layout: Candidate, anchors: Anchor[][]) {
   for (const path of anchors) {
     for (let i = 1; i < path.length; i++) {
       const a = path[i-1], b = path[i];
-      if (a.owner === b.owner) continue;
-      incident[a.owner]?.push([a, b]);
-      incident[b.owner]?.push([a, b]);
+      if (!a.tap && !b.tap && a.owner === b.owner) continue;
+      // Moving a trunk also changes the cost of every branch attached to it.
+      const owners = new Set<number>();
+      for (const end of [a, b]) {
+        for (const support of end.tap?.segment ?? [end]) owners.add(support.owner);
+      }
+      for (const owner of owners) incident[owner]?.push([a, b]);
     }
   }
   const spacing = Math.min(1, Math.min(board.width, board.height) / 40);

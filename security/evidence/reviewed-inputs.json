@@ -142,8 +142,8 @@
     "frontend/src/pages/demo/examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
     "frontend/src/pages/demo/examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
     "frontend/src/pages/demo/examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
-    "frontend/src/pages/demo/placement.ts": "5030fb6f4e3d787f88c86249845bfcee80b0e0257c307d2964332bf3158481c3",
-    "frontend/src/pages/demo/placement.test.mjs": "9a5b098fde7c793d0d02478d2b749ef7a8fe010d370badf2a679a63f1efc8b74"
+    "frontend/src/pages/demo/placement.ts": "2e07319746fb320fe35457bbfbbbea8a3e9364b3f419190b61df79301fe1f8ce",
+    "frontend/src/pages/demo/placement.test.mjs": "5107f3f14a59af08322a8930afbe89cee4d18e352bcf43a962dff949df9b5d97"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }
