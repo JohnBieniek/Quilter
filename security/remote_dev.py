@@ -10,6 +10,7 @@ The source mounts support automatic reload: stop before making unreviewed edits.
 import argparse
 import copy
 import hashlib
+import http.client
 import ipaddress
 import json
 import os
@@ -268,9 +269,23 @@ def forward_preview(docker, config_directory, env, image_id):
          trusted_binary("socat1"), f"TCP4:{address}:5173", *cli, "wait", container["Id"]],
         cwd=ROOT, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(0.5)
-    require(process.poll() is None, "Preview tunnel failed. Check loopback port 5173")
-    print("Open private preview at " + PREVIEW_URL)
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        time.sleep(0.25)
+        require(process.poll() is None, "Preview tunnel failed. Check loopback port 5173")
+        connection = http.client.HTTPConnection("127.0.0.1", 5173, timeout=2)
+        try:
+            connection.request("GET", "/", headers={"Host": PREVIEW_URL.removeprefix("https://")})
+            response = connection.getresponse()
+            if response.status == 200 and b"/src/main.tsx" in response.read(65536):
+                print("Open private preview at " + PREVIEW_URL)
+                return
+        except (OSError, http.client.HTTPException):
+            # The tunnel can accept connections before Vite begins listening.
+            pass
+        finally:
+            connection.close()
+    raise RuntimeError("Frontend did not serve the preview page within 30 seconds")
 
 
 def start_services(command, env, services, verify_before_cleanup, after_start):
