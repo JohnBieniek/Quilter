@@ -113,7 +113,10 @@ function position(a: Anchor, parts: Part[]): Point {
   if (a.tap) {
     const { segment: [start, end], fraction } = a.tap;
     const [x, y] = position(start, parts), [u, v] = position(end, parts);
-    return [x + fraction * (u - x), y + fraction * (v - y)];
+    const px = x + fraction * (u - x), py = y + fraction * (v - y);
+    // Preserve exact source coordinates on reset despite interpolation noise.
+    if (Math.abs(px - a.x) < 1e-10 && Math.abs(py - a.y) < 1e-10) return [a.x, a.y];
+    return [px, py];
   }
   const part = parts[a.owner];
   return [mm(a.x + (part?.x ?? 0)), mm(a.y + (part?.y ?? 0))];

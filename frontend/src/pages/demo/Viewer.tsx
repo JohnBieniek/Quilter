@@ -21,6 +21,7 @@ export default function Viewer({ board, layout, selected, select, change, anchor
   const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true, corners: true });
   const [cursor, setCursor] = useState("");
   const unit = Math.min(width, height) / 60;
+  const handleSize = layout.traces.length > 50 ? unit * .45 : unit;
   const visible = layout.components.filter(p => !p.side || layers[p.side]);
   const parts = selected && visible.includes(selected)
     ? [...visible.filter(p => p !== selected), selected] : visible;
@@ -38,7 +39,7 @@ export default function Viewer({ board, layout, selected, select, change, anchor
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
     // Use screen pixels so even a small board has comfortable targets.
     const radius = Math.max(event.pointerType === "touch" ? 18 : 12,
-      unit * 1.2 * matrix.a / Math.sqrt(zoom));
+      handleSize * 1.2 * matrix.a / Math.sqrt(zoom));
     let closest = radius * radius;
     let corner: Corner | undefined;
     layout.traces.forEach((path, trace) => {
@@ -178,9 +179,9 @@ export default function Viewer({ board, layout, selected, select, change, anchor
         trace.points.map(([x, y], j) => editable(anchors[i], j) &&
           <circle key={i + "-" + j} data-corner={j}
             className={hover?.trace === i && hover.index === j ? "near" : undefined} cx={x} cy={y}
-            r={unit / Math.sqrt(zoom)} fill="#091520"
+            r={handleSize / Math.sqrt(zoom)} fill="#091520"
             stroke={trace.layer === "top" ? "#ffbf62" : "#69caff"}
-            strokeWidth={unit * .36 / Math.sqrt(zoom)}>
+            strokeWidth={handleSize * .36 / Math.sqrt(zoom)}>
             <title>Drag {trace.net} bend · {trace.layer}</title>
           </circle>))}
     </svg>
