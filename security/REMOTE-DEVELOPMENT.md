@@ -10,7 +10,7 @@ The user requested a place to code, run Quilter and use Codex safely outside the
 
 ## Codex in the renamed workspace
 
-The existing Codespace is associated with the private `JohnBieniek/Quilter` repository. Use the browser editor link above to open `/workspaces/Quilter` explicitly. The Codespace hostname is its permanent identity; restarting does not change the selected editor folder. The old `/workspaces/safety-work` path remains a compatibility symlink, not a second checkout. The reviewed launcher requires the canonical Quilter directory and repository origin.
+The existing Codespace is associated with the private `JohnBieniek/Quilter` repository. Use the browser editor link above to open `/workspaces/Quilter` explicitly. The Codespace hostname is its permanent identity; restarting does not change the selected editor folder. The original Codespace startup path `/workspaces/safety-work` must remain a real directory, not a symlink. It is an empty startup placeholder; the only checkout is `/workspaces/Quilter`. Do not replace the startup directory with a compatibility symlink: GitHub rejects it during startup and enters recovery mode. The reviewed launcher requires the canonical Quilter directory and repository origin.
 
 During the December 20 recovery, the official OpenAI extension was present but the terminal `codex` command and cached login were missing. The command was restored using the extension's installed Linux binary. The user completed a fresh ChatGPT device login, `codex login status` confirmed it, and a read-only Codex request in `/workspaces/Quilter` returned `Quilter Codex connection verified.` without invoking tools. No local authentication cache was copied.
 
@@ -25,6 +25,12 @@ codex
 If signed out, run `codex login --device-auth` in that remote terminal and complete the displayed OpenAI sign-in in your browser. The CLI and extension share cached credentials. See the [official authentication instructions](https://learn.chatgpt.com/docs/auth#login-on-headless-devices). If the sidebar still shows the previous login state, use **Developer: Reload Window**, then reopen Codex.
 
 Keep the existing Codespace for normal work. A container rebuild can remove tooling and login state outside `/workspaces`; a stop/start preserves those files. See [GitHub's rebuild and persistence documentation](https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace). No application containers were running during this editor recovery; it did not rebuild or retest the application. Use the reviewed launch workflow below when application execution is needed.
+
+## December 21 startup repair
+
+A cold start rejected the old `safety-work` symlink and entered the Alpine recovery environment. GitHub preserved that symlink as `/workspaces/safety-work_recovery` and created a real, empty `/workspaces/safety-work` directory. A normal Codespaces rebuild restored the default Ubuntu editor environment while preserving the canonical Quilter checkout. No custom devcontainer configuration or application startup hooks were added.
+
+The official Codex extension and its terminal command were restored remotely. A subsequent complete stop/start returned to the normal `codespace` user without the recovery-mode flag, retained the Codex installation, preserved the clean checkout, and passed `security/remote_dev.py check`. The rebuilt editor lost its previous Codex login, so fresh account sign-in is required. This recovery did not build or start Quilter, and its application runtime remains unvalidated for this rebuilt environment. Application containers were absent before the restart check.
 
 ## Launch and stop
 

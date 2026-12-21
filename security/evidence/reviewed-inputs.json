@@ -125,7 +125,7 @@
     "security/tools/verify_musl_removal.py": "406ff0427cb68977292ccaa452901f2874849b1dbc3af168dc4b37fd8148b11f",
     "security/tools/verify_python_backport.py": "8958a3c48ab73067f07477a19810c55d1e3ba9c6cffab1fe95fc9ed79e4193d8",
     "security/remote_dev.py": "aabb9945f5c5e294e838d2ded54443177f509c2d9cc5b33cfc44afb445d4e1d6",
-    "security/REMOTE-DEVELOPMENT.md": "ba4b4457a4c409881ef4c573899724a5ae33bd0799ba0a566aeaca796236757c",
+    "security/REMOTE-DEVELOPMENT.md": "ebadd52fff52273e4857e9e6dbfb3f5d6c6d0a82b87136ca49c78e52db4843be",
     "security/tools/verify_remote_runtime.py": "ea41ad8f97ff019303f542781d9118d8f85188220c5ee11a57d984e497f9eaca",
     "security/evidence/remote-runtime-verification.json": "f9a0751694aa314286cd551959506878bc606bf739b5a099d043fd5348cdb881"
   },
