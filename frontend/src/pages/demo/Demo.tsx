@@ -4,6 +4,7 @@ import sensor from "./examples/sensor.json?raw";
 import power from "./examples/power.json?raw";
 import { connections, length, moveCorner, optimize, redraw } from "./placement";
 import type { Design, Part } from "./model";
+import { explain } from "./explanations";
 import Viewer from "./Viewer";
 import "./demo.css";
 
@@ -105,11 +106,11 @@ export default function Demo({ active }: { active: boolean }) {
     </section>}
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">Checking design…</p>}
-    {result && <Review design={result}/>}
+    {result && <Review design={result} sample={Object.values(samples).includes(source)}/>}
   </main>;
 }
 
-function Review({ design: { board, candidates } }: { design: Design }) {
+function Review({ design: { board, candidates }, sample }: { design: Design; sample: boolean }) {
   const [index, setIndex] = useState(0);
   const [id, select] = useState("");
   const [layouts, setLayouts] = useState(candidates);
@@ -179,7 +180,7 @@ function Review({ design: { board, candidates } }: { design: Design }) {
       <section className="panel inspector">
         <h3>Inspector</h3>
         <select aria-label="Select component" value={id} onChange={e => select(e.target.value)}>
-          <option value="">Select a part</option>
+          <option value="">Board overview</option>
           {layout.components.map(p => <option key={p.id} value={p.id}>{p.id} · {p.type}</option>)}
         </select>
         {part ? <>
@@ -201,6 +202,8 @@ function Review({ design: { board, candidates } }: { design: Design }) {
           <b className={issue.severity === "error" ? "bad" : "warning"}>{issue.severity} · {issue.type}</b>
           <br/>{issue.message}
         </p>)}
+        <h3>{part ? `What ${part.id} does` : "How this board works"}</h3>
+        <p aria-live="polite">{explain(board, layout, sample, part)}</p>
       </section>
     </div>
   </>;

@@ -79,7 +79,7 @@
 .demo select { width: 100%; margin-bottom: 12px; }
 .demo dl { display: grid; grid-template-columns: auto 1fr; gap: 6px; font-size: 13px; }
 .demo dd { text-align: right; margin: 0; }
-.demo .inspector h3:last-of-type { padding-top: 20px; border-top: 1px solid #dae3e9; margin-top: 22px; }
+.demo .inspector h3:not(:first-of-type) { padding-top: 20px; border-top: 1px solid #dae3e9; margin-top: 22px; }
 .demo .editor { margin-bottom: 20px; overflow: hidden; }
 .demo textarea {
   display: block; padding: 16px; background: #112233; color: #c3f3e4;
