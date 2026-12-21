@@ -69,7 +69,9 @@
   display: block; width: 100%; height: clamp(320px, 46vh, 600px); touch-action: none;
   user-select: none; background: #091520; cursor: grab;
 }
-.demo svg [role=button] { cursor: pointer; }
+.demo .optimize { margin-left: auto; }
+.demo .board { min-width: 0; }
+.demo svg [role=button] { cursor: move; }
 .demo svg [role=button]:is(:hover,:focus) rect { stroke: white; fill: #30485c; }
 .demo polyline:hover { stroke: white; }
 .demo select { width: 100%; margin-bottom: 12px; }

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import motor from "./examples/motor.json?raw";
 import sensor from "./examples/sensor.json?raw";
 import power from "./examples/power.json?raw";
-import type { Design } from "./model";
+import { connections, length, optimize, redraw } from "./placement";
+import type { Design, Part } from "./model";
 import Viewer from "./Viewer";
 import "./demo.css";
 
@@ -111,7 +112,21 @@ export default function Demo({ active }: { active: boolean }) {
 function Review({ design: { board, candidates } }: { design: Design }) {
   const [index, setIndex] = useState(0);
   const [id, select] = useState("");
-  const layout = candidates[index];
+  const [layouts, setLayouts] = useState(candidates);
+  const [status, setStatus] = useState("");
+  const original = candidates[index];
+  const layout = layouts[index];
+  const anchors = useMemo(() => connections(original), [original]);
+  const drawn = useMemo(() => length(layout), [layout]);
+
+  function update(parts: Part[], optimized = false) {
+    const changed = parts.some((p, i) => p.x !== original.components[i].x || p.y !== original.components[i].y);
+    const next = changed ? redraw(original, anchors, parts) : original;
+    setLayouts(layouts.map((item, i) => i === index ? next : item));
+    const moved = parts.filter((p, i) => p.x !== layout.components[i].x || p.y !== layout.components[i].y);
+    setStatus(optimized ? moved.length ? `Moved ${moved.length} of ${parts.length} parts` : "No improvement found" : "");
+  }
+
   const part = layout.components.find(p => p.id === id);
   const count = layout.violations.length + layout.overlaps.length;
 
@@ -121,27 +136,38 @@ function Review({ design: { board, candidates } }: { design: Design }) {
       <small>{board.width} × {board.height} mm</small>
       <small>{layout.components.length} parts</small>
       <small>{layout.traces.length} traces</small>
+      <button className="primary optimize" disabled={!layout.components.length}
+        onClick={() => update(optimize(board, layout, anchors), true)}>Optimize placement</button>
+      <button disabled={layout === original} onClick={() => update(original.components)}>Reset layout</button>
     </header>
     <div className="workspace">
       <section className="panel">
         <h3>Candidates · {candidates.length}</h3>
-        {candidates.map((candidate, i) =>
+        {layouts.map((candidate, i) =>
           <button className="candidate" key={candidate.id} aria-pressed={index === i}
-            onClick={() => { setIndex(i); select(""); }}>
+            onClick={() => { setIndex(i); select(""); setStatus(""); }}>
             <b>Layout {candidate.id}</b>
             <span className={candidate.errors ? "bad" : "ok"}>
               {candidate.errors} {candidate.errors === 1 ? "error" : "errors"}
             </span>
-            <div>{candidate.routingCompletion}% routed</div>
+            <div>{candidate !== candidates[i] && "Edited · "}{candidate.routingCompletion}% routed</div>
             <progress value={candidate.routingCompletion} max={100}/>
             <small>{candidate.viaCount} vias · {candidate.traceLength} mm</small>
           </button>)}
         <details><summary>How layouts rank</summary>
           Error-free first, then higher routing, fewer errors, fewer vias, shorter traces and ID.
-          Routing, vias and length are supplied metrics.
+          Ranking, routing, vias and length reflect the original input. Errors update live.
         </details>
       </section>
-      <Viewer key={layout.id} board={board} layout={layout} selected={part} select={select}/>
+      <div className="board">
+        <Viewer key={layout.id} board={board} layout={layout} selected={part} select={select} change={update}/>
+        <div className="tools">
+          <b>Drawn paths · {drawn} mm</b>
+          <span role="status">{status}</span>
+        </div>
+        <small>Drag parts to adjust inferred connections. Optimize favors fewer overlaps, then shorter paths.
+          Edits apply to this preview and SVG. The JSON stays unchanged.</small>
+      </div>
       <section className="panel inspector">
         <h3>Inspector</h3>
         <select aria-label="Select component" value={id} onChange={e => select(e.target.value)}>
@@ -159,9 +185,10 @@ function Review({ design: { board, candidates } }: { design: Design }) {
         </> : <p>Pick a component on the board or from the list to see its dimensions and position.</p>}
         <h3>Design checks · {count}</h3>
         {!count && <p className="ok">✓ No overlaps or reported issues</p>}
-        {layout.overlaps.map(([a, b], i) => <p key={i} className="bad">
+        {layout.overlaps.slice(0, 200).map(([a, b], i) => <p key={i} className="bad">
           <button onClick={() => select(a)}>{a}</button> overlaps <button onClick={() => select(b)}>{b}</button>
         </p>)}
+        {layout.overlaps.length > 200 && <p>Showing the first 200 overlaps.</p>}
         {layout.violations.map((issue, i) => <p key={i}>
           <b className={issue.severity === "error" ? "bad" : "warning"}>{issue.severity} · {issue.type}</b>
           <br/>{issue.message}

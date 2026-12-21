@@ -134,14 +134,16 @@
     "examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
     "examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
     "examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
-    "frontend/src/pages/demo/Viewer.tsx": "6eb376ea07112450d270eda24b98ff874d93a085ef2f01678ba51cca0abf55bd",
-    "frontend/src/pages/demo/Demo.tsx": "51e30230c5d8765135933da34c4326c00c78ae60882c2cfb63b460cb69ae0047",
-    "frontend/src/pages/demo/demo.css": "0a2e84c3eb037d4a40e104c1180500379e064f3e7fa43d1ac61456ddea6f6007",
+    "frontend/src/pages/demo/Viewer.tsx": "e7afaa73d63cf38fc8c708ee8e3dd7abfffba04d47c1e7aec6c4f8555fe0da33",
+    "frontend/src/pages/demo/Demo.tsx": "6fc0e1aeda71b4ebcf85752d81c7f4ef96f609a081280ac03843c48812dd764a",
+    "frontend/src/pages/demo/demo.css": "f602c1e7c2e8321be8336c7f2b36477d7e6cb2645fed94256649e64a68d61c06",
     "frontend/src/pages/demo/model.ts": "7f31549f2d314bf2a58b93bf85dbb5ec346b6be2fc594b1471e03a4be7ea2ffd",
     "frontend/src/pages/demo/samples.d.ts": "e5ab09dee12f47f9f93f85134d9d64ce832f60fdfe4135f36644bdcade058c6a",
     "frontend/src/pages/demo/examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
     "frontend/src/pages/demo/examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
-    "frontend/src/pages/demo/examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d"
+    "frontend/src/pages/demo/examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
+    "frontend/src/pages/demo/placement.ts": "5030fb6f4e3d787f88c86249845bfcee80b0e0257c307d2964332bf3158481c3",
+    "frontend/src/pages/demo/placement.test.mjs": "9a5b098fde7c793d0d02478d2b749ef7a8fe010d370badf2a679a63f1efc8b74"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }

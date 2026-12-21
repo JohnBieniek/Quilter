@@ -1,21 +1,16 @@
 import { useRef, useState } from "react";
 import type { Board, Candidate, Part } from "./model";
+import { footprint, move } from "./placement";
 
 type Props = {
+  change: (parts: Part[]) => void;
   board: Board; layout: Candidate; selected?: Part; select: (id: string) => void;
 };
 
-function footprint(part: Part) {
-  const rotated = part.rotation % 180 !== 0;
-  const w = rotated ? part.height : part.width;
-  const h = rotated ? part.width : part.height;
-  return { w, h, cx: part.x + w / 2, cy: part.y + h / 2 };
-}
-
-export default function Viewer({ board, layout, selected, select }: Props) {
+export default function Viewer({ board, layout, selected, select, change }: Props) {
   const { width, height } = board;
   const svg = useRef<SVGSVGElement>(null);
-  const drag = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ pointer: number; x: number; y: number; part?: Part } | null>(null);
   const [zoom, setZoom] = useState(1);
   const [center, setCenter] = useState({ x: width / 2, y: height / 2 });
   const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true });
@@ -62,11 +57,16 @@ export default function Viewer({ board, layout, selected, select }: Props) {
     </div>
     <svg ref={svg} viewBox={view} aria-label={board.name + " layout " + layout.id}
       onPointerDown={event => {
-        if (event.button || (event.target as Element).closest("[role=button]")) return;
+        if (event.button || drag.current) return;
+        const target = (event.target as Element).closest("[data-part]");
+        const part = layout.components.find(p => p.id === target?.getAttribute("data-part"));
+        if (part) select(part.id);
         event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = { x: event.clientX, y: event.clientY };
+        drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, part };
       }}
-      onLostPointerCapture={() => { drag.current = null; }}
+      onLostPointerCapture={event => {
+        if (drag.current?.pointer === event.pointerId) drag.current = null;
+      }}
       onPointerLeave={() => setCursor("")}
       onPointerMove={event => {
         const matrix = event.currentTarget.getScreenCTM();
@@ -75,12 +75,18 @@ export default function Viewer({ board, layout, selected, select }: Props) {
         const point = new DOMPoint(x, y).matrixTransform(matrix.inverse());
         setCursor(point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height
           ? `${point.x.toFixed(2)}, ${point.y.toFixed(2)} mm` : "");
-        if (drag.current && zoom > 1) {
-          const dx = (drag.current.x - x) / matrix.a;
-          const dy = (drag.current.y - y) / matrix.d;
+        const start = drag.current;
+        if (!start || start.pointer !== event.pointerId) return;
+        const dx = (start.x - x) / matrix.a;
+        const dy = (start.y - y) / matrix.d;
+        if (start.part) {
+          const part = start.part;
+          const next = move(board, part, part.x - dx, part.y - dy);
+          change(layout.components.map(p => p.id === part.id ? next : p));
+        } else if (zoom > 1) {
           setCenter(c => ({ x: Math.max(0, Math.min(width, c.x + dx)),
             y: Math.max(0, Math.min(height, c.y + dy)) }));
-          drag.current = { x, y };
+          drag.current = { ...start, x, y };
         }
       }}>
       <defs>
@@ -105,7 +111,7 @@ export default function Viewer({ board, layout, selected, select }: Props) {
         const { w, h, cx, cy } = footprint(part);
         const size = Math.min(w, h);
         const color = selected === part ? "#fcff81" : conflicts.has(part.id) ? "#ff7979" : "#c4ded2";
-        return <g key={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type}
+        return <g key={part.id} data-part={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type}
           aria-pressed={selected === part} onClick={() => select(part.id)}
           onKeyDown={e => {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(part.id); }
@@ -131,7 +137,7 @@ export default function Viewer({ board, layout, selected, select }: Props) {
       <span>{zoom}×</span>
       <button aria-label="Zoom in" disabled={zoom === 8} onClick={() => scale(zoom * 2)}>+</button>
       <button onClick={() => scale(1)}>Fit</button>
-      <small>{cursor || (zoom > 1 ? "Drag to pan" : "Select a part to inspect")}</small>
+      <small>{cursor || (zoom > 1 ? "Drag to pan" : "Drag a part to move it")}</small>
     </div>
   </section>;
 }
