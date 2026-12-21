@@ -143,7 +143,7 @@
     "frontend/src/pages/demo/Demo.tsx": "7abc19d377b69300ebf17956d978e82b1c93ed0b4e0a96921f627b9477852e02",
     "frontend/src/pages/demo/demo.css": "bc15e35835a1134c02a2d9457664b9552db5c958ea4bc71a8eaae7a0fb2a07fb",
     "frontend/src/pages/demo/model.ts": "91b74a3009405f784839db3a3f72d69d519d0279766ff7fe163601e3cddfca57",
-    "frontend/src/pages/demo/samples.d.ts": "e5ab09dee12f47f9f93f85134d9d64ce832f60fdfe4135f36644bdcade058c6a",
+    "frontend/src/pages/demo/samples.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
     "frontend/src/pages/demo/examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
     "frontend/src/pages/demo/examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
     "frontend/src/pages/demo/examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
