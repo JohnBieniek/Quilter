@@ -1,7 +1,7 @@
 """Run the reviewed development stack only inside its authenticated Codespace.
 
 This is an accidental-local-execution guard, not host attestation. Connect to the
-named Codespace through authenticated GitHub SSH before invoking it. Build/start
+named Codespace through authenticated GitHub SSH before invoking it. Build/start/debug
 require an explicitly reviewed commit; neither changes the local preflight's
 execution policy. Start builds first, then starts only those local images.
 The source mounts support automatic reload: stop before making unreviewed edits.
@@ -124,8 +124,8 @@ def verify_location(args, git_binary, env):
     if args.commit:
         require(re.fullmatch(r"[a-f\d]{40}", args.commit) is not None and
                 head == args.commit, "HEAD differs from the explicitly reviewed commit")
-    require(args.action not in {"build", "start"} or bool(args.commit),
-            "Build/start require --commit with the full, source-reviewed commit")
+    require(args.action not in {"build", "start", "debug"} or bool(args.commit),
+            "Build/start/debug require --commit with the full, source-reviewed commit")
     return head
 
 
@@ -323,19 +323,43 @@ def start_services(command, env, services, verify_before_cleanup, after_start):
         raise
 
 
+def debug_command(location):
+    # Only pass a reviewed source path and decimal line to the pdb command parser.
+    args = ["/opt/venv/bin/python", "-m", "pdb"]
+    discovery = ["discover", "-s", "tests", "-v"]
+    if location:
+        filename, line = location
+        require(re.fullmatch(r"backend/(tests/test_\w+|server/\w+)\.py", filename)
+                and re.fullmatch(r"[1-9][0-9]{0,6}", line),
+                "Choose a line in backend/tests/test_*.py or backend/server/*.py")
+        path = ROOT / filename
+        require(path.resolve() == path and path.is_file() and
+                int(line) <= len(path.read_bytes().splitlines()), "Invalid breakpoint location")
+        args += ["-c", f"break /app/{path.relative_to(ROOT / 'backend')}:{line}",
+                 "-c", "continue"]
+        if path.parent.name == "tests":
+            discovery += ["-p", path.name]
+    return args + ["-m", "unittest", *discovery]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "build", "start", "stop"),
+    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug"),
                         nargs="?", default="check")
     parser.add_argument("--codespace", required=True,
                         help="Codespace selected through authenticated GitHub SSH")
     parser.add_argument("--commit", help="Full commit already reviewed for remote execution")
     parser.add_argument("--service", choices=("backend", "frontend"),
                         help="Build or start just this service")
+    parser.add_argument("--break-at", nargs=2, metavar=("FILE", "LINE"))
     args = parser.parse_args()
+    if args.break_at and args.action != "debug":
+        parser.error("--break-at requires debug")
     if args.service and args.action not in {"build", "start"}:
         parser.error("--service requires build or start")
     services = [args.service] if args.service else ["backend", "frontend"]
+    if args.action == "debug":
+        services = ["backend"]
     # Check the local-execution guard before invoking any external program.
     require(sys.platform == "linux" and os.environ.get("CODESPACES") == "true",
             "Remote-only launcher: no commands were executed outside Codespaces")
@@ -362,7 +386,9 @@ def main():
             require_clean(git_binary, env)
             require(git(git_binary, env, "rev-parse", "HEAD") == head,
                     "The reviewed commit changed during inspection")
-            if args.action in {"build", "start"}:
+            if args.action == "debug":
+                debugger = debug_command(args.break_at)
+            if args.action in {"build", "start", "debug"}:
                 run(command + ["build", *services], approved_env,
                     timeout=3600, capture=False)
                 verify_controls(git_binary, env)
@@ -370,6 +396,13 @@ def main():
                 require(git(git_binary, env, "rev-parse", "HEAD") == head,
                         "The reviewed commit changed during the build")
                 image_ids = built_image_ids(docker, empty_home, approved_env, services)
+                if args.action == "debug":
+                    static_check(env)
+                    # Inherit the terminal for pdb. Compose run publishes no service ports.
+                    return subprocess.run(
+                        command + ["run", "--rm", "--no-deps", "--pull", "never",
+                                   "backend", *debugger],
+                        cwd=ROOT, env=approved_env, check=False).returncode
                 if args.action == "start":
                     # Recheck after the build: mounted source must still be the
                     # reviewed commit, and advisory evidence must still be fresh.

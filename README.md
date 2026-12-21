@@ -27,6 +27,14 @@ Stop both services from the Codespace repository root before editing application
 python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 ```
 
+## Debug backend tests
+
+In the private Codespace, put the cursor on an executable line inside a test, then choose **Terminal → Run Task → Quilter: Debug backend tests at cursor**. Try the assertion in `test_ranking` and type `p result` at the `(Pdb)` prompt. The task runs the selected test file. Choosing a line in `backend/server/*.py` runs both test files.
+
+The task uses Python’s terminal debugger. VS Code gutter breakpoints do not apply. Use `n` to step over, `s` to step into, `l` to list source, `c` to continue and `q` to quit. After the summary, pdb returns to the start. Quit before editing code.
+
+From the same checkout, run `./boot debug backend/tests/test_upload.py 31` for a cursor-free example or `./boot debug` to pause before discovery. The same clean checkout, reviewed commit and gate requirements apply. Each session builds the backend and runs a disposable container without publishing ports or starting either server.
+
 ## Safety overview
 
 This is a separate safety-hardening checkout of the upstream scaffold. **Do not build or run the application on the user's PC.** The user has authorized development and execution inside the private GitHub Codespace instead. The reviewed recipes replace glibc-based images with musl-based Alpine images, pin authenticated OS patches, remove affected inherited installers, and preserve the original application dependency versions.

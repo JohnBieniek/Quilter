@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Quilter: Debug backend tests at cursor",
+      "type": "process",
+      "command": "${workspaceFolder}/boot",
+      "args": ["debug", "${relativeFile}", "${lineNumber}"],
+      "group": "test",
+      "presentation": { "focus": true, "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
