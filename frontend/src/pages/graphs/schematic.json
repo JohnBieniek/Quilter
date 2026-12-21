@@ -1,0 +1,30 @@
+{
+  "board": {"name":"Connector schematic","width":1360,"height":480,"units":"mm"},
+  "candidates": [{
+    "id":"A",
+    "routingCompletion":null,
+    "viaCount":0,
+    "traceLength":3010,
+    "components":[
+      {"id":"MY_CONNECTOR","type":"Connector","x":320,"y":40,"width":410,"height":76},
+      {"id":"MY_IC","type":"IC","x":130,"y":230,"width":180,"height":120},
+      {"id":"MY_COMP_01","type":"Component","x":530,"y":230,"width":220,"height":120},
+      {"id":"MY_COMP_02","type":"Component","x":1000,"y":204,"width":220,"height":246}
+    ],
+    "traces":[
+      {"net":"PWR","layer":"top","points":[[42,290],[130,290]],"owners":[null,"MY_IC"]},
+      {"net":"PWR","layer":"top","points":[[310,330],[490,330],[490,290],[530,290]],"owners":["MY_IC",null,null,"MY_COMP_01"]},
+      {"net":"PWR","layer":"top","points":[[750,290],[1000,290]],"owners":["MY_COMP_01","MY_COMP_02"]},
+      {"net":"IO-","layer":"top","points":[[310,250],[384,250],[384,116]],"owners":["MY_IC",null,"MY_CONNECTOR"]},
+      {"net":"IO+","layer":"top","points":[[310,290],[460,290],[460,116]],"owners":["MY_IC",null,"MY_CONNECTOR"]},
+      {"net":"SENS","layer":"top","points":[[596,116],[596,230]],"owners":["MY_CONNECTOR","MY_COMP_01"]},
+      {"net":"RNM","layer":"top","points":[[682,116],[682,230]],"owners":["MY_CONNECTOR","MY_COMP_01"]},
+      {"net":"U1.1 ↔ U2.1","layer":"top","points":[[730,78],[1100,78],[1100,204]],"owners":["MY_CONNECTOR",null,"MY_COMP_02"],"pins":["U1.1",null,"U2.1"]},
+      {"net":"GND","layer":"bottom","points":[[42,400],[220,400],[600,400],[1000,400]],"owners":[null,null,null,"MY_COMP_02"]},
+      {"net":"GND","layer":"bottom","points":[[220,350],[220,400]],"owners":["MY_IC",null]},
+      {"net":"GND","layer":"bottom","points":[[600,350],[600,400]],"owners":["MY_COMP_01",null]},
+      {"net":"GND","layer":"bottom","points":[[1220,400],[1318,400]],"owners":["MY_COMP_02",null]}
+    ],
+    "violations":[]
+  }]
+}

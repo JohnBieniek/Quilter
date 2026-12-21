@@ -8,7 +8,7 @@ export type Part = {
 export type Candidate = {
   id: string; routingCompletion: number | null; viaCount: number; traceLength: number;
   components: Part[];
-  traces: { net: string; layer: "top" | "bottom"; points: [number, number][]; owners?: (string | null)[] }[];
+  traces: { net: string; layer: "top" | "bottom"; points: [number, number][]; owners?: (string | null)[]; pins?: (string | null)[] }[];
   violations: { type: string; severity: "error" | "warning"; message: string }[];
   overlaps: [string, string][];
   groundTree?: [trace: number, point: number, parent: number | null][];

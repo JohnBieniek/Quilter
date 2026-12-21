@@ -1,0 +1,10 @@
+.demo .graph { overflow: hidden; }
+.demo .graph header { padding: 18px 20px 0; margin: 0; }
+.demo .graph select { width: auto; margin: 0; }
+.demo .graph a { margin-left: auto; color: #006956; font-weight: 650; }
+.demo .graph .tools { padding: 14px 20px 18px; }
+.demo .graph i { display: inline-block; width: 10px; height: 3px; margin: 0 7px 3px 0; }
+.demo .graph-scroll { overflow-x: auto; border-block: 1px solid #dae3e9; }
+.demo .graph svg { background: #fbfdfe; min-width: 1000px; height: auto; touch-action: auto; cursor: default; }
+.demo .graph polyline:hover { stroke: #112f46; cursor: pointer; }
+.demo .graph footer { padding: 14px 20px; color: #425a70; font-size: 14px; }

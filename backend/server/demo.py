@@ -184,13 +184,22 @@ def review(source, reject_constant):
         number(candidate["traceLength"], path + ".traceLength", high=1000000)
         boxes = check_parts(candidate, path, width, height)
         for trace, p in items(candidate["traces"], path + ".traces", 500):
-            fields(trace, p, "net layer points", "owners")
+            fields(trace, p, "net layer points", "owners pins")
             label(trace["net"], p + ".net")
             label(trace["layer"], p + ".layer", ("top", "bottom"))
             owners = trace.get("owners", [])
             if "owners" in trace and (not isinstance(owners, list) or not isinstance(trace["points"], list)
                                        or len(owners) != len(trace["points"])):
                 raise DesignError(f"{p}.owners needs one part ID or null per point.")
+            if "pins" in trace:
+                pins = trace["pins"]
+                if not owners or not isinstance(pins, list) or len(pins) != len(owners):
+                    raise DesignError(f"{p}.pins needs one label or null per declared owner entry.")
+                for j, pin in enumerate(pins):
+                    if pin is not None:
+                        label(pin, f"{p}.pins[{j}]")
+                        if owners[j] is None:
+                            raise DesignError(f"{p}.pins[{j}] needs a component owner.")
             for index, (point, q) in enumerate(items(trace["points"], p + ".points", 1000, 2)):
                 remaining -= 1
                 if remaining < 0:

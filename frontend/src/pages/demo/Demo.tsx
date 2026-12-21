@@ -9,6 +9,8 @@ import keyboard from "./real/keyboard.json?raw";
 import { connections, length, moveCorner, optimize, redraw } from "./placement";
 import type { Design, Part } from "./model";
 import { explain } from "./explanations";
+import Graph from "../graphs/Graph";
+import schematic from "../graphs/schematic.json?raw";
 import Viewer from "./Viewer";
 import "./demo.css";
 
@@ -23,9 +25,9 @@ const credits = [
 const archive = "https://github.com/PCBench/PCBench/tree/dec3be75cbdef74787625f9043c7391cd473bb64/PCBs/";
 const limit = 1024 * 1024;
 
-export default function Demo({ active, real = false }: { active: boolean; real?: boolean }) {
-  const samples: Record<string, string> = real ? boards : demos;
-  const initial = real ? usb : motor;
+export default function Demo({ active, real = false, graphs = false }: { active: boolean; real?: boolean; graphs?: boolean }) {
+  const samples: Record<string, string> = graphs ? { "Connector schematic": schematic } : real ? boards : demos;
+  const initial = graphs ? schematic : real ? usb : motor;
   const initialized = useRef(false);
   const file = useRef<HTMLInputElement>(null);
   const [source, setSource] = useState(initial);
@@ -84,7 +86,7 @@ export default function Demo({ active, real = false }: { active: boolean; real?:
 
   return <main className="demo">
     <header>
-      <h1>{real ? "Real PCB layouts" : "PCB layout review"}</h1>
+      <h1>{graphs ? "Graphs" : real ? "Real PCB layouts" : "PCB layout review"}</h1>
       <button disabled={busy} onClick={() => file.current?.click()}>↑ Upload JSON</button>
       <input type="file" hidden ref={file} accept=".json,application/json" onChange={event => {
         const input = event.target.files?.[0];
@@ -95,12 +97,12 @@ export default function Demo({ active, real = false }: { active: boolean; real?:
         onClick={() => setEditing(!editing)}>{editing ? "Close editor" : "Paste or edit JSON"}</button>
     </header>
     <div className="samples">
-      <small>Try a sample</small>
+      <small>{graphs ? "Sample graph" : "Try a sample"}</small>
       {Object.entries(samples).map(([name, text]) =>
         <button key={name} disabled={busy} aria-pressed={source === text}
           onClick={() => submit(text)}>{name}</button>)}
     </div>
-    {credit && <p className="credit">
+    {credit && !graphs && <p className="credit">
       <a href={archive + credit[2]} target="_blank" rel="noreferrer">PCBench source ↗</a> · {credit[1]} ·
       {" "}Simplified footprints and trace centerlines. Toggle Top or Bottom to isolate a side.
       Copper pours and electrical checks are omitted.
@@ -126,7 +128,8 @@ export default function Demo({ active, real = false }: { active: boolean; real?:
     </section>}
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">Checking design…</p>}
-    {result && <Review design={result} sample={Object.values(samples).includes(source)}/>}
+    {result && graphs && <Graph design={result} source={source}/>}
+    {result && !graphs && <Review design={result} sample={Object.values(samples).includes(source)}/>}
   </main>;
 }
 
