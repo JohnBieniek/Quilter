@@ -10,7 +10,7 @@
     "README.md": "6896407e087c6b82215a67827e86dc95e08879fe6a52ef38cf25822ebf186efc",
     ".vscode/tasks.json": "cb760895e48fe971b75b965e6231a3dea2ba3a5c11efd66bf1be7ceb399706d1",
     ".vscode/launch.json": "731e585f277ae9f6c001a84075baabb089f943b272d3c1b55dd3472c29c07a2f",
-    "security/vscode_debug.py": "274b0ad534d26497e63fc56755eb784f11161928073650e00b390ecbaac8b04a",
+    "security/vscode_debug.py": "180f9854e27eb2e3bfd724a6692163cfee3925e8b644007a1acfb7f500bb0b63",
     "boot": "67db6c7fb77450e79f1b364fe9cbcd40adf908104436f07ccf711021489521b4",
     "backend/.dockerignore": "08977fa4295359ed221ff182e950cc9c2a9c43f0e99ac469f7ceff56ad8620e7",
     "backend/Dockerfile": "8c60db956b09414fe388b517d93b3eb77813815459b78110d58fc8a3e72f8a1e",

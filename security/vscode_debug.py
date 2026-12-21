@@ -33,6 +33,7 @@ def debugger_archive():
     raise RuntimeError("Reviewed debugpy sources unavailable. Check the Codespace Python Debugger extension.")
 
 
+# Keep the existing bounded /tmp available for multipart uploads.
 # Read exactly the archive prefix, leaving the following DAP frames on stdin.
 BOOTSTRAP = """
 import io, os, sys, zipfile
@@ -44,8 +45,8 @@ while len(data) < size:
         sys.exit('Incomplete debugger archive')
     data.extend(chunk)
 with zipfile.ZipFile(io.BytesIO(data)) as archive:
-    archive.extractall('/tmp/editor')
-os.environ.update(PYTHONPATH='/tmp/editor', PYDEVD_USE_CYTHON='NO')
+    archive.extractall('/dev/shm/editor')
+os.environ.update(PYTHONPATH='/dev/shm/editor', PYDEVD_USE_CYTHON='NO')
 os.execv(sys.executable, [sys.executable, '-m', 'debugpy.adapter'])
 """
 
