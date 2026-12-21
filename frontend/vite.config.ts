@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
+const previewHost = "quilter-g47g5944r53vgqp-5173.app.github.dev";
+const previewOrigin = `https://${previewHost}`;
 const backendUrl = process.env.BACKEND_URL ?? "http://127.0.0.1:8080";
 const allowedBackends = new Set(["http://127.0.0.1:8080", "http://backend:8080"]);
 if (!allowedBackends.has(backendUrl)) {
@@ -16,7 +18,7 @@ export default defineConfig({
   cacheDir: join(tmpdir(), "quilter-vite-cache"),
   server: {
     host: "127.0.0.1",
-    allowedHosts: ["localhost"],
+    allowedHosts: ["localhost", previewHost],
     cors: false,
     port: 5173,
     strictPort: true,
@@ -43,6 +45,23 @@ export default defineConfig({
       "/api": {
         target: backendUrl,
         changeOrigin: false,
+        configure(proxy) {
+          proxy.on("proxyReq", (outgoing, request) => {
+            // Only the exact private preview may use the HTTPS-to-HTTP bridge.
+            // Codespaces can replace Host with the loopback forwarding address.
+            const host = request.headers.host;
+            if (
+              request.headers.origin === previewOrigin &&
+              (host === previewHost || host === "localhost:5173" || host === "127.0.0.1:5173")
+            ) {
+              outgoing.setHeader("host", "127.0.0.1:5173");
+              outgoing.setHeader("origin", "http://127.0.0.1:5173");
+            }
+            outgoing.removeHeader("cookie");
+            outgoing.removeHeader("authorization");
+            outgoing.removeHeader("x-github-token");
+          });
+        },
       },
     },
   },

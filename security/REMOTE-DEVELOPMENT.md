@@ -43,9 +43,11 @@ python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 
 ## Private application preview
 
-Keep frontend port `5173` private. Do not publish backend port `8080`. The current application accepts loopback hosts and same-origin requests; a generic Codespaces HTTPS preview URL is not supported by these restrictions.
+Run `boot` for both services or `boot front-end` for the UI alone. Open [Quilter](https://quilter-g47g5944r53vgqp-5173.app.github.dev) while signed into GitHub. In **Ports**, right-click **5173** and choose **Preview in Editor** if available. If embedded sign-in fails, use **Open in Browser**. Keep 5173 private and leave 8080 unforwarded.
 
-The current Docker engine leaves internal-network port publications inactive. Read the frontend's private container address in the Codespace after starting it:
+The launcher checks the private forwarding URL with GitHub CLI. It uses the Codespace’s existing socat utility to forward only 127.0.0.1:5173 to the reviewed frontend on the internal network. Docker wait ties the tunnel to the frontend container. Starting the frontend recreates the selected containers. Vite accepts the exact preview hostname and maps matching HTTPS upload origins to the loopback origin for Flask. Use harmless sample data only.
+
+For an optional SSH tunnel, read the current frontend address in the Codespace after startup.
 
 ```sh
 docker inspect quilter-local-frontend-1 --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'

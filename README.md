@@ -16,7 +16,7 @@ The launcher checks the reviewed commit and builds the selected containers befor
 
 If the Codespace was rebuilt and the shortcut is missing, use `./boot` or restore it with `ln -s /workspaces/Quilter/boot ~/.local/bin/boot`. After reviewing a new commit, save its full 40-character hash in this checkout with `git config --local quilter.reviewedCommit FULL_REVIEWED_COMMIT`. See the [manual launch instructions](security/REMOTE-DEVELOPMENT.md#launch-and-stop) for the underlying checks.
 
-Set up the [private SSH tunnel](security/REMOTE-DEVELOPMENT.md#private-application-preview), then open [Quilter](http://127.0.0.1:5173). Vite forwards API requests to Flask. Keep backend port `8080` private and unforwarded.
+After `boot`, open [Quilter in your browser](https://quilter-g47g5944r53vgqp-5173.app.github.dev) while signed into GitHub. You can also use **Ports → 5173 → Preview in Editor** where available. Keep port 5173 private. See [preview instructions](security/REMOTE-DEVELOPMENT.md#private-application-preview). Vite forwards API requests to Flask. Keep backend port `8080` private and unforwarded.
 
 Stop both services from the Codespace repository root before editing application code, dependencies, configuration or build recipes.
 
@@ -48,7 +48,7 @@ The dependency audit tool in `security/tools/` downloads package archives into i
 
 The app accepts one UTF-8 JSON file up to 10 MiB and displays its text. Start with [the harmless sample](examples/sample.json); do not use private documents, API keys, or production data.
 
-The reviewed configuration restricts the browser UI to `http://127.0.0.1:5173` and the backend to loopback port 8080. Source mounts are read-only from inside the containers, while host edits remain visible to Vite HMR and Flask reload. Changes to dependencies, build recipes, access settings, or executable source require review before execution.
+The reviewed configuration allows the private Codespace preview and loopback UI and the backend to loopback port 8080. Source mounts are read-only from inside the containers, while host edits remain visible to Vite HMR and Flask reload. Changes to dependencies, build recipes, access settings, or executable source require review before execution.
 
 The configuration refuses to proceed without a review value. Dockerfiles also stop before dependency installation without the expected value. These prevent accidental starts; they are not an unbypassable security boundary. Do not set an approval value or run Docker directly to work around a failed preflight.
 

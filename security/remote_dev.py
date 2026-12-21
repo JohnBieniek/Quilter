@@ -10,6 +10,7 @@ The source mounts support automatic reload: stop before making unreviewed edits.
 import argparse
 import copy
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -217,13 +219,71 @@ def built_image_ids(docker, config_directory, env, services):
     return result
 
 
-def start_services(command, env, services, verify_before_cleanup):
+PREVIEW_SPACE = "quilter-g47g5944r53vgqp"
+PREVIEW_URL = f"https://{PREVIEW_SPACE}-5173.app.github.dev"
+
+
+def check_preview_port(env):
+    # Never forward the GitHub credential to Compose or the TCP tunnel.
+    gh_env = dict(env, GH_TOKEN=os.environ.get("GITHUB_TOKEN", ""))
+    ports = [trusted_binary("gh"), "codespace", "ports"]
+    query = ports + ["-c", PREVIEW_SPACE, "--json", "sourcePort,visibility,browseUrl"]
+
+    def frontend_ports():
+        return [port for port in strict_json(run(query, gh_env)) if port["sourcePort"] == 5173]
+
+    current = frontend_ports()
+    if not current:
+        run(ports + ["visibility", "5173:private", "-c", PREVIEW_SPACE], gh_env)
+        current = frontend_ports()
+    require(len(current) == 1 and current[0]["visibility"] == "private" and
+            current[0]["browseUrl"] == PREVIEW_URL,
+            "Set Codespaces port 5173 to Private in the Ports tab before starting")
+
+
+def forward_preview(docker, config_directory, env, image_id):
+    # Docker does not publish loopback ports on this internal bridge. Keep
+    # the host tunnel tied to this particular container, even after boot exits.
+    cli = [docker, "--config", config_directory, "--host", "unix:///var/run/docker.sock"]
+    container, = strict_json(run(cli + ["inspect", PROJECT + "-frontend-1"], env))
+    networks = container["NetworkSettings"]["Networks"]
+    require(container["State"]["Running"] and container["Image"] == image_id and
+            set(networks) == {PROJECT + "_local"}, "Unexpected preview container")
+    address = ipaddress.IPv4Address(networks[PROJECT + "_local"]["IPAddress"])
+    require(address.is_private and not address.is_loopback, "Invalid preview address")
+    # Stop the listener when Docker reports container exit. If binding fails,
+    # terminate the waiter as well. Arguments are passed separately from code.
+    supervisor = """
+        "$1" TCP4-LISTEN:5173,bind=127.0.0.1,reuseaddr,fork,max-children=64 "$2" &
+        relay=$!
+        shift 2
+        "$@" &
+        watcher=$!
+        wait -n
+        kill "$relay" "$watcher" 2>/dev/null
+        wait
+    """
+    process = subprocess.Popen(
+        [trusted_binary("bash"), "-c", supervisor, "quilter-preview",
+         trusted_binary("socat1"), f"TCP4:{address}:5173", *cli, "wait", container["Id"]],
+        cwd=ROOT, env=env, start_new_session=True, stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(0.5)
+    require(process.poll() is None, "Preview tunnel failed. Check loopback port 5173")
+    print("Open private preview at " + PREVIEW_URL)
+
+
+def start_services(command, env, services, verify_before_cleanup, after_start):
     # A frontend-only launch must not follow Compose's backend dependency.
     options = ["--no-deps"] if len(services) == 1 else []
+    if "frontend" in services:
+        # Retire the previous container and its tunnel before binding again.
+        options.append("--force-recreate")
     try:
         run(command + ["up", "--detach", "--no-build", "--pull", "never",
                        *options, *services], env, timeout=180, capture=False)
-    except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as start_error:
+        after_start()
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as start_error:
         # Compose may have started one service before failing on the other.
         try:
             verify_before_cleanup()
@@ -290,8 +350,17 @@ def main():
                     # Recheck after the build: mounted source must still be the
                     # reviewed commit, and advisory evidence must still be fresh.
                     static_check(env)
+                    if "frontend" in services:
+                        require(args.codespace == PREVIEW_SPACE, "Unexpected preview Codespace")
+                        check_preview_port(env)
+
+                    def after_start():
+                        if "frontend" in services:
+                            forward_preview(docker, empty_home, env,
+                                            image_ids[PROJECT + "-frontend:latest"])
+
                     start_services(command, approved_env, services,
-                                   lambda: verify_controls(git_binary, env))
+                                   lambda: verify_controls(git_binary, env), after_start)
         print(json.dumps({"status": "pass", "action": args.action,
                           "codespace": args.codespace, "repository": EXPECTED_REPOSITORY,
                           "commit": head, "localExecutionAuthorized": False,
