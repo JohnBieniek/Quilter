@@ -1,0 +1,4 @@
+{
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend"],
+  "python.analysis.stubPath": "${workspaceFolder}/node_modules/.quilter-stubs"
+}

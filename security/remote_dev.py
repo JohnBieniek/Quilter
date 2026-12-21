@@ -33,7 +33,7 @@ SENTINEL = "__CONFIG_INSPECTION_ONLY__"
 APPROVAL = "review-cleared"
 POLICY_BLOCKER = "Builds remain prohibited by the current user instruction"
 CONTROL_FILES = (
-    "boot", "security/remote_dev.py", "security/vscode_debug.py", "security/preflight.py",
+    "boot", "security/editor_types.py", "security/remote_dev.py", "security/vscode_debug.py", "security/preflight.py",
     "docker-compose.yml", "security/empty.env",
 )
 
@@ -126,7 +126,7 @@ def verify_location(args, git_binary, env):
     if args.commit:
         require(re.fullmatch(r"[a-f\d]{40}", args.commit) is not None and
                 head == args.commit, "HEAD differs from the explicitly reviewed commit")
-    require(args.action not in {"build", "start", "debug", "adapter", "review-debug"} or bool(args.commit),
+    require(args.action not in {"build", "start", "debug", "adapter", "review-debug", "editor"} or bool(args.commit),
             "Build/start/debug/adapter require --commit with the full, source-reviewed commit")
     return head
 
@@ -388,7 +388,7 @@ def debug_command(location):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug", "adapter", "review-debug"),
+    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug", "adapter", "review-debug", "editor"),
                         nargs="?", default="check")
     parser.add_argument("--codespace", required=True,
                         help="Codespace selected through authenticated GitHub SSH")
@@ -447,7 +447,7 @@ def main():
                     "The reviewed commit changed during inspection")
             if args.action == "debug":
                 debugger = debug_command(args.break_at)
-            if args.action in {"build", "start", "debug", "adapter"}:
+            if args.action in {"build", "start", "debug", "adapter", "editor"}:
                 run(command + ["build", *services], approved_env,
                     timeout=3600, capture=False)
                 verify_controls(git_binary, env)
@@ -455,6 +455,12 @@ def main():
                 require(git(git_binary, env, "rev-parse", "HEAD") == head,
                         "The reviewed commit changed during the build")
                 image_ids = built_image_ids(docker, empty_home, approved_env, services)
+                if args.action == "editor":
+                    static_check(env)
+                    verify_controls(git_binary, env)
+                    recheck_checkout()
+                    editor = runpy.run_path(str(ROOT / "security/editor_types.py"))
+                    editor["export"](ROOT, command, approved_env, run)
                 if args.action in {"debug", "adapter"}:
                     static_check(env, changes, head)
                     recheck_checkout()

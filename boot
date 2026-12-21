@@ -7,10 +7,11 @@ case "$#:${1-}" in
     1:front-end) set -- --service frontend ;;
     1:back-end) set -- --service backend ;;
     1:review-debug) action=review-debug; set -- ;;
+    1:editor) action=editor; set -- ;;
     1:adapter) action=adapter; set -- ;;
     1:debug) action=debug; set -- ;;
     3:debug) action=debug; set -- --break-at "$2" "$3" ;;
-    *) echo "Usage: boot [front-end|back-end|debug [FILE LINE]]" >&2; exit 2 ;;
+    *) echo "Usage: boot [front-end|back-end|editor|debug [FILE LINE]]" >&2; exit 2 ;;
 esac
 
 if [ "$(pwd -P)" != /workspaces/Quilter ] || [ "${CODESPACE_NAME-}" != quilter-g47g5944r53vgqp ]; then

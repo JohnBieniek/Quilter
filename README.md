@@ -27,6 +27,10 @@ Stop both services from the Codespace repository root before editing application
 python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 ```
 
+## Editor type information
+
+In the private Codespace, run `./boot editor` from a clean, reviewed checkout after a rebuild or dependency change. It builds the reviewed containers, checks TypeScript inside the frontend and creates an ignored root `node_modules` cache containing TypeScript declarations, resolution metadata and generated Python stubs. VS Code reads these files for completion and diagnostics. The application uses its own dependencies in the containers. Reload the editor window if it still shows missing imports.
+
 ## Debug backend tests
 
 In the private Codespace, click beside an executable line in either test file to set a red breakpoint. Select **Run and Debug → Quilter: Debug backend tests** and press **F5**. Both test files run. Use **Variables** to inspect locals, **F10** to step over and **Debug Console** for output. Stop debugging before editing. Save your changes before pressing **F5**. When the terminal shows a diff, review it and type `y` followed by Enter to debug those files without committing.
