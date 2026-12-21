@@ -4,13 +4,17 @@
 
 **Run these commands only in the [private Quilter Codespace](https://quilter-g47g5944r53vgqp.github.dev/?folder=/workspaces/Quilter) terminal.** Read the [safety status](security/STATUS.md) and [remote development guide](security/REMOTE-DEVELOPMENT.md) first. For editor access or sign-in recovery, see [Codex in the renamed workspace](security/REMOTE-DEVELOPMENT.md#codex-in-the-renamed-workspace).
 
-Use a clean checkout on `safety-hardening`. Replace `FULL_REVIEWED_COMMIT` with the full 40-character hash of the reviewed commit checked out there. The launcher checks the project, then builds and starts both Vite and Flask in containers.
+From `/workspaces/Quilter` on a clean, reviewed `safety-hardening` checkout, choose one command.
 
-```sh
-cd /workspaces/Quilter
-python3 -I -B security/remote_dev.py check --codespace quilter-g47g5944r53vgqp &&
-python3 -I -B security/remote_dev.py start --codespace quilter-g47g5944r53vgqp --commit FULL_REVIEWED_COMMIT
-```
+| Command | Starts |
+| --- | --- |
+| `boot` | Frontend and backend |
+| `boot front-end` | Vite only |
+| `boot back-end` | Flask only |
+
+The launcher checks the reviewed commit and builds the selected containers before starting them in the background. Starting one leaves the other alone. Uploads need both services.
+
+If the Codespace was rebuilt and the shortcut is missing, use `./boot` or restore it with `ln -s /workspaces/Quilter/boot ~/.local/bin/boot`. After reviewing a new commit, save its full 40-character hash in this checkout with `git config --local quilter.reviewedCommit FULL_REVIEWED_COMMIT`. See the [manual launch instructions](security/REMOTE-DEVELOPMENT.md#launch-and-stop) for the underlying checks.
 
 Set up the [private SSH tunnel](security/REMOTE-DEVELOPMENT.md#private-application-preview), then open [Quilter](http://127.0.0.1:5173). Vite forwards API requests to Flask. Keep backend port `8080` private and unforwarded.
 

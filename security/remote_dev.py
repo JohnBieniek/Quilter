@@ -27,7 +27,7 @@ SENTINEL = "__CONFIG_INSPECTION_ONLY__"
 APPROVAL = "review-cleared"
 POLICY_BLOCKER = "Builds remain prohibited by the current user instruction"
 CONTROL_FILES = (
-    "security/remote_dev.py", "security/preflight.py",
+    "boot", "security/remote_dev.py", "security/preflight.py",
     "docker-compose.yml", "security/empty.env",
 )
 
@@ -90,10 +90,23 @@ def verify_location(args, git_binary, env):
         require(isinstance(remote_metadata, dict) and
                 remote_metadata.get("CODESPACE_NAME") == args.codespace,
                 "Codespaces metadata does not match the explicitly selected Codespace")
-    for name, expected in (("CODESPACE_NAME", args.codespace),
-                           ("GITHUB_REPOSITORY", EXPECTED_REPOSITORY)):
-        require(not os.environ.get(name) or os.environ[name] == expected,
-                name + " does not match this remote launch")
+    require(not os.environ.get("CODESPACE_NAME") or
+            os.environ["CODESPACE_NAME"] == args.codespace,
+            "CODESPACE_NAME does not match this remote launch")
+    repository = os.environ.get("GITHUB_REPOSITORY")
+    if repository == "JohnBieniek/safety-work" and args.codespace == "quilter-g47g5944r53vgqp":
+        # The original Codespace retained the pre-rename environment. Require
+        # live GitHub confirmation. Only gh receives the host token.
+        metadata = strict_json(run(
+            [trusted_binary("gh"), "api", "user/codespaces/" + args.codespace],
+            dict(env, GH_TOKEN=os.environ.get("GITHUB_TOKEN", ""))))
+        repo = metadata["repository"]
+        require(metadata["name"] == args.codespace and repo["id"] == 1504861805 and
+                repo["private"] is True and repo["full_name"] == EXPECTED_REPOSITORY,
+                "GitHub did not confirm the renamed private Codespace repository")
+    else:
+        require(not repository or repository == EXPECTED_REPOSITORY,
+                "GITHUB_REPOSITORY does not match this remote launch")
     require(git(git_binary, env, "rev-parse", "--show-toplevel") == str(ROOT),
             "The checkout root does not match the reviewed remote location")
     origin = git(git_binary, env, "config", "--get", "remote.origin.url")
@@ -186,13 +199,13 @@ def reviewed_configuration(command, env):
     return approved_env
 
 
-def built_image_ids(docker, config_directory, env):
-    names = [PROJECT + "-" + service + ":latest" for service in ("backend", "frontend")]
+def built_image_ids(docker, config_directory, env, services):
+    names = [PROJECT + "-" + service + ":latest" for service in services]
     inspected = strict_json(run(
         [docker, "--config", config_directory, "--host", "unix:///var/run/docker.sock",
          "image", "inspect", *names], env))
     require(isinstance(inspected, list) and len(inspected) == len(names),
-            "Docker did not return both built image identities")
+            "Docker did not return all requested image identities")
     result = {}
     for name, details in zip(names, inspected):
         identity = details.get("Id", "")
@@ -204,22 +217,25 @@ def built_image_ids(docker, config_directory, env):
     return result
 
 
-def start_services(command, env, verify_before_cleanup):
+def start_services(command, env, services, verify_before_cleanup):
+    # A frontend-only launch must not follow Compose's backend dependency.
+    options = ["--no-deps"] if len(services) == 1 else []
     try:
         run(command + ["up", "--detach", "--no-build", "--pull", "never",
-                       "backend", "frontend"], env, timeout=180, capture=False)
+                       *options, *services], env, timeout=180, capture=False)
     except (OSError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as start_error:
         # Compose may have started one service before failing on the other.
         try:
             verify_before_cleanup()
-            run(command + ["down"], env, timeout=180, capture=False)
+            cleanup = ["down"] if len(services) == 2 else ["stop", *services]
+            run(command + cleanup, env, timeout=180, capture=False)
         except (OSError, ValueError, TypeError, KeyError, AttributeError,
                 RuntimeError, subprocess.SubprocessError) as cleanup_error:
             raise RuntimeError("Remote start failed and shutdown could not be established. "
                                "Stop this Codespace through GitHub; restore the reviewed "
                                "control files before using launcher stop. Start: " + str(start_error) +
                                "; shutdown: " + str(cleanup_error)) from start_error
-        print("Failed remote start was shut down using the reviewed Compose project", file=sys.stderr)
+        print("Stopped the requested services after remote start failed", file=sys.stderr)
         raise
 
 
@@ -230,7 +246,12 @@ def main():
     parser.add_argument("--codespace", required=True,
                         help="Codespace selected through authenticated GitHub SSH")
     parser.add_argument("--commit", help="Full commit already reviewed for remote execution")
+    parser.add_argument("--service", choices=("backend", "frontend"),
+                        help="Build or start just this service")
     args = parser.parse_args()
+    if args.service and args.action not in {"build", "start"}:
+        parser.error("--service requires build or start")
+    services = [args.service] if args.service else ["backend", "frontend"]
     # Check the local-execution guard before invoking any external program.
     require(sys.platform == "linux" and os.environ.get("CODESPACES") == "true",
             "Remote-only launcher: no commands were executed outside Codespaces")
@@ -258,18 +279,18 @@ def main():
             require(git(git_binary, env, "rev-parse", "HEAD") == head,
                     "The reviewed commit changed during inspection")
             if args.action in {"build", "start"}:
-                run(command + ["build", "backend", "frontend"], approved_env,
+                run(command + ["build", *services], approved_env,
                     timeout=3600, capture=False)
                 verify_controls(git_binary, env)
                 require_clean(git_binary, env)
                 require(git(git_binary, env, "rev-parse", "HEAD") == head,
                         "The reviewed commit changed during the build")
-                image_ids = built_image_ids(docker, empty_home, approved_env)
+                image_ids = built_image_ids(docker, empty_home, approved_env, services)
                 if args.action == "start":
                     # Recheck after the build: mounted source must still be the
                     # reviewed commit, and advisory evidence must still be fresh.
                     static_check(env)
-                    start_services(command, approved_env,
+                    start_services(command, approved_env, services,
                                    lambda: verify_controls(git_binary, env))
         print(json.dumps({"status": "pass", "action": args.action,
                           "codespace": args.codespace, "repository": EXPECTED_REPOSITORY,
