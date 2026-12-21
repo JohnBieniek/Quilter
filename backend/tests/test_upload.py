@@ -90,10 +90,44 @@ class UploadTests(unittest.TestCase):
             )
             self.assertIn(response.status_code, (400, 413))
 
+    def post_text(self, raw, headers=None):
+        return self.client.post(
+            "/api/upload", base_url="http://localhost:5173",
+            headers=self.headers if headers is None else headers,
+            data=raw, content_type="application/json; charset=utf-8",
+        )
+
+    def test_api_info(self):
+        for path in ("/api", "/api/", "/api/upload"):
+            info = self.client.get(path).json
+            self.assertEqual(info["endpoint"], "POST /api/upload")
+            self.assertEqual(info["maxBytes"], MAX_UPLOAD_BYTES)
+
+    def test_json_body_preserves_text(self):
+        raw = ' { "name": "Café", "id": 12345678901234567890 } '
+        self.assertEqual(self.post_text(raw.encode()).json, {"text": raw})
+        self.assertEqual(self.post_text(b"null", {"X-Quilter-Upload": "1"}).json,
+                         {"text": "null"})
+
+    def test_json_body_invalid(self):
+        for raw in (b"", b"{", b"NaN", b"\xff", b"[" * 2000):
+            self.assertEqual(self.post_text(raw).status_code, 400)
+        self.assertIn("line 2", self.post_text(b"{\n}x").json["error"])
+
+    def test_json_body_guards(self):
+        for headers in ({}, {**self.headers, "Origin": "https://untrusted.invalid"},
+                        {**self.headers, "Sec-Fetch-Site": "cross-site"}):
+            self.assertEqual(self.post_text(b"{}", headers).status_code, 403)
+
+    def test_json_body_limit(self):
+        raw = b"{}" + b" " * (MAX_UPLOAD_BYTES - 2)
+        self.assertEqual(self.post_text(raw).status_code, 200)
+        self.assertEqual(self.post_text(raw + b" ").status_code, 413)
+
     def test_wrong_content_type(self):
         response = self.client.post(
             "/api/upload", base_url="http://localhost:5173", headers=self.headers,
-            data="{}", content_type="application/json",
+            data="{}", content_type="text/plain",
         )
         self.assertEqual(response.status_code, 415)
 

@@ -30,8 +30,22 @@ def create_app() -> Flask:
     @app.errorhandler(413)
     def upload_too_large(_error):
         return {
-            "error": "Upload one JSON file of 10 MiB or less, without extra form fields."
+            "error": "Send one JSON document of 10 MiB or less."
         }, 413
+
+    @app.get("/api", strict_slashes=False)
+    @app.get("/api/upload")
+    def api_info():
+        return {
+            "endpoint": "POST /api/upload",
+            "headers": {UPLOAD_HEADER: "1"},
+            "body": {
+                "application/json": "UTF-8 JSON text",
+                "multipart/form-data": "One JSON file in the file field",
+            },
+            "maxBytes": MAX_UPLOAD_BYTES,
+            "response": {"text": "Original JSON text"},
+        }
 
     @app.post("/api/upload")
     def upload_json():
@@ -39,7 +53,7 @@ def create_app() -> Flask:
         # A custom header prevents cross-site HTML forms from reaching the parser.
         # It is a browser request guard, not authentication or a shared secret.
         if request.headers.get(UPLOAD_HEADER) != "1":
-            return {"error": "Upload files through the local application."}, 403
+            return {"error": "Include the X-Quilter-Upload header with value 1."}, 403
 
         if request.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
             return {"error": "Cross-origin uploads are not allowed."}, 403
@@ -48,19 +62,21 @@ def create_app() -> Flask:
         if origin is not None and origin != request.host_url.rstrip("/"):
             return {"error": "Cross-origin uploads are not allowed."}, 403
 
-        if request.mimetype != "multipart/form-data":
-            return {"error": "Upload one JSON file using multipart/form-data."}, 415
+        if request.mimetype == "application/json":
+            raw = request.stream.read(MAX_UPLOAD_BYTES + 1)
+        elif request.mimetype == "multipart/form-data":
+            uploads = request.files.getlist("file")
+            if (
+                request.form
+                or len(request.files) != 1
+                or len(uploads) != 1
+                or not uploads[0].filename
+            ):
+                return {"error": "Choose one JSON file."}, 400
+            raw = uploads[0].read(MAX_UPLOAD_BYTES + 1)
+        else:
+            return {"error": "Use application/json or multipart/form-data."}, 415
 
-        uploads = request.files.getlist("file")
-        if (
-            request.form
-            or len(request.files) != 1
-            or len(uploads) != 1
-            or not uploads[0].filename
-        ):
-            return {"error": "Choose one JSON file."}, 400
-
-        raw = uploads[0].read(MAX_UPLOAD_BYTES + 1)
         if len(raw) > MAX_UPLOAD_BYTES:
             abort(413)
 
@@ -69,8 +85,10 @@ def create_app() -> Flask:
             json.loads(
                 source, parse_constant=_reject_constant, parse_int=str, parse_float=str
             )
+        except json.JSONDecodeError as error:
+            return {"error": f"Invalid JSON at line {error.lineno}, column {error.colno}."}, 400
         except (ValueError, RecursionError):
-            return {"error": "Choose a valid UTF-8 JSON file."}, 400
+            return {"error": "Enter valid UTF-8 JSON."}, 400
 
         return {"text": source}
 

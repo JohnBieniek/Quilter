@@ -46,9 +46,15 @@ The dependency audit tool in `security/tools/` downloads package archives into i
 
 ## Remote development workflow
 
-The app accepts one UTF-8 JSON file up to 10 MiB and displays its text. Start with [the harmless sample](examples/sample.json); do not use private documents, API keys, or production data.
+Paste JSON and select **Validate JSON**, or choose **Upload file**. Both accept up to 10 MiB of UTF-8 JSON and display the original text. Start with [the harmless sample](examples/sample.json); do not use private documents, API keys, or production data.
 
-The reviewed configuration allows the private Codespace preview and loopback UI and the backend to loopback port 8080. Source mounts are read-only from inside the containers, while host edits remain visible to Vite HMR and Flask reload. Changes to dependencies, build recipes, access settings, or executable source require review before execution.
+With both services running, open the [private API guide](https://quilter-g47g5944r53vgqp-5173.app.github.dev/api) or try this in the Codespace terminal.
+
+```sh
+curl -H 'X-Quilter-Upload: 1' -H 'Content-Type: application/json' --data-binary @examples/sample.json http://127.0.0.1:5173/api/upload
+```
+
+The private preview and loopback UI proxy requests to Flask. Keep port 8080 unforwarded. Source mounts are read-only from inside the containers, while host edits remain visible to Vite HMR and Flask reload. Changes to dependencies, build recipes, access settings, or executable source require review before execution.
 
 The configuration refuses to proceed without a review value. Dockerfiles also stop before dependency installation without the expected value. These prevent accidental starts; they are not an unbypassable security boundary. Do not set an approval value or run Docker directly to work around a failed preflight.
 

@@ -50,6 +50,10 @@ export default defineConfig({
             // Only the exact private preview may use the HTTPS-to-HTTP bridge.
             // Codespaces can replace Host with the loopback forwarding address.
             const host = request.headers.host;
+            if (host === previewHost && request.headers.origin === undefined) {
+              // Browser navigation to /api and non-browser API clients.
+              outgoing.setHeader("host", "127.0.0.1:5173");
+            }
             if (
               request.headers.origin === previewOrigin &&
               (host === previewHost || host === "localhost:5173" || host === "127.0.0.1:5173")
