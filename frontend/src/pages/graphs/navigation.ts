@@ -81,7 +81,7 @@ export function constrain(board: Board, camera: Camera) {
   return { x: clamp(camera.x, board.width), y: clamp(camera.y, board.height), zoom };
 }
 
-export function zoomAt(board: Board, camera: Camera, factor: number, anchor = camera) {
+export function zoomAt(board: Board, camera: Camera, factor: number, anchor: { x: number; y: number } = camera) {
   const zoom = Math.min(maxZoom, Math.max(1, camera.zoom * factor));
   const ratio = camera.zoom / zoom;
   return constrain(board, {

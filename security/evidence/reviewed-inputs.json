@@ -168,7 +168,7 @@
     "backend/tests/test_pins.py": "9a04d6db8c083b571a38a3353d29fdd0541edcb7482f90b04ff877b6dd9e09f8",
     "frontend/src/pages/graphs/Browser.tsx": "d3a3f24eaf74587279c0e0c90f3ca1dd724cefce363786f615e099e2dd9388cf",
     "frontend/src/pages/graphs/Viewport.tsx": "20c7e79e91b70f2651961276b52e9c989f6abab62ac9bddf2957aa6f46ad5571",
-    "frontend/src/pages/graphs/navigation.ts": "7bc7ee674b35dec25f0b47f8535ce4cda8ea66d956cf89745f5eef5f074e411d"
+    "frontend/src/pages/graphs/navigation.ts": "948604f20f45306d785bcf10b41541c0b9e8552ff15f04c82676b1606ebb894f"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }
