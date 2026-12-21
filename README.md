@@ -29,7 +29,9 @@ python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 
 ## Debug backend tests
 
-In the private Codespace, click beside an executable line in either test file to set a red breakpoint. Select **Run and Debug → Quilter: Debug backend tests** and press **F5**. Both test files run. Use **Variables** to inspect locals, **F10** to step over and **Debug Console** for output. Stop debugging before editing. The checkout must be clean and reviewed.
+In the private Codespace, click beside an executable line in either test file to set a red breakpoint. Select **Run and Debug → Quilter: Debug backend tests** and press **F5**. Both test files run. Use **Variables** to inspect locals, **F10** to step over and **Debug Console** for output. Stop debugging before editing. Save your changes before pressing **F5**. When the terminal shows a diff, review it and type `y` followed by Enter to debug those files without committing.
+
+Debugging accepts edits to `backend/main.py`, `backend/server/*.py` and `backend/tests/test_*.py`, including new modules and test files. The launcher remembers the last reviewed set of saved files for that commit in `.git/quilter-debug-review`. It checks those hashes in memory during preflight. A changed diff needs a fresh review. Other edits, deletions and changes to dependencies or build configuration still require the normal review process. Starting servers still requires a clean checkout.
 
 The launcher copies only hash-checked Python sources from the Codespace Python Debugger extension (debugpy 1.8.20) to temporary container storage. The adapter communicates over standard input and output without publishing ports. If the extension changes those files, review the new version before updating the digest.
 
@@ -39,7 +41,7 @@ For terminal debugging, put the cursor on an executable line inside a test, then
 
 The task uses Python’s terminal debugger. VS Code gutter breakpoints do not apply. Use `n` to step over, `s` to step into, `l` to list source, `c` to continue and `q` to quit. After the summary, pdb returns to the start. Quit before editing code.
 
-From the same checkout, run `./boot debug backend/tests/test_upload.py 31` for a cursor-free example or `./boot debug` to pause before discovery. The same clean checkout, reviewed commit and gate requirements apply. Each session builds the backend and runs a disposable container without publishing ports or starting either server.
+From the same checkout, run `./boot debug backend/tests/test_upload.py 31` for a cursor-free example or `./boot debug` to pause before discovery. The same review of saved edits applies. Each session builds the backend and runs a disposable container without publishing ports or starting either server.
 
 ## Safety overview
 

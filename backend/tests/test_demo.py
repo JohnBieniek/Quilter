@@ -7,7 +7,6 @@ from server import create_app
 
 class DemoTests(unittest.TestCase):
     def setUp(self):
-        print("example console print")
         self.client = create_app().test_client()
         self.headers = {"X-Quilter-Upload": "1"}
         self.part = dict(id="U1", type="MCU", x=0, y=0, width=4, height=2)

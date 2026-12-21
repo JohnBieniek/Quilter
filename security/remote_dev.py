@@ -9,6 +9,7 @@ The source mounts support automatic reload: stop before making unreviewed edits.
 
 import argparse
 import copy
+import difflib
 import hashlib
 import http.client
 import ipaddress
@@ -125,7 +126,7 @@ def verify_location(args, git_binary, env):
     if args.commit:
         require(re.fullmatch(r"[a-f\d]{40}", args.commit) is not None and
                 head == args.commit, "HEAD differs from the explicitly reviewed commit")
-    require(args.action not in {"build", "start", "debug", "adapter"} or bool(args.commit),
+    require(args.action not in {"build", "start", "debug", "adapter", "review-debug"} or bool(args.commit),
             "Build/start/debug/adapter require --commit with the full, source-reviewed commit")
     return head
 
@@ -154,8 +155,50 @@ def require_clean(git_binary, env):
             "Commit and review all source changes before remote execution")
 
 
-def static_check(env):
-    result = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "security/preflight.py")],
+def debug_inputs(git_binary, env, head, *, prompt=False):
+    """Review saved Python edits against HEAD without changing the index or evidence."""
+    status = run([git_binary, "--no-optional-locks", "-c", "core.fsmonitor=false",
+                  "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"], env)
+    changes = {}
+    diff = []
+    for entry in status.split("\0"):
+        if not entry:
+            continue
+        name = entry[3:]
+        require(entry[:2] in {" M", "M ", "MM", "A ", "AM", "??"} and
+                re.fullmatch(r"backend/(main|server/\w+|tests/test_\w+)\.py", name),
+                "Debug accepts only saved backend Python edits. Check git status.")
+        path = ROOT / name
+        require(path.resolve() == path and path.is_file(), "Invalid debug source path")
+        data = path.read_bytes()
+        changes[name] = hashlib.sha256(normalized(data)).hexdigest()
+        if prompt:
+            before = "" if entry[:2] in {"A ", "AM", "??"} else run(
+                [git_binary, "show", head + ":" + name], env)
+            diff.extend(difflib.unified_diff(before.split("\n"), normalized(data).decode().split("\n"),
+                                             fromfile="HEAD/" + name, tofile=name, lineterm=""))
+    if not changes:
+        return changes
+    digest = hashlib.sha256(json.dumps([head, changes], sort_keys=True).encode()).hexdigest()
+    record = ROOT / ".git/quilter-debug-review"
+    if record.is_file() and not record.is_symlink() and record.read_text() == digest:
+        return changes
+    require(prompt, "Review saved edits with ./boot review-debug before debugging")
+    for line in diff:
+        print("".join(c if c.isprintable() else ascii(c)[1:-1] for c in line))
+    require(input("Run these saved changes in the debug container? [y/N] ").lower() == "y",
+            "Debug review cancelled")
+    with tempfile.NamedTemporaryFile(mode="w", dir=record.parent, delete=False) as review:
+        review.write(digest)
+    os.replace(review.name, record)
+    return changes
+
+
+def static_check(env, changes=None, head=None):
+    command = [sys.executable, "-I", "-B", str(ROOT / "security/preflight.py")]
+    if changes:
+        command += ["--debug-inputs", json.dumps([head, changes], sort_keys=True)]
+    result = subprocess.run(command,
                             cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                             capture_output=True, text=True, encoding="utf-8",
                             errors="strict", timeout=180, check=False)
@@ -345,7 +388,7 @@ def debug_command(location):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug", "adapter"),
+    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug", "adapter", "review-debug"),
                         nargs="?", default="check")
     parser.add_argument("--codespace", required=True,
                         help="Codespace selected through authenticated GitHub SSH")
@@ -380,11 +423,26 @@ def main():
             run(command + ["down"], dict(env, QUILTER_BUILD_APPROVAL=SENTINEL),
                 timeout=180, capture=False)
         else:
-            require_clean(git_binary, env)
-            static_check(env)
+            changes = {}
+            if args.action in {"adapter", "debug", "review-debug"}:
+                changes = debug_inputs(git_binary, env, head, prompt=args.action != "adapter")
+                if args.action == "review-debug":
+                    print("Review complete. The debugger will run the gate before building.")
+                    return 0
+            else:
+                require_clean(git_binary, env)
+
+            def recheck_checkout():
+                if changes:
+                    require(debug_inputs(git_binary, env, head) == changes,
+                            "Saved files changed during debug preparation")
+                else:
+                    require_clean(git_binary, env)
+
+            static_check(env, changes, head)
             approved_env = reviewed_configuration(command, env)
             verify_controls(git_binary, env)
-            require_clean(git_binary, env)
+            recheck_checkout()
             require(git(git_binary, env, "rev-parse", "HEAD") == head,
                     "The reviewed commit changed during inspection")
             if args.action == "debug":
@@ -393,12 +451,13 @@ def main():
                 run(command + ["build", *services], approved_env,
                     timeout=3600, capture=False)
                 verify_controls(git_binary, env)
-                require_clean(git_binary, env)
+                recheck_checkout()
                 require(git(git_binary, env, "rev-parse", "HEAD") == head,
                         "The reviewed commit changed during the build")
                 image_ids = built_image_ids(docker, empty_home, approved_env, services)
                 if args.action in {"debug", "adapter"}:
-                    static_check(env)
+                    static_check(env, changes, head)
+                    recheck_checkout()
                     if args.action == "adapter":
                         verify_controls(git_binary, env)
                         adapter = runpy.run_path(str(ROOT / "security/vscode_debug.py"))

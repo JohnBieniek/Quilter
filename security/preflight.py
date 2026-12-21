@@ -963,6 +963,18 @@ def main():
     errors = []
     try:
         snapshot = read_json(ROOT / "security/evidence/reviewed-inputs.json")
+        # Only the debug launcher supplies a separately reviewed set of Python edits.
+        # Keep the committed evidence, freshness checks and all other inputs intact.
+        if sys.argv[1:2] == ["--debug-inputs"]:
+            record = ROOT / ".git/quilter-debug-review"
+            if (len(sys.argv) != 3 or record.is_symlink() or
+                    record.read_text() != hashlib.sha256(sys.argv[2].encode()).hexdigest()):
+                raise ValueError("Debug inputs differ from the local review")
+            _, edits = json.loads(sys.argv[2])
+            for name, digest in edits.items():
+                if not re.fullmatch(r"backend/(main|server/\w+|tests/test_\w+)\.py", name):
+                    raise ValueError("Invalid debug review path")
+                snapshot["files"][name] = digest
         dependencies = read_json(ROOT / "security/evidence/dependency-audit.json")
         images = read_json(ROOT / "security/evidence/reviewed-images.json")
         installer = read_json(ROOT / "security/evidence/reviewed-installer.json")

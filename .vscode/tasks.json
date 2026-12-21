@@ -2,6 +2,14 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Quilter: Review saved backend changes",
+      "type": "process",
+      "command": "${workspaceFolder}/boot",
+      "args": ["review-debug"],
+      "presentation": { "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
       "label": "Quilter: Debug backend tests at cursor",
       "type": "process",
       "command": "${workspaceFolder}/boot",
