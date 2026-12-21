@@ -140,7 +140,7 @@
     "examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
     "examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
     "frontend/src/pages/demo/Viewer.tsx": "867e63e37d60592c3e6418dd43a6afe5a4aa9a3c81b7c58b75320dfa779cea62",
-    "frontend/src/pages/demo/Demo.tsx": "9f90bba0d2249a433c63550b77004aafe903c23f42e3ae95efec1aef32515e99",
+    "frontend/src/pages/demo/Demo.tsx": "70ce39a406ed4d0634db30f208f9eaef88725f945d776b8ded5c66c2ef0641a9",
     "frontend/src/pages/demo/demo.css": "317cba0f1ebb4c159ed129c56f5ea312e846e3e702177627a30b1a197fc2309b",
     "frontend/src/pages/demo/model.ts": "92214a68ed159ed18c9ccc782bd57dbb7076c7f71d83315833b070900388d775",
     "frontend/src/pages/demo/samples.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
@@ -160,12 +160,15 @@
     "frontend/src/pages/demo/real/usb.json": "bdf858b553d84a1457dd03fe2206aa1c3b7ff4e69fe14de2c90f4339b7b6c58c",
     "backend/tests/test_ground.py": "2f946af8ec25ed6cb867aec57930d53844b7348269efbdf652bd4584dbc6158f",
     "backend/tests/test_graph.py": "0acac2ff6bcf40568a05ed09564c80ac51e1400fcc7170240c801c7f73af0fc6",
-    "frontend/src/pages/graphs/Graph.tsx": "befeaa3d0b177336220c8866db635fb1bba93d5a004dada9a5a3eaddea0935ae",
-    "frontend/src/pages/graphs/graph.css": "c425b7a2d8229606494b235c8013c7515916e4e593def67c05db33aa67d7194e",
-    "frontend/src/pages/graphs/graph.test.mjs": "2e3a8a4436e6c8dcec2b5eb6d7726f2fdb882f0bb5f7a0e0bc2a873157f031b4",
+    "frontend/src/pages/graphs/Graph.tsx": "09f03662c6e98d04c6b791beab8875d971ad679fabfa3149dffc9ba44478ece3",
+    "frontend/src/pages/graphs/graph.css": "0dd3fbff889cc4c676d0d2782b0a3f50337d5e37dfa7857b74e761dd8e2aa862",
+    "frontend/src/pages/graphs/graph.test.mjs": "b1e18b4a6cd50ca7773f37594e8ffa8027d5285b378613b99d70e33210bc3eff",
     "frontend/src/pages/graphs/schematic.json": "c98cfd5ff8be0bbbaf89074bcedd36c22a5c8944a86e093a419b8462b34f32b0",
     "backend/server/pins.py": "1c6409908d622802ca23bb9d9ed26f0e36f99cf122e93e0b394c1c8368437f6e",
-    "backend/tests/test_pins.py": "9a04d6db8c083b571a38a3353d29fdd0541edcb7482f90b04ff877b6dd9e09f8"
+    "backend/tests/test_pins.py": "9a04d6db8c083b571a38a3353d29fdd0541edcb7482f90b04ff877b6dd9e09f8",
+    "frontend/src/pages/graphs/Browser.tsx": "d3a3f24eaf74587279c0e0c90f3ca1dd724cefce363786f615e099e2dd9388cf",
+    "frontend/src/pages/graphs/Viewport.tsx": "20c7e79e91b70f2651961276b52e9c989f6abab62ac9bddf2957aa6f46ad5571",
+    "frontend/src/pages/graphs/navigation.ts": "7bc7ee674b35dec25f0b47f8535ce4cda8ea66d956cf89745f5eef5f074e411d"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }

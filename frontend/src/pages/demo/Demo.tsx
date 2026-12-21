@@ -9,6 +9,7 @@ import keyboard from "./real/keyboard.json?raw";
 import { connections, length, moveCorner, optimize, redraw } from "./placement";
 import type { Design, Part } from "./model";
 import { explain } from "./explanations";
+import { keyboardGraph } from "../graphs/navigation";
 import Graph from "../graphs/Graph";
 import schematic from "../graphs/schematic.json?raw";
 import Viewer from "./Viewer";
@@ -24,7 +25,11 @@ function faultySchematic() {
   layout.traceLength = length(layout);
   return JSON.stringify(example, null, 2);
 }
-const graphSamples = { "Connector schematic": schematic, "Missing power & wrong signal": faultySchematic() };
+const keyboardSample = keyboardGraph(keyboard);
+const graphSamples = {
+  "Connector schematic": schematic, "59% keyboard": keyboardSample,
+  "Missing power & wrong signal": faultySchematic(),
+};
 const demos = { "Motor controller": motor, "Air sensor": sensor, "Power module": power };
 const boards = { "4-port USB hub": usb, "I²C servo controller": servo, "Solar charge controller": solar, "59% keyboard": keyboard };
 const credits = [
@@ -42,7 +47,7 @@ export default function Demo({ active, real = false, graphs = false }: { active:
   const initialized = useRef(false);
   const file = useRef<HTMLInputElement>(null);
   const [source, setSource] = useState(initial);
-  const credit = credits.find(([text]) => text === source);
+  const credit = credits.find(([text]) => text === (source === keyboardSample ? keyboard : source));
   const [result, setResult] = useState<Design>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -113,10 +118,10 @@ export default function Demo({ active, real = false, graphs = false }: { active:
         <button key={name} disabled={busy} aria-pressed={source === text}
           onClick={() => submit(text)}>{name}</button>)}
     </div>
-    {credit && !graphs && <p className="credit">
+    {credit && <p className="credit">
       <a href={archive + credit[2]} target="_blank" rel="noreferrer">PCBench source ↗</a> · {credit[1]} ·
-      {" "}Simplified footprints and trace centerlines. Toggle Top or Bottom to isolate a side.
-      Copper pours and electrical checks are omitted.
+      {graphs ? " Pin IDs are inferred from trace contacts. Vias and copper pours are omitted from checks." :
+        " Simplified footprints and trace centerlines. Toggle Top or Bottom to isolate a side. Copper pours and electrical checks are omitted."}
     </p>}
     {editing && <section className="editor">
       <textarea aria-label="PCB JSON" spellCheck={false} value={source} disabled={busy}
