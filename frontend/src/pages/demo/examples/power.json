@@ -3,7 +3,8 @@
     "name": "Power Module",
     "width": 80,
     "height": 36,
-    "units": "mm"
+    "units": "mm",
+    "ground": {"layer":"bottom","reference":"J1"}
   },
   "candidates": [
     {
@@ -13,11 +14,11 @@
       "traceLength": 312.5,
       "components": [
         {"id":"J1","type":"Input","x":3,"y":10,"width":9,"height":16},
-        {"id":"U1","type":"Regulator","x":22,"y":11,"width":16,"height":14},
+        {"id":"U1","critical":true,"type":"Regulator","x":22,"y":11,"width":16,"height":14},
         {"id":"L1","type":"Inductor","x":46,"y":9,"width":18,"height":18},
         {"id":"J2","type":"Output","x":69,"y":10,"width":8,"height":16},
         {"id":"C1","type":"Capacitor","x":14,"y":4,"width":6,"height":6},
-        {"id":"C2","type":"Capacitor","x":14,"y":26,"width":6,"height":6},
+        {"id":"C2","critical":true,"type":"Capacitor","x":14,"y":26,"width":6,"height":6},
         {"id":"R1","type":"Feedback","x":34,"y":6,"width":9,"height":7}
       ],
       "traces": [
@@ -27,8 +28,8 @@
         {"net":"OUT","layer":"top","points":[[60,15],[73,15]]},
         {"net":"FB","layer":"top","points":[[38,9],[44,3],[66,3],[73,10]]},
         {"net":"FB","layer":"bottom","points":[[38,9],[30,17]]},
-        {"net":"GND","layer":"bottom","points":[[9,22],[16,29],[60,29],[70,19]]},
-        {"net":"GND","layer":"bottom","points":[[30,24],[30,29]]}
+        {"net":"GND","layer":"bottom","points":[[9,22],[16,29],[30,29],[60,29],[70,19]],"owners":["J1","C2",null,null,"J2"]},
+        {"net":"GND","layer":"bottom","points":[[30,24],[30,29]],"owners":["U1",null]}
       ],
       "violations": [
         {

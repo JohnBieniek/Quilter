@@ -1,6 +1,6 @@
 import { type PointerEvent, useId, useRef, useState } from "react";
 import type { Board, Candidate, Part } from "./model";
-import { type connections, editable, footprint, move } from "./placement";
+import { type connections, editable, footprint, groundPath, move } from "./placement";
 
 type Corner = { trace: number; index: number; x: number; y: number };
 
@@ -25,6 +25,8 @@ export default function Viewer({ board, layout, selected, select, change, anchor
   const visible = layout.components.filter(p => !p.side || layers[p.side]);
   const parts = selected && visible.includes(selected)
     ? [...visible.filter(p => p !== selected), selected] : visible;
+  const path = groundPath(layout, selected);
+  const showPath = path.length > 0 && board.ground && layers[board.ground.layer];
   const conflicts = new Set(layout.overlaps.flat());
   const vw = width * 1.12 / zoom;
   const vh = height * 1.12 / zoom;
@@ -90,6 +92,13 @@ export default function Viewer({ board, layout, selected, select, change, anchor
         </button>)}
       <button className="export" onClick={download}>↓ SVG</button>
     </div>
+    {layout.groundTree && <div className="ground-key">
+      <span>◆ Critical</span><span>✓ Grounded</span><span>! Missing GND</span>
+      {selected?.critical && <strong role="status">{selected.id} {path.length
+        ? showPath ? `→ ${board.ground?.layer} GND → ${board.ground?.reference}`
+          : `· Enable ${board.ground?.layer} to see the GND path`
+        : "· No ground path"}</strong>}
+    </div>}
     <svg ref={svg} viewBox={view} aria-label={board.name + " layout " + layout.id}
       onPointerDown={event => {
         if (event.button || drag.current) return;
@@ -155,12 +164,14 @@ export default function Viewer({ board, layout, selected, select, change, anchor
         const { w, h, cx, cy } = footprint(part);
         const size = Math.min(w, h);
         const color = selected === part ? "#fcff81" : conflicts.has(part.id) ? "#ff7979" : part.side === "bottom" ? "#91ccff" : "#c4ded2";
-        return <g key={part.id} data-part={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type}
+        const state = part.critical ? ` · Critical · ${part.groundNode == null ? "Missing GND" : "Grounded"}` : "";
+        const badge = Math.min(size * .23, unit * 2);
+        return <g key={part.id} data-part={part.id} role="button" tabIndex={0} aria-label={part.id + " " + part.type + state}
           aria-pressed={selected === part} onClick={() => select(part.id)}
           onKeyDown={e => {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(part.id); }
           }}>
-          <title>{part.id} · {part.type} · {part.x}, {part.y} mm</title>
+          <title>{part.id} · {part.type}{state} · {part.x}, {part.y} mm</title>
           <rect x={part.x} y={part.y} width={w} height={h} rx={size*.08}
             fill={selected === part ? "#47492a" : part.side === "bottom" ? "#102f4c" : "#101d25"} fillOpacity={part.side && selected !== part ? .83 : 1} stroke={color} strokeWidth={size*.05}/>
           <g transform={`translate(${cx} ${cy}) rotate(${part.rotation})`}>
@@ -173,8 +184,21 @@ export default function Viewer({ board, layout, selected, select, change, anchor
           {layers.labels && <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central"
             fontFamily="monospace" fill={color} fontWeight="bold"
             fontSize={Math.min(h*.45, w*1.25/part.id.length, unit*3)}>{part.id}</text>}
+          {part.critical && <g transform={`translate(${part.x+w-badge*.3} ${part.y+badge*.3}) scale(${badge})`}>
+            <path d="M0 -1.2 L1.2 0 0 1.2 -1.2 0Z" fill={part.groundNode == null ? "#ff8585" : "#63ffcd"}
+              stroke="#071820" strokeWidth=".15"/>
+            <path d={part.groundNode == null ? "M0 -.5 V.12 M0 .42 V.55" : "M-.5 0 L-.14 .38 .5 -.38"}
+              fill="none" stroke="#071820" strokeWidth=".23" strokeLinecap="round"/>
+          </g>}
         </g>;
       })}
+      {showPath && <g pointerEvents="none" fill="none" strokeLinejoin="round" strokeLinecap="round">
+        <polyline points={path.join(" ")} stroke="#052924" strokeWidth={unit*1.65}/>
+        <polyline points={path.join(" ")} stroke="#63ffcd" strokeWidth={unit*.9}/>
+        {[path[0], path[path.length-1]].map(([x,y], i) =>
+          <circle key={i} cx={x} cy={y} r={unit*1.1} fill={i ? "#63ffcd" : "#fcff81"}
+            stroke="#052924" strokeWidth={unit*.4}/>)}
+      </g>}
       {layers.corners && layout.traces.map((trace, i) => layers[trace.layer] &&
         trace.points.map(([x, y], j) => editable(anchors[i], j) &&
           <circle key={i + "-" + j} data-corner={j}

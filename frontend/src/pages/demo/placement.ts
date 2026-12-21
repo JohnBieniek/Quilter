@@ -126,6 +126,17 @@ function distance([x, y]: Point, [u, v]: Point) {
   return Math.hypot(x - u, y - v);
 }
 
+export function groundPath(layout: Candidate, part?: Part): Point[] {
+  const path: Point[] = [];
+  let node = part?.groundNode;
+  while (layout.groundTree && node != null) {
+    const entry: [number, number, number | null] = layout.groundTree[node];
+    path.push(layout.traces[entry[0]].points[entry[1]]);
+    node = entry[2];
+  }
+  return path;
+}
+
 export function length(layout: Candidate) {
   let total = 0;
   for (const { points } of layout.traces) {

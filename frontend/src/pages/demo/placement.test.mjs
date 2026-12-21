@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { connections, length, move, moveCorner, optimize, redraw } from "./placement.ts";
+import { connections, groundPath, length, move, moveCorner, optimize, redraw } from "./placement.ts";
 
 function sample(name) {
   const data = JSON.parse(readFileSync(new URL(`./examples/${name}.json`, import.meta.url), "utf8"));
@@ -55,9 +55,32 @@ test("moving across another part preserves ownership and updates conflicts", () 
   assert.deepEqual(redraw(layout, anchors, layout.components), layout);
 });
 
+test("the selected ground route follows the pad and shared junction after edits", () => {
+  const { board, candidates: [layout] } = sample("power");
+  const i = layout.traces.findIndex(t => t.net === "GND");
+  layout.groundTree = [[i, 0, null], [i, 1, 0], [i, 2, 1], [i+1, 0, 2]];
+  const part = layout.components.find(p => p.id === "U1");
+  part.groundNode = 3;
+  const edited = moveCorner(board, connections(layout), i, 2, 31, 32);
+  const parts = layout.components.map(p => p === part ? move(board, p, 23, 11) : p);
+  const result = redraw(layout, edited, parts);
+  assert.deepEqual(groundPath(result, part), [[31,24],[31,32],[16,29],[9,22]]);
+  assert.deepEqual(groundPath(result, { ...part, groundNode: null }), []);
+  assert.equal(result.errors, result.overlaps.length);
+});
+
+// Exercise inferred taps on legacy layouts without an explicit junction.
+function withoutJunction(name) {
+  const data = sample(name);
+  const trunk = data.candidates[0].traces.find(t => t.net === "GND");
+  trunk.points.splice(2, 1);
+  trunk.owners.splice(2, 1);
+  return data;
+}
+
 for (const name of ["power", "sensor"]) {
   test(`${name} GND branch stays on its original segment through drag and optimization`, () => {
-    const { board, candidates: [layout] } = sample(name);
+    const { board, candidates: [layout] } = withoutJunction(name);
     const anchors = connections(layout);
     const [trunk, branch] = layout.traces.filter(t => t.net === "GND");
     const fraction = (branch.points[1][0] - trunk.points[1][0]) /
@@ -75,7 +98,7 @@ for (const name of ["power", "sensor"]) {
 }
 
 test("a different net, layer or near miss does not create a junction", () => {
-  const { board, candidates: [layout] } = sample("power");
+  const { board, candidates: [layout] } = withoutJunction("power");
   const branch = layout.traces.at(-1);
   layout.traces.push({ ...branch, net: "VIN" }, { ...branch, layer: "top" },
     { ...branch, points: [[30,24], [30,29.001]] });
@@ -85,7 +108,7 @@ test("a different net, layer or near miss does not create a junction", () => {
 });
 
 test("moving a Power Module bend keeps the GND tap through optimization", () => {
-  const { board, candidates: [layout] } = sample("power");
+  const { board, candidates: [layout] } = withoutJunction("power");
   layout.overlaps = [["U1", "R1"]];
   layout.errors = 1;
   const paths = connections(layout);

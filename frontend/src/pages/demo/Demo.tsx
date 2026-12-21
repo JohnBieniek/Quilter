@@ -151,7 +151,9 @@ function Review({ design: { board, candidates }, sample }: { design: Design; sam
   }
 
   const part = layout.components.find(p => p.id === id);
-  const count = layout.violations.length + layout.overlaps.length;
+  const critical = layout.components.filter(p => p.critical);
+  const missing = critical.filter(p => p.groundNode == null);
+  const count = layout.violations.length + layout.overlaps.length + missing.length;
 
   return <>
     <header>
@@ -203,7 +205,7 @@ function Review({ design: { board, candidates }, sample }: { design: Design; sam
         <h3>Inspector</h3>
         <select aria-label="Select component" value={id} onChange={e => select(e.target.value)}>
           <option value="">Board overview</option>
-          {layout.components.map(p => <option key={p.id} value={p.id}>{p.id} · {p.type}</option>)}
+          {layout.components.map(p => <option key={p.id} value={p.id}>{p.id} · {p.type}{p.critical && " · Critical"}</option>)}
         </select>
         {part ? <>
           <h2>{part.id}</h2>
@@ -215,8 +217,22 @@ function Review({ design: { board, candidates }, sample }: { design: Design; sam
             <dt>Rotation</dt><dd>{part.rotation}°</dd>
           </dl>
         </> : <p>Pick a component on the board or from the list to see its dimensions and position.</p>}
+        {board.ground && critical.length > 0 && <>
+          <h3>Critical grounding · {critical.length - missing.length}/{critical.length}</h3>
+          <p>Select a part to trace {board.ground.layer} GND to {board.ground.reference}.</p>
+          <div className="ground-list">
+            {critical.map(p => <button key={p.id} aria-pressed={part === p} onClick={() => select(p.id)}
+              className={p.groundNode == null ? "bad" : "ok"}>
+              {p.id} {p.groundNode == null ? "· Missing GND" : "✓"}
+            </button>)}
+          </div>
+          <small>Checks declared pads and shared GND points only. Vias and copper pours are omitted.</small>
+        </>}
         <h3>Design checks · {count}</h3>
         {!count && <p className="ok">✓ No overlaps or reported issues</p>}
+        {missing.map(p => <p className="bad" key={p.id}>
+          <button onClick={() => select(p.id)}>{p.id}</button> has no {board.ground?.layer} GND path to {board.ground?.reference}.
+        </p>)}
         {layout.overlaps.slice(0, 200).map(([a, b], i) => <p key={i} className="bad">
           <button onClick={() => select(a)}>{a}</button> overlaps <button onClick={() => select(b)}>{b}</button>
         </p>)}

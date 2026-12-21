@@ -105,3 +105,9 @@
   .navigation strong { width: 100%; padding-top: 10px; }
   .navigation a { padding: 10px 0; }
 }
+
+.demo .ground-key, .demo .ground-list { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; }
+.demo .ground-key { padding-inline: 14px; font-size: 13px; color: #c6d4df; }
+.demo .ground-key span:nth-child(2) { color: #63ffcd; }
+.demo .ground-key span:nth-child(3) { color: #ff8585; }
+.demo .ground-key strong { margin-left: auto; color: white; }

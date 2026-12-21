@@ -1,5 +1,6 @@
 """Validate the demo interchange format. Geometry uses integer micrometres."""
 import json
+from collections import defaultdict, deque
 from decimal import Decimal, InvalidOperation
 from itertools import combinations
 
@@ -72,7 +73,9 @@ def check_parts(candidate, path, width, height):
     sides = {}
     seen = set()
     for part, p in items(candidate["components"], path + ".components", 200):
-        fields(part, p, "id type x y width height", "rotation side")
+        fields(part, p, "id type x y width height", "rotation side critical")
+        if type(part.get("critical", False)) is not bool:
+            raise DesignError(f"{p}.critical must be a boolean.")
         identify(part, p, seen)
         label(part["type"], p + ".type")
         side = part.get("side", "top")
@@ -101,12 +104,70 @@ def check_parts(candidate, path, width, height):
     return boxes
 
 
+def check_ground(candidate, path, ground, boxes):
+    critical = [part for part in candidate["components"] if part.get("critical")]
+    if not critical:
+        return 0
+    if not ground or ground["reference"] not in boxes:
+        raise DesignError(f"{path} needs a board.ground reference component.")
+    reference = ground["reference"]
+    if any(part["id"] == reference for part in critical):
+        raise DesignError(f"{path} cannot use a critical component as its own ground reference.")
+
+    # Only explicit GND vertices join. A footprint crossing is not a pad.
+    edges = defaultdict(list)
+    pads = defaultdict(list)
+    locations = {}
+    owners = {}
+    for i, trace in enumerate(candidate["traces"]):
+        if trace["net"] != "GND" or trace["layer"] != ground["layer"]:
+            continue
+        previous = None
+        for j, point in enumerate(trace["points"]):
+            vertex = tuple(point)
+            owner = trace["owners"][j] if "owners" in trace else None
+            if vertex in owners and owners[vertex] != owner:
+                raise DesignError(f"{path}.traces[{i}] has inconsistent GND pad ownership.")
+            owners[vertex] = owner
+            locations[vertex] = [i, j]
+            if owner is not None:
+                pads[owner].append(vertex)
+            if previous is not None:
+                edges[previous].append(vertex)
+                edges[vertex].append(previous)
+            previous = vertex
+
+    # Store a single tree toward the reference. Point indices follow live edits
+    # and keep shared routes linear in the number of trace points.
+    queue = deque(dict.fromkeys(pads[reference]))
+    indices = {vertex: i for i, vertex in enumerate(queue)}
+    tree = [[*locations[v], None] for v in indices]
+    while queue:
+        vertex = queue.popleft()
+        for neighbor in edges[vertex]:
+            if neighbor not in indices:
+                indices[neighbor] = len(tree)
+                tree.append([*locations[neighbor], indices[vertex]])
+                queue.append(neighbor)
+    candidate["groundTree"] = tree
+    missing = 0
+    for part in critical:
+        part["groundNode"] = min((indices[v] for v in pads[part["id"]] if v in indices), default=None)
+        if part["groundNode"] is None:
+            missing += 1
+    return missing
+
+
 def review(source, reject_constant):
     data = json.loads(source, object_pairs_hook=unique_fields,
                       parse_constant=reject_constant, parse_float=decimal_value)
     fields(data, "design", "board candidates")
     board = data["board"]
-    fields(board, "board", "name width height units")
+    fields(board, "board", "name width height units", "ground")
+    if "ground" in board:
+        fields(board["ground"], "board.ground", "layer reference")
+        label(board["ground"]["layer"], "board.ground.layer", ("top", "bottom"))
+        label(board["ground"]["reference"], "board.ground.reference")
     label(board["name"], "board.name")
     label(board["units"], "board.units", ("mm",))
     width = number(board["width"], "board.width", 1)
@@ -150,7 +211,8 @@ def review(source, reject_constant):
             label(issue["type"], p + ".type")
             label(issue["severity"], p + ".severity", ("error", "warning"))
             label(issue["message"], p + ".message")
-        candidate["errors"] = len(candidate["overlaps"]) + sum(
+        ground_errors = check_ground(candidate, path, board.get("ground"), boxes)
+        candidate["errors"] = ground_errors + len(candidate["overlaps"]) + sum(
             issue["severity"] == "error" for issue in candidate["violations"]
         )
     data["candidates"].sort(key=lambda c: (
