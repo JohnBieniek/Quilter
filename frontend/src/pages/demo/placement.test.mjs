@@ -86,6 +86,8 @@ test("a different net, layer or near miss does not create a junction", () => {
 
 test("moving a Power Module bend keeps the GND tap through optimization", () => {
   const { board, candidates: [layout] } = sample("power");
+  layout.overlaps = [["U1", "R1"]];
+  layout.errors = 1;
   const paths = connections(layout);
   const i = layout.traces.findIndex(t => t.net === "GND");
   const edited = moveCorner(board, paths, i, 2, 52, 32);
