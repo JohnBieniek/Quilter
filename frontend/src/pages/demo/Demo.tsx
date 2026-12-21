@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import motor from "./examples/motor.json?raw";
 import sensor from "./examples/sensor.json?raw";
 import power from "./examples/power.json?raw";
-import { connections, length, optimize, redraw } from "./placement";
+import { connections, length, moveCorner, optimize, redraw } from "./placement";
 import type { Design, Part } from "./model";
 import Viewer from "./Viewer";
 import "./demo.css";
@@ -116,12 +116,14 @@ function Review({ design: { board, candidates } }: { design: Design }) {
   const [status, setStatus] = useState("");
   const original = candidates[index];
   const layout = layouts[index];
-  const anchors = useMemo(() => connections(original), [original]);
+  const [routes, setRoutes] = useState(() => candidates.map((): ReturnType<typeof connections> | undefined => undefined));
+  const anchors = useMemo(() => routes[index] ?? connections(original), [routes, index, original]);
   const drawn = useMemo(() => length(layout), [layout]);
 
-  function update(parts: Part[], optimized = false) {
+  function update(parts: Part[], optimized = false, route = routes[index]) {
+    if (route !== routes[index]) setRoutes(routes.map((item, i) => i === index ? route : item));
     const changed = parts.some((p, i) => p.x !== original.components[i].x || p.y !== original.components[i].y);
-    const next = changed ? redraw(original, anchors, parts) : original;
+    const next = changed || route ? redraw(original, route ?? anchors, parts) : original;
     setLayouts(layouts.map((item, i) => i === index ? next : item));
     const moved = parts.filter((p, i) => p.x !== layout.components[i].x || p.y !== layout.components[i].y);
     setStatus(optimized ? moved.length ? `Moved ${moved.length} of ${parts.length} parts` : "No improvement found" : "");
@@ -138,7 +140,11 @@ function Review({ design: { board, candidates } }: { design: Design }) {
       <small>{layout.traces.length} traces</small>
       <button className="primary optimize" disabled={!layout.components.length}
         onClick={() => update(optimize(board, layout, anchors), true)}>Optimize placement</button>
-      <button disabled={layout === original} onClick={() => update(original.components)}>Reset layout</button>
+      <button disabled={layout === original} onClick={() => {
+        setRoutes(routes.map((item, i) => i === index ? undefined : item));
+        setLayouts(layouts.map((item, i) => i === index ? original : item));
+        setStatus("");
+      }}>Reset layout</button>
     </header>
     <div className="workspace">
       <section className="panel">
@@ -160,12 +166,14 @@ function Review({ design: { board, candidates } }: { design: Design }) {
         </details>
       </section>
       <div className="board">
-        <Viewer key={layout.id} board={board} layout={layout} selected={part} select={select} change={update}/>
+        <Viewer key={layout.id} board={board} layout={layout} selected={part} select={select} change={update}
+          anchors={anchors} bend={(trace, corner, x, y) =>
+            update(layout.components, false, moveCorner(board, anchors, trace, corner, x, y))}/>
         <div className="tools">
           <b>Drawn paths · {drawn} mm</b>
           <span role="status">{status}</span>
         </div>
-        <small>Drag parts to adjust inferred connections. Optimize favors fewer overlaps, then shorter paths.
+        <small>Drag parts or the dots at wire bends. Toggle Corners to hide the dots. Optimize favors fewer overlaps, then shorter paths.
           Edits apply to this preview and SVG. The JSON stays unchanged.</small>
       </div>
       <section className="panel inspector">

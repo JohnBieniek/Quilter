@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { connections, length, move, optimize, redraw } from "./placement.ts";
+import { connections, length, move, moveCorner, optimize, redraw } from "./placement.ts";
 
 function sample(name) {
   const data = JSON.parse(readFileSync(new URL(`./examples/${name}.json`, import.meta.url), "utf8"));
@@ -82,4 +82,38 @@ test("a different net, layer or near miss does not create a junction", () => {
   const parts = layout.components.map(p => p.id === "C2" ? move(board, p, 24, 2) : p);
   const result = redraw(layout, connections(layout), parts);
   assert.deepEqual(result.traces.slice(-3), layout.traces.slice(-3));
+});
+
+test("moving a Power Module bend keeps the GND tap through optimization", () => {
+  const { board, candidates: [layout] } = sample("power");
+  const paths = connections(layout);
+  const i = layout.traces.findIndex(t => t.net === "GND");
+  const edited = moveCorner(board, paths, i, 2, 52, 32);
+  const preview = redraw(layout, edited, layout.components);
+  for (const parts of [layout.components, optimize(board, preview, edited)]) {
+    const result = redraw(layout, edited, parts);
+    const [, [x, y], bend] = result.traces[i].points;
+    assert.deepEqual(bend, [52, 32]);
+    const [u, v] = result.traces[i+1].points[1];
+    assert.ok(Math.abs(u - x - (52-x)*14/44) < 1e-9);
+    assert.ok(Math.abs(v - y - (32-y)*14/44) < 1e-9);
+  }
+  assert.deepEqual(redraw(layout, paths, layout.components), layout);
+  assert.equal(moveCorner(board, paths, i, 0, 1, 1), paths);
+  assert.equal(moveCorner(board, paths, i, 1, 1, 1), paths);
+});
+
+test("shared bends and branches move together within bounds on their own layer", () => {
+  const { board, candidates: [layout] } = sample("power");
+  layout.components = [];
+  const trace = { net: "GND", layer: "bottom", points: [[1,1],[5,1],[9,1],[12,5]] };
+  const branch = { ...trace, points: [[5,1],[5,8]] };
+  layout.traces = [trace, branch, { ...branch, layer: "top" },
+    { ...trace, points: [[7,1],[7,8]] }];
+  const paths = moveCorner(board, connections(layout), 0, 1, -1, 38);
+  const result = redraw(layout, paths, []);
+  assert.deepEqual(result.traces[0].points[1], [0,36]);
+  assert.deepEqual(result.traces[1].points[0], [0,36]);
+  assert.deepEqual(result.traces[2].points[0], [5,1]);
+  assert.deepEqual(result.traces[3].points[0], [4.5,18.5]);
 });

@@ -1,19 +1,23 @@
 import { useRef, useState } from "react";
 import type { Board, Candidate, Part } from "./model";
-import { footprint, move } from "./placement";
+import { type connections, editable, footprint, move } from "./placement";
+
+type Corner = { trace: number; index: number; x: number; y: number };
 
 type Props = {
+  anchors: ReturnType<typeof connections>;
+  bend: (trace: number, index: number, x: number, y: number) => void;
   change: (parts: Part[]) => void;
   board: Board; layout: Candidate; selected?: Part; select: (id: string) => void;
 };
 
-export default function Viewer({ board, layout, selected, select, change }: Props) {
+export default function Viewer({ board, layout, selected, select, change, anchors, bend }: Props) {
   const { width, height } = board;
   const svg = useRef<SVGSVGElement>(null);
-  const drag = useRef<{ pointer: number; x: number; y: number; part?: Part } | null>(null);
+  const drag = useRef<{ pointer: number; x: number; y: number; part?: Part; corner?: Corner } | null>(null);
   const [zoom, setZoom] = useState(1);
   const [center, setCenter] = useState({ x: width / 2, y: height / 2 });
-  const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true });
+  const [layers, setLayers] = useState({ top: true, bottom: true, labels: true, grid: true, corners: true });
   const [cursor, setCursor] = useState("");
   const unit = Math.min(width, height) / 60;
   const parts = selected ? [...layout.components.filter(p => p !== selected), selected] : layout.components;
@@ -36,6 +40,7 @@ export default function Viewer({ board, layout, selected, select, change }: Prop
     copy.setAttribute("viewBox", `0 0 ${width} ${height}`);
     copy.setAttribute("width", `${width}mm`);
     copy.setAttribute("height", `${height}mm`);
+    copy.querySelectorAll("[data-corner]").forEach(element => element.remove());
     copy.querySelectorAll("[tabindex]").forEach(element => element.removeAttribute("tabindex"));
     const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],
       { type: "image/svg+xml" }));
@@ -48,7 +53,7 @@ export default function Viewer({ board, layout, selected, select, change }: Prop
 
   return <section className="viewer">
     <div className="tools">
-      {(["top", "bottom", "labels", "grid"] as const).map(key =>
+      {(["top", "bottom", "labels", "grid", "corners"] as const).map(key =>
         <button key={key} aria-pressed={layers[key]} onClick={() =>
           setLayers({ ...layers, [key]: !layers[key] })}>
           <i className={key} />{key}
@@ -58,11 +63,19 @@ export default function Viewer({ board, layout, selected, select, change }: Prop
     <svg ref={svg} viewBox={view} aria-label={board.name + " layout " + layout.id}
       onPointerDown={event => {
         if (event.button || drag.current) return;
+        const handle = (event.target as Element).closest("[data-corner]");
+        let corner: Corner | undefined;
+        if (handle) {
+          const trace = Number(handle.getAttribute("data-trace"));
+          const index = Number(handle.getAttribute("data-corner"));
+          const [x, y] = layout.traces[trace].points[index];
+          corner = { trace, index, x, y };
+        }
         const target = (event.target as Element).closest("[data-part]");
         const part = layout.components.find(p => p.id === target?.getAttribute("data-part"));
         if (part) select(part.id);
         event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, part };
+        drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, part, corner };
       }}
       onLostPointerCapture={event => {
         if (drag.current?.pointer === event.pointerId) drag.current = null;
@@ -79,7 +92,10 @@ export default function Viewer({ board, layout, selected, select, change }: Prop
         if (!start || start.pointer !== event.pointerId) return;
         const dx = (start.x - x) / matrix.a;
         const dy = (start.y - y) / matrix.d;
-        if (start.part) {
+        if (start.corner) {
+          const c = start.corner;
+          bend(c.trace, c.index, c.x - dx, c.y - dy);
+        } else if (start.part) {
           const part = start.part;
           const next = move(board, part, part.x - dx, part.y - dy);
           change(layout.components.map(p => p.id === part.id ? next : p));
@@ -131,6 +147,14 @@ export default function Viewer({ board, layout, selected, select, change }: Prop
             fontSize={Math.min(h*.45, w*1.25/part.id.length, unit*3)}>{part.id}</text>}
         </g>;
       })}
+      {layers.corners && layout.traces.map((trace, i) => layers[trace.layer] &&
+        trace.points.map(([x, y], j) => editable(anchors[i], j) &&
+          <circle key={i + "-" + j} data-trace={i} data-corner={j} cx={x} cy={y}
+            r={unit * .85 / Math.sqrt(zoom)} fill="#091520"
+            stroke={trace.layer === "top" ? "#ffbf62" : "#69caff"}
+            strokeWidth={unit * .36 / Math.sqrt(zoom)}>
+            <title>Drag {trace.net} bend · {trace.layer}</title>
+          </circle>))}
     </svg>
     <div className="tools">
       <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => scale(zoom / 2)}>−</button>

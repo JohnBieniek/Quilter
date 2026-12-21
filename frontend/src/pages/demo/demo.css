@@ -73,6 +73,8 @@
 .demo .board { min-width: 0; }
 .demo svg [role=button] { cursor: move; }
 .demo svg [role=button]:is(:hover,:focus) rect { stroke: white; fill: #30485c; }
+.demo svg [data-corner] { cursor: grab; }
+.demo svg [data-corner]:hover { fill: white; stroke: white; }
 .demo polyline:hover { stroke: white; }
 .demo select { width: 100%; margin-bottom: 12px; }
 .demo dl { display: grid; grid-template-columns: auto 1fr; gap: 6px; font-size: 13px; }

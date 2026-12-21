@@ -134,16 +134,16 @@
     "examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
     "examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
     "examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
-    "frontend/src/pages/demo/Viewer.tsx": "e7afaa73d63cf38fc8c708ee8e3dd7abfffba04d47c1e7aec6c4f8555fe0da33",
-    "frontend/src/pages/demo/Demo.tsx": "6fc0e1aeda71b4ebcf85752d81c7f4ef96f609a081280ac03843c48812dd764a",
-    "frontend/src/pages/demo/demo.css": "f602c1e7c2e8321be8336c7f2b36477d7e6cb2645fed94256649e64a68d61c06",
+    "frontend/src/pages/demo/Viewer.tsx": "5a0601173a928237d4b50343a2dc88805a44609c584bc945c06ab410b2654d32",
+    "frontend/src/pages/demo/Demo.tsx": "b584a0f68a7836c06ae129a725fd54e167ffb01bac44fc15a5b2e4a16f298ef8",
+    "frontend/src/pages/demo/demo.css": "567bcc02a8532008d8bc5e1b2b83ff76480b62daf211063937948912765ac9a9",
     "frontend/src/pages/demo/model.ts": "7f31549f2d314bf2a58b93bf85dbb5ec346b6be2fc594b1471e03a4be7ea2ffd",
     "frontend/src/pages/demo/samples.d.ts": "e5ab09dee12f47f9f93f85134d9d64ce832f60fdfe4135f36644bdcade058c6a",
     "frontend/src/pages/demo/examples/sensor.json": "847157d321785345bae18256e9abfd9b55725b86843279ecbe61d2b7e260a663",
     "frontend/src/pages/demo/examples/motor.json": "2149a2c6a2331bd3bd73ff70cc27c4f5f202ac30391a6ff55565236af73ee677",
     "frontend/src/pages/demo/examples/power.json": "5b69647bd57f8b33618efd966d08409d11b670bc0acc4c85752d87875f66902d",
-    "frontend/src/pages/demo/placement.ts": "2e07319746fb320fe35457bbfbbbea8a3e9364b3f419190b61df79301fe1f8ce",
-    "frontend/src/pages/demo/placement.test.mjs": "5107f3f14a59af08322a8930afbe89cee4d18e352bcf43a962dff949df9b5d97"
+    "frontend/src/pages/demo/placement.ts": "d5d2af78c13c9cb221d97b2aa3b11ee133042e3506226000d79cb88ff4998147",
+    "frontend/src/pages/demo/placement.test.mjs": "a1276f1f31461538f823040d68afb32f4769d8f94999cb0b69a99607fce59c34"
   },
   "reviewNote": "Remote-only launcher and verification reviewed; running Codespace artifacts verified at commit6f2822b. Historical advisory capture timestamps unchanged. No application build or server execution on the user PC."
 }
