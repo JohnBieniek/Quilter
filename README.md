@@ -29,7 +29,13 @@ python3 -I -B security/remote_dev.py stop --codespace quilter-g47g5944r53vgqp
 
 ## Debug backend tests
 
-In the private Codespace, put the cursor on an executable line inside a test, then choose **Terminal → Run Task → Quilter: Debug backend tests at cursor**. Try the assertion in `test_ranking` and type `p result` at the `(Pdb)` prompt. The task runs the selected test file. Choosing a line in `backend/server/*.py` runs both test files.
+In the private Codespace, click beside an executable line in either test file to set a red breakpoint. Select **Run and Debug → Quilter: Debug backend tests** and press **F5**. Both test files run. Use **Variables** to inspect locals, **F10** to step over and **Debug Console** for output. Stop debugging before editing. The checkout must be clean and reviewed.
+
+The launcher copies only hash-checked Python sources from the Codespace Python Debugger extension (debugpy 1.8.20) to temporary container storage. The adapter communicates over standard input and output without publishing ports. If the extension changes those files, review the new version before updating the digest.
+
+### Optional terminal debugger
+
+For terminal debugging, put the cursor on an executable line inside a test, then choose **Terminal → Run Task → Quilter: Debug backend tests at cursor**. Try the assertion in `test_ranking` and type `p result` at the `(Pdb)` prompt. The task runs the selected test file. Choosing a line in `backend/server/*.py` runs both test files.
 
 The task uses Python’s terminal debugger. VS Code gutter breakpoints do not apply. Use `n` to step over, `s` to step into, `l` to list source, `c` to continue and `q` to quit. After the summary, pdb returns to the start. Quit before editing code.
 

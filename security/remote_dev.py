@@ -1,7 +1,7 @@
 """Run the reviewed development stack only inside its authenticated Codespace.
 
 This is an accidental-local-execution guard, not host attestation. Connect to the
-named Codespace through authenticated GitHub SSH before invoking it. Build/start/debug
+named Codespace through authenticated GitHub SSH before invoking it. Build/start/debug/adapter
 require an explicitly reviewed commit; neither changes the local preflight's
 execution policy. Start builds first, then starts only those local images.
 The source mounts support automatic reload: stop before making unreviewed edits.
@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import socket
 import subprocess
 import sys
@@ -31,7 +32,7 @@ SENTINEL = "__CONFIG_INSPECTION_ONLY__"
 APPROVAL = "review-cleared"
 POLICY_BLOCKER = "Builds remain prohibited by the current user instruction"
 CONTROL_FILES = (
-    "boot", "security/remote_dev.py", "security/preflight.py",
+    "boot", "security/remote_dev.py", "security/vscode_debug.py", "security/preflight.py",
     "docker-compose.yml", "security/empty.env",
 )
 
@@ -66,7 +67,7 @@ def trusted_binary(name):
 
 def run(command, env, *, timeout=60, capture=True):
     result = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
-                            capture_output=capture, text=True, encoding="utf-8",
+                            capture_output=capture, stdout=None if capture else sys.stderr, text=True, encoding="utf-8",
                             errors="strict", timeout=timeout, check=False)
     if result.returncode:
         detail = (result.stderr or "").strip()[:2000] if capture else ""
@@ -124,8 +125,8 @@ def verify_location(args, git_binary, env):
     if args.commit:
         require(re.fullmatch(r"[a-f\d]{40}", args.commit) is not None and
                 head == args.commit, "HEAD differs from the explicitly reviewed commit")
-    require(args.action not in {"build", "start", "debug"} or bool(args.commit),
-            "Build/start/debug require --commit with the full, source-reviewed commit")
+    require(args.action not in {"build", "start", "debug", "adapter"} or bool(args.commit),
+            "Build/start/debug/adapter require --commit with the full, source-reviewed commit")
     return head
 
 
@@ -344,7 +345,7 @@ def debug_command(location):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug"),
+    parser.add_argument("action", choices=("check", "build", "start", "stop", "debug", "adapter"),
                         nargs="?", default="check")
     parser.add_argument("--codespace", required=True,
                         help="Codespace selected through authenticated GitHub SSH")
@@ -358,7 +359,7 @@ def main():
     if args.service and args.action not in {"build", "start"}:
         parser.error("--service requires build or start")
     services = [args.service] if args.service else ["backend", "frontend"]
-    if args.action == "debug":
+    if args.action in {"debug", "adapter"}:
         services = ["backend"]
     # Check the local-execution guard before invoking any external program.
     require(sys.platform == "linux" and os.environ.get("CODESPACES") == "true",
@@ -388,7 +389,7 @@ def main():
                     "The reviewed commit changed during inspection")
             if args.action == "debug":
                 debugger = debug_command(args.break_at)
-            if args.action in {"build", "start", "debug"}:
+            if args.action in {"build", "start", "debug", "adapter"}:
                 run(command + ["build", *services], approved_env,
                     timeout=3600, capture=False)
                 verify_controls(git_binary, env)
@@ -396,8 +397,12 @@ def main():
                 require(git(git_binary, env, "rev-parse", "HEAD") == head,
                         "The reviewed commit changed during the build")
                 image_ids = built_image_ids(docker, empty_home, approved_env, services)
-                if args.action == "debug":
+                if args.action in {"debug", "adapter"}:
                     static_check(env)
+                    if args.action == "adapter":
+                        verify_controls(git_binary, env)
+                        adapter = runpy.run_path(str(ROOT / "security/vscode_debug.py"))
+                        return adapter["run_adapter"](command, approved_env)
                     # Inherit the terminal for pdb. Compose run publishes no service ports.
                     return subprocess.run(
                         command + ["run", "--rm", "--no-deps", "--pull", "never",

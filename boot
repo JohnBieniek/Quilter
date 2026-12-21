@@ -6,6 +6,7 @@ case "$#:${1-}" in
     0:) set -- ;;
     1:front-end) set -- --service frontend ;;
     1:back-end) set -- --service backend ;;
+    1:adapter) action=adapter; set -- ;;
     1:debug) action=debug; set -- ;;
     3:debug) action=debug; set -- --break-at "$2" "$3" ;;
     *) echo "Usage: boot [front-end|back-end|debug [FILE LINE]]" >&2; exit 2 ;;

@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Quilter: Debug backend tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "debugAdapterPath": "${workspaceFolder}/security/vscode_debug.py",
+      "python": "/usr/bin/python3",
+      "console": "internalConsole",
+      "envFile": "${workspaceFolder}/security/empty.env",
+      "justMyCode": true
+    }
+  ]
+}
