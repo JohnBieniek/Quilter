@@ -160,7 +160,7 @@
     "frontend/src/pages/demo/real/usb.json": "bdf858b553d84a1457dd03fe2206aa1c3b7ff4e69fe14de2c90f4339b7b6c58c",
     "backend/tests/test_ground.py": "2f946af8ec25ed6cb867aec57930d53844b7348269efbdf652bd4584dbc6158f",
     "backend/tests/test_graph.py": "0acac2ff6bcf40568a05ed09564c80ac51e1400fcc7170240c801c7f73af0fc6",
-    "frontend/src/pages/graphs/Graph.tsx": "0dc561e52de547b1992dfed8d254f5a225452fc484e148263bc0c4c20ca40dec",
+    "frontend/src/pages/graphs/Graph.tsx": "befeaa3d0b177336220c8866db635fb1bba93d5a004dada9a5a3eaddea0935ae",
     "frontend/src/pages/graphs/graph.css": "c425b7a2d8229606494b235c8013c7515916e4e593def67c05db33aa67d7194e",
     "frontend/src/pages/graphs/graph.test.mjs": "2e3a8a4436e6c8dcec2b5eb6d7726f2fdb882f0bb5f7a0e0bc2a873157f031b4",
     "frontend/src/pages/graphs/schematic.json": "c98cfd5ff8be0bbbaf89074bcedd36c22a5c8944a86e093a419b8462b34f32b0",

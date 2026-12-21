@@ -146,7 +146,7 @@ export default function Graph({ design, source }: { design: Design; source: stri
           return <g key={i} className="pin" onClick={() => inspect(pin.owner)}
             fill={invalid ? "#b51d39" : color(pin.net ?? pin.id)} fontWeight="600"
             opacity={invalid || !selected || connected ? 1 : .22}>
-            <title>{pin.owner} · {pin.id} {pin.errors.join(" ")}</title>
+            <title>{[pin.owner, pin.id, ...pin.errors].join(" · ")}</title>
             <circle cx={x} cy={y} r={(invalid ? 10 : 6)*unit} stroke="white" strokeWidth={2*unit}/>
             {invalid && <text x={x} y={y} fill="white" dominantBaseline="central" textAnchor="middle">!</text>}
             <text x={x+(left ? -12 : 12)*unit} y={y+(bottom ? 22 : -12)*unit}
