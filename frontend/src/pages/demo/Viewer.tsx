@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { type PointerEvent, useRef, useState } from "react";
 import type { Board, Candidate, Part } from "./model";
 import { type connections, editable, footprint, move } from "./placement";
 
@@ -25,6 +25,32 @@ export default function Viewer({ board, layout, selected, select, change, anchor
   const vw = width * 1.12 / zoom;
   const vh = height * 1.12 / zoom;
   const view = [center.x - vw / 2, center.y - vh / 2, vw, vh].join(" ");
+
+  const [hover, setHover] = useState<Corner>();
+
+  function nearbyCorner(event: PointerEvent<SVGSVGElement>): Corner | undefined {
+    if (!layers.corners || (event.target as Element).closest("[data-part]")) return;
+    const matrix = event.currentTarget.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    // Use screen pixels so even a small board has comfortable targets.
+    const radius = Math.max(event.pointerType === "touch" ? 18 : 12,
+      unit * 1.2 * matrix.a / Math.sqrt(zoom));
+    let closest = radius * radius;
+    let corner: Corner | undefined;
+    layout.traces.forEach((path, trace) => {
+      if (!layers[path.layer]) return;
+      path.points.forEach(([x, y], index) => {
+        if (!editable(anchors[trace], index)) return;
+        const distance = ((x - point.x) * matrix.a) ** 2 + ((y - point.y) * matrix.d) ** 2;
+        if (distance <= closest) {
+          closest = distance;
+          corner = { trace, index, x, y };
+        }
+      });
+    });
+    return corner;
+  }
 
   function scale(next: number) {
     setZoom(next);
@@ -63,14 +89,8 @@ export default function Viewer({ board, layout, selected, select, change, anchor
     <svg ref={svg} viewBox={view} aria-label={board.name + " layout " + layout.id}
       onPointerDown={event => {
         if (event.button || drag.current) return;
-        const handle = (event.target as Element).closest("[data-corner]");
-        let corner: Corner | undefined;
-        if (handle) {
-          const trace = Number(handle.getAttribute("data-trace"));
-          const index = Number(handle.getAttribute("data-corner"));
-          const [x, y] = layout.traces[trace].points[index];
-          corner = { trace, index, x, y };
-        }
+        const corner = nearbyCorner(event);
+        setHover(corner);
         const target = (event.target as Element).closest("[data-part]");
         const part = layout.components.find(p => p.id === target?.getAttribute("data-part"));
         if (part) select(part.id);
@@ -80,7 +100,7 @@ export default function Viewer({ board, layout, selected, select, change, anchor
       onLostPointerCapture={event => {
         if (drag.current?.pointer === event.pointerId) drag.current = null;
       }}
-      onPointerLeave={() => setCursor("")}
+      onPointerLeave={() => { setCursor(""); setHover(undefined); }}
       onPointerMove={event => {
         const matrix = event.currentTarget.getScreenCTM();
         if (!matrix) return;
@@ -89,7 +109,11 @@ export default function Viewer({ board, layout, selected, select, change, anchor
         setCursor(point.x >= 0 && point.x <= width && point.y >= 0 && point.y <= height
           ? `${point.x.toFixed(2)}, ${point.y.toFixed(2)} mm` : "");
         const start = drag.current;
-        if (!start || start.pointer !== event.pointerId) return;
+        if (!start) {
+          setHover(nearbyCorner(event));
+          return;
+        }
+        if (start.pointer !== event.pointerId) return;
         const dx = (start.x - x) / matrix.a;
         const dy = (start.y - y) / matrix.d;
         if (start.corner) {
@@ -149,8 +173,9 @@ export default function Viewer({ board, layout, selected, select, change, anchor
       })}
       {layers.corners && layout.traces.map((trace, i) => layers[trace.layer] &&
         trace.points.map(([x, y], j) => editable(anchors[i], j) &&
-          <circle key={i + "-" + j} data-trace={i} data-corner={j} cx={x} cy={y}
-            r={unit * .85 / Math.sqrt(zoom)} fill="#091520"
+          <circle key={i + "-" + j} data-corner={j}
+            className={hover?.trace === i && hover.index === j ? "near" : undefined} cx={x} cy={y}
+            r={unit / Math.sqrt(zoom)} fill="#091520"
             stroke={trace.layer === "top" ? "#ffbf62" : "#69caff"}
             strokeWidth={unit * .36 / Math.sqrt(zoom)}>
             <title>Drag {trace.net} bend · {trace.layer}</title>
